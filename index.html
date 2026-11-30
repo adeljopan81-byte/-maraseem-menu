@@ -62,14 +62,25 @@ footer{background:linear-gradient(135deg,#2b1308,#4a2512)}
 <script>
 
 // Stable Unsplash image URLs; avoids the unreliable random-image service that caused blank images.
-const foodPhotoBank=[
-"photo-1568901346375-23c9450c58cd", "photo-1578985545062-69928b1d9587", "photo-1571407970349-bc81e7e96d47", "photo-1529006557810-274b9b2fc783", "photo-1573080496219-bb080dd4f877", "photo-1512621776951-a57141f2eefd", "photo-1555939594-58d7cb561ad1", "photo-1613478223719-2ab802602423", "photo-1540189549336-e6e99c3679fe", "photo-1546069901-ba9599a7e63", "photo-1565299624946-b28f40a0ae38", "photo-1547592180-85f173990554", "photo-1600891964599-f61ba0e24092", "photo-1603133872878-684f208fb84b", "photo-1546549032-9571cd6b27df", "photo-1559847844-5315695dadae"
-];
-let dishPhotoIndex=0;
+// Separate photo pools by dish type; rotate through distinct photos instead of assigning one image to every dessert.
+const foodPhotoBank={
+ burger:["photo-1568901346375-23c9450c58cd","photo-1550547660-d9450f859349"],
+ dessert:["photo-1578985545062-69928b1d9587","photo-1563729784474-d77dbb933a9e","photo-1488477181946-6428a0291777","photo-1571877227200-a0d98ea607e9","photo-1551024506-0icc1a3b7a7b","photo-1606313564200-e75d5e30476c","photo-1606890737304-57a1ca8a5b62","photo-1571115177098-24ec42ed204d","photo-1602351447937-745cb720612f","photo-1587314168485-3236d9e2e7e5"],
+ pizza:["photo-1571407970349-bc81e7e96d47","photo-1565299624946-b28f40a0ae38","photo-1579751626657-72bc17010498","photo-1513104890138-7c749659a591"],
+ shawarma:["photo-1529006557810-274b9b2fc783","photo-1626700051175-6818013e1d4f","photo-1561651823-34feb02250e4"],
+ fries:["photo-1573080496219-bb080dd4f877","photo-1630384060421-cb20d0e0649d"],
+ salad:["photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe","photo-1546069901-ba9599a7e63"],
+ meat:["photo-1555939594-58d7cb561ad1","photo-1600891964599-f61ba0e24092","photo-1603133872878-684f208fb84b","photo-1546549032-9571cd6b27df","photo-1559847844-5315695dadae"],
+ drink:["photo-1613478223719-2ab802602423","photo-1544145945-f90425340c7e","photo-1513558161293-cad0c2f1f2a","photo-1556679343-c7306c1976bc"],
+ other:["photo-1547592180-85f173990554","photo-1546069901-ba9599a7e63","photo-1569718212165-3a8278d5f624","photo-1476224203421-9ac39bcb3327"]
+};
+const foodPhotoCounters={};
 function foodImage(name,category){
  const key=(name+" "+category).toLowerCase();
- const preferred=/برجر/.test(key)?0:/كيك|كيكة|تشيز|براون|كنافة|حلو|حلويات|مهلبية|أم علي|آيس كريم|بان كيك/.test(key)?1:/بيتزا/.test(key)?2:/شاورما/.test(key)?3:/بطاطس/.test(key)?4:/سلطة|فتوش|تبولة/.test(key)?5:/دجاج|مشاوي|مندي|مظبي|كبسة|برياني|زربيان/.test(key)?6:/عصير|ليمون|موهيتو|كوكتيل|قهوة|شاي/.test(key)?7:((dishPhotoIndex++)%foodPhotoBank.length);
- const id=foodPhotoBank[preferred]||foodPhotoBank[dishPhotoIndex++%foodPhotoBank.length];
+ const poolKey=/برجر/.test(key)?"burger":/كيك|كيكة|تشيز|براون|كنافة|حلو|حلويات|مهلبية|أم علي|آيس كريم|بان كيك/.test(key)?"dessert":/بيتزا/.test(key)?"pizza":/شاورما/.test(key)?"shawarma":/بطاطس/.test(key)?"fries":/سلطة|فتوش|تبولة/.test(key)?"salad":/عصير|ليمون|موهيتو|كوكتيل|قهوة|شاي/.test(key)?"drink":/دجاج|مشاوي|مندي|مظبي|كبسة|برياني|زربيان|كباب|ستيك|لحم/.test(key)?"meat":"other";
+ const pool=foodPhotoBank[poolKey]||foodPhotoBank.other;
+ const n=foodPhotoCounters[poolKey]||0; foodPhotoCounters[poolKey]=n+1;
+ const id=pool[n%pool.length];
  return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=85";
 }
 const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=85",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85"};
