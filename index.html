@@ -218,7 +218,7 @@ function foodImage(name,category){
  return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=85";
 }
 const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=85",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85"};
-const categories=[["الكل","♨"],["الأطباق الرئيسية","🍽"],["السندويشات","🌯"],["المقبلات","🍟"],["المشروبات","🥤"],["الحلويات","🍰"]];
+const defaultCategories=[["الأطباق الرئيسية","🍽"],["السندويشات","🌯"],["المقبلات","🍟"],["المشروبات","🥤"],["الحلويات","🍰"]];let categories=[["الكل","♨"],...defaultCategories];try{const ownerCats=JSON.parse(localStorage.getItem("maraseem_menu_categories_v1")||"null");if(Array.isArray(ownerCats)&&ownerCats.length)categories=[["الكل","♨"],...ownerCats.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];}catch(e){}
 const dishes=[
 {name:"وجبة دجاج مشوي",cat:"الأطباق الرئيسية",price:3500,desc:"دجاج متبل ومشوي يُقدّم مع الأرز والسلطة الطازجة.",img:foodImage("وجبة دجاج مشوي","الأطباق الرئيسية")},
 {name:"برجر مراسيم",cat:"السندويشات",price:2500,desc:"برجر لحم طازج مع الجبن والخضار وصوص مراسيم.",img:foodImage("برجر مراسيم","السندويشات")},
@@ -255,7 +255,7 @@ window.maraseemMenuDishes=dishes;
 let active="الكل",term="";
 const catBox=document.getElementById("categories"),filterBox=document.getElementById("filters"),grid=document.getElementById("grid");
 function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+c[0]+'"><span class="ico">'+c[1]+'</span><span>'+c[0]+'</span></button>').join("")}
-function renderFilters(){filterBox.innerHTML=['الكل',...new Set(dishes.map(d=>d.cat))].map(c=>'<button class="filter '+(active===c?'active':'')+'" data-filter="'+c+'">'+c+'</button>').join("")}
+function renderFilters(){filterBox.innerHTML=['الكل',...new Set([...categories.slice(1).map(c=>c[0]),...dishes.map(d=>d.cat)])].map(c=>'<button class="filter '+(active===c?'active':'')+'" data-filter="'+c+'">'+c+'</button>').join("")}
 function handleFoodImageError(img){
  const dish=dishes.find(d=>d.name===img.alt);
  const tried=(img.dataset.triedIds||"").split(",").filter(Boolean);
