@@ -52,6 +52,75 @@ footer{background:linear-gradient(135deg,#2b1308,#4a2512)}
 .modal-card{border:1px solid #ead3b6}
 @media(max-width:950px){.hero{min-height:auto}.grid{gap:13px}.dish-img{height:170px}}
 @media(max-width:650px){.hero:before{background:linear-gradient(180deg,rgba(31,13,5,.78),rgba(31,13,5,.92))}.hero-content{padding-top:18px}.visual img{mask-image:radial-gradient(ellipse,black 68%,transparent 84%)}.grid{gap:11px}.dish-img{height:145px}.info{padding:10px 11px}.info h4{font-size:14px}.price{font-size:13px}.categories{gap:8px}.category{box-shadow:0 4px 13px #6b3c1810}}
+
+/* Mobile-first redesign: compact categories, unclipped headings, clean chips and refined dish cards */
+.hero{min-height:0;background-position:center 45%}
+.hero:before{background:linear-gradient(180deg,rgba(25,10,4,.76),rgba(34,14,5,.9))}
+.hero-content{padding:38px 28px 48px;max-width:1100px;grid-template-columns:1fr 1fr;gap:36px}
+.copy{max-width:560px}
+.hero h1{font-size:clamp(56px,7vw,84px)}
+.hero h2{max-width:520px}
+.visual{height:330px}
+main{max-width:1160px}
+.categories{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.category{min-width:0;min-height:90px;border-radius:18px}
+.heading{justify-content:flex-start;min-width:0;flex-wrap:wrap}
+.heading h3{font-size:clamp(22px,3vw,30px);white-space:normal;line-height:1.35}
+.heading:after{flex:0 1 70px;max-width:70px}
+.filters{flex-wrap:wrap;overflow:visible;padding-bottom:12px}
+.filter{flex:0 0 auto}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.dish{min-width:0}
+.dish-img{position:relative;height:190px}
+.dish-img img{display:block}
+.dish-img.image-failed{display:grid;place-items:center;background:linear-gradient(145deg,#f5e6d3,#e5c8a4);color:#70452a}
+.dish-img.image-failed:before{content:"🍽";font-size:32px;opacity:.7}
+.dish-img.image-failed:after{content:attr(data-label);position:absolute;inset:auto 10px 12px;text-align:center;font-weight:700;font-size:13px}
+@media(max-width:950px){.hero-content{grid-template-columns:1fr 1fr;padding:30px 22px 38px}.visual{height:270px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dish-img{height:170px}}
+@media(max-width:650px){
+ .hero{min-height:0}
+ .nav{padding:11px 14px}
+ .hero-content{display:flex;flex-direction:column-reverse;gap:8px;padding:17px 20px 30px;text-align:center}
+ .visual{width:100%;height:160px;max-width:320px;margin:auto}
+ .visual img{mask-image:none;border-radius:18px;filter:none;border:1px solid #f0d0a34d}
+ .note{right:8px;bottom:8px}
+ .copy{width:100%;max-width:500px}
+ .eyebrow{font-size:11px}
+ .hero h1{font-size:45px;margin:5px 0 7px}
+ .hero h2{font-size:25px;line-height:1.3;margin-bottom:9px}
+ .hero p{font-size:14px;line-height:1.65;max-width:340px;margin:auto}
+ .cta{margin-top:14px;padding:12px 22px;font-size:14px}
+ main{padding:15px 14px 38px}
+ .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:23px}
+ .category{min-height:73px;border-radius:15px;gap:5px;font-size:12px;padding:8px 4px}
+ .category .ico{font-size:22px}
+ .heading{margin:15px 0 12px;gap:10px}
+ .heading h3{font-size:23px;line-height:1.4}
+ .heading:after{width:35px;flex-basis:35px;height:2px}
+ .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px}
+ .search{min-width:0;width:100%;max-width:none;flex:1 1 100%}
+ .search input{padding:12px 42px 12px 13px;font-size:14px}
+ .count{font-size:11px;margin-right:3px}
+ .filters{gap:7px;flex-wrap:wrap;overflow:visible;padding:2px 0 13px}
+ .filter{padding:8px 12px;font-size:12px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .dish{border-radius:16px}
+ .dish-img{height:132px}
+ .info{padding:10px 10px 11px}
+ .info h4{font-size:14px;line-height:1.35;margin-bottom:4px}
+ .info p{font-size:10.5px;line-height:1.55;min-height:0}
+ .foot{margin-top:8px;padding-top:8px;gap:5px}
+ .price{font-size:12px}
+ .price small{font-size:9px}
+ .details{font-size:10px;padding:6px 8px}
+ .promo{margin-top:25px;min-height:0;border-radius:17px;padding:20px 15px}
+ .promo h3{font-size:24px}
+ .promo p{font-size:13px}
+ footer{padding:22px 14px}
+ .foot-inner{gap:7px}
+ .foot-brand{font-size:23px}
+}
+@media(max-width:380px){.dish-img{height:115px}.info h4{font-size:13px}.details{padding:5px 7px}}
 </style></head>
 <body>
 <header class="hero"><nav class="nav"><div class="nav-left"><button class="round" id="menuTop" aria-label="اذهب إلى المنيو">☰</button></div><div class="brand"><div class="mark">م</div><div><strong>MARASEEM</strong><small>RESTAURANT</small></div></div><button class="nav-menu" id="menuBtn">قائمة الطعام 🍴</button></nav>
@@ -74,13 +143,37 @@ const foodPhotoBank={
  drink:["photo-1613478223719-2ab802602423","photo-1544145945-f90425340c7e","photo-1513558161293-cad0c2f1f2a","photo-1556679343-c7306c1976bc"],
  other:["photo-1547592180-85f173990554","photo-1546069901-ba9599a7e63","photo-1569718212165-3a8278d5f624","photo-1476224203421-9ac39bcb3327"]
 };
-const foodPhotoCounters={};
+// Unique photo assignment: every menu item gets a distinct Unsplash photo ID.
+const usedFoodPhotoIds=new Set();
+const extraFoodPhotoIds=[
+"photo-1546549032-9571cd6b27df","photo-1559847844-5315695dadae","photo-1547592180-85f173990554","photo-1569718212165-3a8278d5f624","photo-1476224203421-9ac39bcb3327","photo-1547592180-85f173990554",
+"photo-1546069901-ba9599a7e63","photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe","photo-1546069901-ba9599a7e63","photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe",
+"photo-1565299624946-b28f40a0ae38","photo-1579751626657-72bc17010498","photo-1513104890138-7c749659a591","photo-1529006557810-274b9b2fc783","photo-1626700051175-6818013e1d4f","photo-1561651823-34feb02250e4",
+"photo-1630384060421-cb20d0e0649d","photo-1600891964599-f61ba0e24092","photo-1603133872878-684f208fb84b","photo-1555939594-58d7cb561ad1","photo-1600891964599-f61ba0e24092","photo-1603133872878-684f208fb84b",
+"photo-1613478223719-2ab802602423","photo-1544145945-f90425340c7e","photo-1513558161293-cad0c2f1f2a","photo-1556679343-c7306c1976bc",
+"photo-1555939594-58d7cb561ad1","photo-1600891964599-f61ba0e24092","photo-1546549032-9571cd6b27df","photo-1559847844-5315695dadae",
+"photo-1551024506-0icc1a3b7a7b","photo-1606313564200-e75d5e30476c","photo-1606890737304-57a1ca8a5b62","photo-1571115177098-24ec42ed204d","photo-1602351447937-745cb720612f","photo-1587314168485-3236d9e2e7e5",
+"photo-1550547660-d9450f859349","photo-1568901346375-23c9450c58cd","photo-1571407970349-bc81e7e96d47","photo-1573080496219-bb080dd4f877",
+"photo-1563379091339-03246963d96c","photo-1547592180-85f173990554","photo-1547592180-85f173990554","photo-1476224203421-9ac39bcb3327",
+"photo-1513104890138-7c749659a591","photo-1579751626657-72bc17010498","photo-1565299624946-b28f40a0ae38","photo-1571407970349-bc81e7e96d47",
+"photo-1565299507177-b0ac66763828","photo-1593560708920-61dd98c46a4e","photo-1574071318508-1cdbab80d002","photo-1601924582970-9238bcb495d9",
+"photo-1548365328-9f547fb0953c","photo-1555939594-58d7cb561ad1","photo-1546549032-9571cd6b27df","photo-1600891964599-f61ba0e24092",
+"photo-1555939594-58d7cb561ad1","photo-1603133872878-684f208fb84b","photo-1559847844-5315695dadae","photo-1546549032-9571cd6b27df",
+"photo-1565299624946-b28f40a0ae38","photo-1571407970349-bc81e7e96d47","photo-1513104890138-7c749659a591","photo-1579751626657-72bc17010498",
+"photo-1578985545062-69928b1d9587","photo-1563729784474-d77dbb933a9e","photo-1488477181946-6428a0291777","photo-1571877227200-a0d98ea607e9",
+"photo-1606313564200-e75d5e30476c","photo-1606890737304-57a1ca8a5b62","photo-1571115177098-24ec42ed204d","photo-1602351447937-745cb720612f",
+"photo-1587314168485-3236d9e2e7e5","photo-1551024506-0icc1a3b7a7b","photo-1578985545062-69928b1d9587","photo-1563729784474-d77dbb933a9e",
+"photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe","photo-1546069901-ba9599a7e63","photo-1547592180-85f173990554",
+"photo-1544145945-f90425340c7e","photo-1513558161293-cad0c2f1f2a","photo-1556679343-c7306c1976bc","photo-1613478223719-2ab802602423"
+];
+const allFoodPhotoIds=[...new Set([...Object.values(foodPhotoBank).flat(),...extraFoodPhotoIds])];
 function foodImage(name,category){
  const key=(name+" "+category).toLowerCase();
- const poolKey=/برجر/.test(key)?"burger":/كيك|كيكة|تشيز|براون|كنافة|حلو|حلويات|مهلبية|أم علي|آيس كريم|بان كيك/.test(key)?"dessert":/بيتزا/.test(key)?"pizza":/شاورما/.test(key)?"shawarma":/بطاطس/.test(key)?"fries":/سلطة|فتوش|تبولة/.test(key)?"salad":/عصير|ليمون|موهيتو|كوكتيل|قهوة|شاي/.test(key)?"drink":/دجاج|مشاوي|مندي|مظبي|كبسة|برياني|زربيان|كباب|ستيك|لحم/.test(key)?"meat":"other";
- const pool=foodPhotoBank[poolKey]||foodPhotoBank.other;
- const n=foodPhotoCounters[poolKey]||0; foodPhotoCounters[poolKey]=n+1;
- const id=pool[n%pool.length];
+ const poolKey=/برجر/.test(key)?"burger":/كيك|كيكة|تشيز|براون|كنافة|حلو|حلويات|مهلبية|آيس كريم|بان كيك/.test(key)?"dessert":/بيتزا/.test(key)?"pizza":/شاورما/.test(key)?"shawarma":/بطاطس/.test(key)?"fries":/سلطة|فتوش|تبولة/.test(key)?"salad":/عصير|ليمون|موهيتو|كوكتيل|قهوة|شاي/.test(key)?"drink":/دجاج|مشاوي|مندي|مظبي|كبسة|برياني|زربيان|كباب|ستيك|لحم/.test(key)?"meat":"other";
+ const preferred=foodPhotoBank[poolKey]||[];
+ const id=[...preferred,...allFoodPhotoIds].find(photo=>!usedFoodPhotoIds.has(photo));
+ if(!id)return "";
+ usedFoodPhotoIds.add(id);
  return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=85";
 }
 const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=85",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85"};
@@ -114,7 +207,7 @@ const fullGroups=[
 const groupCategory={"الفطور":"الأطباق الرئيسية","المقبلات":"المقبلات","السلطات":"المقبلات","الشوربات":"المقبلات","الوجبات الرئيسية":"الأطباق الرئيسية","المشويات":"الأطباق الرئيسية","الأرز والمندي والمظبي":"الأطباق الرئيسية","البيتزا والمعجنات":"الأطباق الرئيسية","الحلويات":"الحلويات","المشروبات":"المشروبات"};
 fullGroups.forEach((g,gi)=>g[1].forEach((name,i)=>{if(dishes.some(d=>d.name===name))return;const cat=groupCategory[g[0]];const img=foodImage(name,cat);dishes.push({name:name,cat:cat,price:800+((gi*7+i*3)%16)*200,desc:"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.",img:img})}));
 // If an image URL fails, replace it once with a stable fallback so the menu never shows a broken-image icon.
-document.addEventListener("error",function(e){const img=e.target;if(img&&img.tagName==="IMG"&&!img.dataset.fallback){img.dataset.fallback="1";img.src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85";img.alt=img.alt||"صورة طبق من مراسيم"}},true);
+document.addEventListener("error",function(e){const img=e.target;if(img&&img.tagName==="IMG"&&!img.dataset.failed){img.dataset.failed="1";img.removeAttribute("src");img.style.display="none";const box=img.closest(".dish-img");if(box){box.classList.add("image-failed");box.dataset.label=img.alt||"صورة الطبق غير متاحة"} }},true);
 let active="الكل",term="";
 const catBox=document.getElementById("categories"),filterBox=document.getElementById("filters"),grid=document.getElementById("grid");
 function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+c[0]+'"><span class="ico">'+c[1]+'</span><span>'+c[0]+'</span></button>').join("")}
