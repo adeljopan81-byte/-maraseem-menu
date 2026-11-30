@@ -60,19 +60,50 @@ footer{background:linear-gradient(135deg,#2b1308,#4a2512)}
 <footer><div class="foot-inner"><span class="foot-brand">مراسيم · MARASEEM</span><small>مذاق جميل .. ووقت أجمل ♥</small><small>© 2026 مراسيم · قائمة للعرض فقط</small></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="close" aria-label="إغلاق">×</button><div class="modal-img"><img id="modalImage" src="" alt=""></div><div class="modal-body"><h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice"></div></div></div></div>
 <script>
+
+// Each menu item gets a separate, dish-relevant image request (unique lock prevents repeated selections).
+let foodPhotoLock=1;
+function foodImage(name,category){
+ const n=name.toLowerCase();
+ let tags="food";
+ if(/برجر|burger/.test(n)) tags="burger,food";
+ else if(/كيك|كيكة|تشيز|براونيز|كنافة|حلو|حلويات|مهلبية|أم علي|آيس كريم|بان كيك|cake|dessert/.test(n)) tags="cake,dessert";
+ else if(/بيتزا|pizza/.test(n)) tags="pizza";
+ else if(/شاورما|shawarma/.test(n)) tags="shawarma,food";
+ else if(/مندي|مظبي|كبسة|برياني|زربيان|سلتة|mandi|rice/.test(n)) tags="yemeni,rice,food";
+ else if(/عصير|ليمون|موهيتو|كوكتيل|ماء|مشروب|قهوة|شاي|juice|drink/.test(n)) tags="fresh,drink";
+ else if(/بطاطس|fries/.test(n)) tags="french-fries";
+ else if(/سلطة|فتوش|تبولة|جرجير|salad/.test(n)) tags="salad,food";
+ else if(/شوربة|soup/.test(n)) tags="soup,food";
+ else if(/مشاوي|كباب|شيش|أوصال|ريش|كفتة|جوانح|طرب|grill/.test(n)) tags="grilled-meat,food";
+ else if(/فول|شكشوكة|بيض|فطور|معصوب|مطبق|فتة|كبدة/.test(n)) tags="breakfast,food";
+ else if(/سمبوسة|كبة|مقبلات|حمص|متبل|ورق عنب|خبز/.test(n)) tags="middle-eastern,appetizer";
+ else if(/دجاج|chicken/.test(n)) tags="roast-chicken,food";
+ else if(/لحم|ستيك|لحمية|meat/.test(n)) tags="steak,food";
+ else if(/مكرونة|لازانيا|ألفريدو|بولونيز|pasta/.test(n)) tags="pasta,food";
+ else if(/فطيرة|كرواسون|مناقيش|معجنات/.test(n)) tags="pastry,bakery";
+ else if(/سمك|بحرية|جمبري/.test(n)) tags="seafood,food";
+ else if(category==="الحلويات") tags="dessert,cake";
+ else if(category==="المشروبات") tags="drink,beverage";
+ else if(category==="المقبلات") tags="appetizer,food";
+ else tags="restaurant,food";
+ const lock=foodPhotoLock++;
+ return "https://loremflickr.com/700/500/"+encodeURIComponent(tags)+"?lock="+lock;
+}
+
 const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=85",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85"};
 const categories=[["الكل","♨"],["الأطباق الرئيسية","🍽"],["السندويشات","🌯"],["المقبلات","🍟"],["المشروبات","🥤"],["الحلويات","🍰"]];
 const dishes=[
-{name:"وجبة دجاج مشوي",cat:"الأطباق الرئيسية",price:3500,desc:"دجاج متبل ومشوي يُقدّم مع الأرز والسلطة الطازجة.",img:photos.chicken},
-{name:"برجر مراسيم",cat:"السندويشات",price:2500,desc:"برجر لحم طازج مع الجبن والخضار وصوص مراسيم.",img:photos.burger},
-{name:"كيكة الشوكولاتة",cat:"الحلويات",price:1500,desc:"كيكة شوكولاتة غنية بطبقات ناعمة.",img:photos.cake},
-{name:"عصير برتقال طبيعي",cat:"المشروبات",price:1200,desc:"عصير برتقال طازج يُحضّر عند الطلب.",img:photos.juice},
-{name:"بيتزا خاصة",cat:"الأطباق الرئيسية",price:3000,desc:"بيتزا بعجينة مخبوزة وصوص غني وجبن ذائب.",img:photos.pizza},
-{name:"شاورما دجاج",cat:"السندويشات",price:1500,desc:"شاورما دجاج متبلة مع خضار وصوص الثوم.",img:photos.shawarma},
-{name:"بطاطس مقرمشة",cat:"المقبلات",price:1200,desc:"بطاطس ذهبية مقرمشة من الخارج وطرية من الداخل.",img:photos.fries},
-{name:"سلطة مراسيم",cat:"المقبلات",price:1800,desc:"خضار طازجة مع تتبيلة خاصة.",img:photos.salad},
-{name:"مشاوي مشكلة",cat:"الأطباق الرئيسية",price:4200,desc:"تشكيلة مشويات متبلة تُقدّم ساخنة.",img:photos.chicken},
-{name:"مندي دجاج",cat:"الأطباق الرئيسية",price:3800,desc:"أرز مندي مع دجاج مطهو بتتبيلة يمنية.",img:photos.main},
+{name:"وجبة دجاج مشوي",cat:"الأطباق الرئيسية",price:3500,desc:"دجاج متبل ومشوي يُقدّم مع الأرز والسلطة الطازجة.",img:foodImage("وجبة دجاج مشوي","الأطباق الرئيسية")},
+{name:"برجر مراسيم",cat:"السندويشات",price:2500,desc:"برجر لحم طازج مع الجبن والخضار وصوص مراسيم.",img:foodImage("برجر مراسيم","السندويشات")},
+{name:"كيكة الشوكولاتة",cat:"الحلويات",price:1500,desc:"كيكة شوكولاتة غنية بطبقات ناعمة.",img:foodImage("كيكة الشوكولاتة","الحلويات")},
+{name:"عصير برتقال طبيعي",cat:"المشروبات",price:1200,desc:"عصير برتقال طازج يُحضّر عند الطلب.",img:foodImage("عصير برتقال طبيعي","المشروبات")},
+{name:"بيتزا خاصة",cat:"الأطباق الرئيسية",price:3000,desc:"بيتزا بعجينة مخبوزة وصوص غني وجبن ذائب.",img:foodImage("بيتزا خاصة","الأطباق الرئيسية")},
+{name:"شاورما دجاج",cat:"السندويشات",price:1500,desc:"شاورما دجاج متبلة مع خضار وصوص الثوم.",img:foodImage("شاورما دجاج","السندويشات")},
+{name:"بطاطس مقرمشة",cat:"المقبلات",price:1200,desc:"بطاطس ذهبية مقرمشة من الخارج وطرية من الداخل.",img:foodImage("بطاطس مقرمشة","المقبلات")},
+{name:"سلطة مراسيم",cat:"المقبلات",price:1800,desc:"خضار طازجة مع تتبيلة خاصة.",img:foodImage("سلطة مراسيم","المقبلات")},
+{name:"مشاوي مشكلة",cat:"الأطباق الرئيسية",price:4200,desc:"تشكيلة مشويات متبلة تُقدّم ساخنة.",img:foodImage("وجبة دجاج مشوي","الأطباق الرئيسية")},
+{name:"مندي دجاج",cat:"الأطباق الرئيسية",price:3800,desc:"أرز مندي مع دجاج مطهو بتتبيلة يمنية.",img:foodImage("مندي دجاج","الأطباق الرئيسية")},
 {name:"كنافة",cat:"الحلويات",price:1800,desc:"كنافة ذهبية مع القطر حسب الرغبة.",img:photos.cake},
 {name:"ليمون بالنعناع",cat:"المشروبات",price:1400,desc:"مشروب منعش بالليمون والنعناع الطازج.",img:photos.juice}
 ];
@@ -89,7 +120,7 @@ const fullGroups=[
 ["المشروبات",["ماء","مياه غازية","عصير برتقال","عصير مانجو","ليمون بالنعناع","كوكتيل فواكه","موهيتو فراولة","قهوة عربية","كابتشينو","شاي عدني"]]
 ];
 const groupCategory={"الفطور":"الأطباق الرئيسية","المقبلات":"المقبلات","السلطات":"المقبلات","الشوربات":"المقبلات","الوجبات الرئيسية":"الأطباق الرئيسية","المشويات":"الأطباق الرئيسية","الأرز والمندي والمظبي":"الأطباق الرئيسية","البيتزا والمعجنات":"الأطباق الرئيسية","الحلويات":"الحلويات","المشروبات":"المشروبات"};
-fullGroups.forEach((g,gi)=>g[1].forEach((name,i)=>{if(dishes.some(d=>d.name===name))return;const cat=groupCategory[g[0]];const img=cat==="المقبلات"?photos.salad:cat==="السندويشات"?photos.shawarma:cat==="الحلويات"?photos.cake:cat==="المشروبات"?photos.juice:cat==="الأطباق الرئيسية"?(gi===7?photos.pizza:photos.chicken):photos.main;dishes.push({name:name,cat:cat,price:800+((gi*7+i*3)%16)*200,desc:"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.",img:img})}));
+fullGroups.forEach((g,gi)=>g[1].forEach((name,i)=>{if(dishes.some(d=>d.name===name))return;const cat=groupCategory[g[0]];const img=foodImage(name,cat);dishes.push({name:name,cat:cat,price:800+((gi*7+i*3)%16)*200,desc:"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.",img:img})}));
 let active="الكل",term="";
 const catBox=document.getElementById("categories"),filterBox=document.getElementById("filters"),grid=document.getElementById("grid");
 function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+c[0]+'"><span class="ico">'+c[1]+'</span><span>'+c[0]+'</span></button>').join("")}
