@@ -14,45 +14,6 @@ footer{background:#3b1a0a;color:#f1d8b9;padding:25px}.foot-inner{max-width:1280p
 .modal{position:fixed;inset:0;z-index:9;background:#1e0d07b8;backdrop-filter:blur(6px);display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(440px,100%);background:#fff8ee;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 25px 70px #0005}.modal-img{height:225px}.modal-img img{width:100%;height:100%;object-fit:cover}.modal-body{padding:20px 22px 24px}.modal-body h3{font-size:25px;margin:0 0 8px}.modal-body p{line-height:1.8;color:#8a674b}.modal-price{font-size:22px;font-weight:800;color:#4b210d}.close{position:absolute;top:12px;left:12px;border:0;border-radius:50%;width:38px;height:38px;background:#fff8eef0;color:#4b210d;font-size:25px}
 @media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.nav{padding:12px 13px;grid-template-columns:1fr auto 1fr}.brand strong{font-size:21px}.mark{width:36px;height:36px}.nav-menu{padding:9px 12px;font-size:12px}.round{width:36px;height:36px}.hero-content{grid-template-columns:1fr;padding:23px 18px 32px;text-align:center;gap:4px}.copy{margin:auto}.hero h1{font-size:57px}.hero h2{font-size:28px}.hero p{font-size:15px}.visual{height:205px;grid-row:1}.note{right:5px;bottom:0}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.category{min-height:75px;border-radius:15px;font-size:12px}.category .ico{font-size:21px}main{padding:19px 13px 43px}.heading h3{font-size:23px}.heading:after{width:50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dish-img{height:135px}.info{padding:10px}.info h4{font-size:14px}.info p{font-size:11px}.price{font-size:13px}.details{padding:6px 9px;font-size:10px}.promo{padding:22px 17px;flex-direction:column;text-align:center;gap:14px}.promo h3{font-size:26px}.foot-inner{flex-direction:column;text-align:center}.search{min-width:100%;max-width:none}.tools{flex-wrap:wrap}}@media(max-width:360px){.grid{grid-template-columns:1fr}.dish-img{height:180px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* Premium refinement: clearer hierarchy, richer food cards, and calmer mobile layout */
-:root{--brown:#3b1b0d;--deep:#241006;--cream:#f7ead8;--paper:#fffaf3;--gold:#c99a5b;--ink:#2d190e;--muted:#82664d;--line:#e6cfb4}
-body{background:radial-gradient(ellipse at top,#fffdf9 0%,#fff8ef 55%,#f6eadb 100%)}
-.hero{background-position:center 52%;min-height:540px}
-.hero:before{background:linear-gradient(90deg,rgba(28,12,5,.94) 0%,rgba(39,17,7,.72) 48%,rgba(39,17,7,.22) 100%),linear-gradient(0deg,#24100665,transparent 45%)}
-.nav{border-bottom-color:#ffffff24;padding-top:19px;padding-bottom:19px}
-.mark{box-shadow:inset 0 0 0 4px #e7b87820;font-weight:700}
-.brand strong{letter-spacing:2.8px}
-.hero-content{padding-top:44px;padding-bottom:58px}
-.hero h1{letter-spacing:-1px;text-shadow:0 8px 25px #0005}
-.hero h2{font-weight:800;letter-spacing:-.5px}
-.cta{box-shadow:0 10px 25px #0002;transition:transform .2s,box-shadow .2s}
-.cta:hover{transform:translateY(-2px);box-shadow:0 14px 30px #0003}
-.visual img{border:1px solid #f3d3a34d;object-position:center;mask-image:radial-gradient(ellipse,black 65%,transparent 82%)}
-main{padding-top:30px}
-.categories{gap:13px}
-.category{box-shadow:0 7px 20px #6b3c1810;border-color:#ead5bd;background:#fffaf4}
-.category.active,.category:hover{box-shadow:0 12px 24px #4b210d22}
-.heading{margin-top:26px;margin-bottom:17px}
-.heading h3{letter-spacing:-.4px}
-.search input{background:#fffdfa;border-color:#e3c9aa}
-.filter{background:#fffdf9}
-.grid{gap:18px}
-.dish{border-radius:20px;background:#fffdf9;border-color:#ead8c3;box-shadow:0 8px 22px #4c2a1410}
-.dish-img{height:195px;background:#ead8c3}
-.dish-img img{object-position:center}
-.info{padding:15px 16px 14px}
-.info h4{font-size:18px;line-height:1.35}
-.info p{color:#80634a}
-.foot{border-top-color:#efe1d0}
-.price{color:#8b511e;font-size:15px}
-.details{background:#4a2411;transition:background .2s,transform .2s}
-.details:hover{background:#6a3517;transform:translateY(-1px)}
-.promo{box-shadow:0 15px 35px #4a24111a;border:1px solid #ffffff20}
-footer{background:linear-gradient(135deg,#2b1308,#4a2512)}
-.modal-card{border:1px solid #ead3b6}
-@media(max-width:950px){.hero{min-height:auto}.grid{gap:13px}.dish-img{height:170px}}
-@media(max-width:650px){.hero:before{background:linear-gradient(180deg,rgba(31,13,5,.78),rgba(31,13,5,.92))}.hero-content{padding-top:18px}.visual img{mask-image:radial-gradient(ellipse,black 68%,transparent 84%)}.grid{gap:11px}.dish-img{height:145px}.info{padding:10px 11px}.info h4{font-size:14px}.price{font-size:13px}.categories{gap:8px}.category{box-shadow:0 4px 13px #6b3c1810}}
-
 /* Keep the original Maraseem look; add only the subtle featured-dish backdrop and image fallback. */
 .visual{position:relative;isolation:isolate}
 .visual:before{content:"";position:absolute;z-index:0;inset:8% 7% 4%;border-radius:48% 42% 46% 40%;background:radial-gradient(ellipse at 50% 45%,#f0d6b3 0%,#c89a5b 48%,#6e4327 76%,#3a2116 100%);box-shadow:0 18px 40px #12080355;border:1px solid #e8c18b80;transform:rotate(-5deg)}
@@ -65,11 +26,31 @@ footer{background:linear-gradient(135deg,#2b1308,#4a2512)}
 .modal-img.image-failed:after{content:attr(data-label);font-size:13px;font-weight:700;color:#6d4c31}
 @media(max-width:650px){.visual:before{inset:12% 10% 5%}.visual img{z-index:1}}
 
+
+/* Restore the original layout; only fix Arabic spacing and small-screen overflow. */
+.hero h2{line-height:1.42}
+.hero p{line-height:1.9}
+.heading{min-width:0;flex-wrap:wrap;row-gap:8px}
+.heading h3{line-height:1.5;overflow-wrap:anywhere}
+.filters{max-width:100%;flex-wrap:wrap;overflow:visible}
+.filter{line-height:1.4}
+.info h4{line-height:1.5;overflow-wrap:anywhere}
+.info p{line-height:1.75;overflow-wrap:anywhere}
+@media(max-width:650px){
+  .hero h1{line-height:1.15}
+  .hero h2{line-height:1.5}
+  .heading{gap:10px}
+  .heading:after{flex:0 0 38px}
+  .filters{gap:7px}
+  .filter{padding:8px 12px}
+  .dish-img{height:145px}
+}
+
 </style></head>
 <body>
 <header class="hero"><nav class="nav"><div class="nav-left"><button class="round" id="menuTop" aria-label="اذهب إلى المنيو">☰</button></div><div class="brand"><div class="mark">م</div><div><strong>MARASEEM</strong><small>RESTAURANT</small></div></div><button class="nav-menu" id="menuBtn">قائمة الطعام 🍴</button></nav>
 <div class="hero-content"><div class="copy"><div class="eyebrow">نكهة تستحق أن تُعاش</div><h1>مراسيم</h1><h2>أطباق شهية<br>بمذاق لا يُنسى</h2><p>أطباق مختارة بعناية، ومكونات طازجة، وتجربة ضيافة تليق بكم.</p><button class="cta" id="discover">⌄　اكتشف المنيو</button></div><div class="visual"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=88" alt="طبق شهي من مطبخ مراسيم"><div class="note">من مطبخ مراسيم · طازج يومياً</div></div></div></header>
-<main id="menu"><div class="categories" id="categories"></div><div class="heading"><h3>أختياراتنا المميزة</h3></div><div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن طبقك المفضل..." aria-label="ابحث عن طبق"></label><span class="count" id="count"></span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div><section class="promo"><div><h3>مراسيم ... أكثر من مجرد وجبة</h3><p>تجربة طعام مميزة في أجواء راقية</p></div><button id="about">تعرف علينا</button></section></main>
+<main id="menu"><div class="categories" id="categories"></div><div class="heading"><h3>اختياراتنا المميزة</h3></div><div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن طبقك المفضل..." aria-label="ابحث عن طبق"></label><span class="count" id="count"></span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div><section class="promo"><div><h3>مراسيم ... أكثر من مجرد وجبة</h3><p>تجربة طعام مميزة في أجواء راقية</p></div><button id="about">تعرف علينا</button></section></main>
 <footer><div class="foot-inner"><span class="foot-brand">مراسيم · MARASEEM</span><small>مذاق جميل .. ووقت أجمل ♥</small><small>© 2026 مراسيم · قائمة للعرض فقط</small></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="close" aria-label="إغلاق">×</button><div class="modal-img"><img id="modalImage" src="" alt=""></div><div class="modal-body"><h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice"></div></div></div></div>
 <script>
