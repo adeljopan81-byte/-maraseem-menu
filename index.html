@@ -121,11 +121,73 @@ main{max-width:1160px}
  .foot-brand{font-size:23px}
 }
 @media(max-width:380px){.dish-img{height:115px}.info h4{font-size:13px}.details{padding:5px 7px}}
+
+/* MARASEEM visual system refresh — clean typography, intentional spacing, responsive composition */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+:root{--espresso:#21130d;--chocolate:#3a2116;--ivory:#fffaf3;--cream:#f4e9da;--gold:#c89a5b;--text:#2b1b12;--sub:#7d6653;--border:#e8d9c7}
+*{box-sizing:border-box}
+html{scroll-padding-top:18px;overflow-x:hidden}
+body{font-family:'Cairo',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+button,input{font-family:inherit}
+.hero{min-height:0;background:radial-gradient(ellipse at 78% 20%,#60402a 0%,transparent 36%),linear-gradient(135deg,#1d100a 0%,#382014 56%,#21130d 100%);color:#fff8ef}
+.hero:before{background:linear-gradient(110deg,rgba(24,13,8,.28),rgba(24,13,8,.08));pointer-events:none}
+.nav{max-width:1180px;padding:18px 24px;border-bottom:1px solid #ffffff20}
+.brand{gap:12px}.brand strong{font:700 25px 'Cairo',sans-serif;letter-spacing:2px;color:#fff8ef}.brand small{font:600 9px 'Cairo',sans-serif;letter-spacing:2.6px;color:#d8b98e}
+.mark{font:700 24px 'Amiri',serif;color:#e7c18d;border-color:#b58b58;background:#ffffff08}
+.round{border-radius:13px;background:#ffffff08;border-color:#ffffff2b;transition:background .2s}.round:hover{background:#ffffff18}
+.nav-menu{border-radius:12px;background:#d9b17a;padding:11px 17px;font-size:13px;box-shadow:none}
+.hero-content{max-width:1180px;min-height:410px;padding:52px 24px 60px;grid-template-columns:1.05fr .95fr;gap:52px}
+.copy{max-width:550px}.eyebrow{font-size:12px;letter-spacing:.4px;color:#d9b17a}
+.hero h1{font:700 clamp(56px,7vw,82px)/1.15 'Amiri',serif;margin:8px 0 5px;color:#e8c18b;text-shadow:none}
+.hero h2{font:800 clamp(28px,3.5vw,43px)/1.55 'Cairo',sans-serif;letter-spacing:0;margin:0 0 13px;max-width:520px}
+.hero p{font:400 15px/2 'Cairo',sans-serif;color:#e5d4c1;max-width:450px}
+.cta{border-radius:12px;background:#d9b17a;color:#24150d;padding:13px 22px;font-size:14px;box-shadow:none;margin-top:22px;transition:transform .2s,background .2s}.cta:hover{transform:translateY(-2px);background:#e8c18b}
+.visual{height:300px;max-width:450px;width:100%;justify-self:end;align-self:center}
+.visual img{mask-image:none;border-radius:24px;filter:none;border:1px solid #e7c18b55;box-shadow:0 22px 50px #0003;object-fit:cover}
+.note{bottom:14px;right:14px;border-radius:10px;background:#21130dd9;border-color:#ffffff25;font:600 11px 'Cairo',sans-serif}
+main{max-width:1180px;padding:34px 24px 70px}
+.categories{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 36px}
+.category{min-width:0;min-height:84px;border-radius:16px;border:1px solid var(--border);background:#fffdf9;box-shadow:0 3px 12px #38201408;color:#4a3020;font:700 13px 'Cairo',sans-serif;gap:6px;transition:transform .18s,border-color .18s,background .18s}
+.category .ico{font-size:22px;line-height:1.2}.category:hover{transform:translateY(-2px);border-color:#cba777;background:#fff9f0}.category.active{background:#3a2116;border-color:#3a2116;color:#fff6e9;transform:none;box-shadow:0 7px 18px #3a21161c}
+.heading{display:flex;align-items:center;gap:15px;margin:0 0 18px;min-width:0}
+.heading h3{font:800 clamp(22px,3vw,29px)/1.5 'Cairo',sans-serif;letter-spacing:0;margin:0;white-space:normal;overflow-wrap:anywhere}
+.heading:after{content:'';height:2px;flex:0 1 75px;max-width:75px;background:#c89a5b;border-radius:2px}
+.tools{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.search{max-width:none;flex:1;min-width:0}.search input{height:52px;border-radius:14px;border:1px solid #e5d4c0;background:#fffdf9;padding:0 48px 0 16px;font-size:14px;color:var(--text)}.search input:focus{border-color:#bd915c;box-shadow:0 0 0 3px #c89a5b20}.search span{right:16px;top:10px;font-size:22px}.count{font:600 12px 'Cairo',sans-serif;white-space:nowrap;color:var(--sub)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:0 0 22px}
+.filter{border-radius:10px;border:1px solid #e5d4c0;background:#fffdf9;color:#70553c;padding:9px 15px;font:700 12px 'Cairo',sans-serif;white-space:normal;transition:background .18s,border-color .18s}.filter.active{background:#3a2116;color:#fff6e9;border-color:#3a2116}.filter:hover{border-color:#cba777}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.dish{min-width:0;border:1px solid #e9dccb;border-radius:18px;background:#fffdf9;box-shadow:0 4px 18px #3a21160a;transition:transform .2s,box-shadow .2s,border-color .2s}
+.dish:hover,.dish:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px #3a21161a;border-color:#d6b58b;outline:none}
+.dish-img{height:auto;aspect-ratio:1.42/1;background:#f0e4d5;overflow:hidden}
+.dish-img img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}.dish:hover .dish-img img{transform:scale(1.035)}
+.dish-img.image-failed{aspect-ratio:1.42/1;display:grid;place-items:center}.dish-img.image-failed:before{font-size:30px}.dish-img.image-failed:after{font:700 12px 'Cairo',sans-serif;bottom:10px;color:#6d4c31}
+.info{padding:14px 15px 13px}.info h4{font:800 15px/1.6 'Cairo',sans-serif;margin:0 0 5px;overflow-wrap:anywhere}.info p{font:400 11.5px/1.8 'Cairo',sans-serif;color:#806b58;margin:0;min-height:0}
+.foot{margin-top:12px;padding-top:10px;border-top:1px solid #f0e5d8;gap:8px}.price{font:800 14px 'Cairo',sans-serif;color:#76502d;white-space:nowrap}.price small{font:600 10px 'Cairo',sans-serif;color:#927a63}.details{border-radius:9px;background:#3a2116;color:#fff7ed;padding:7px 11px;font:700 11px 'Cairo',sans-serif;white-space:nowrap}.details:hover{background:#563722}
+.promo{border-radius:18px;min-height:150px;padding:28px 32px;background:linear-gradient(100deg,#24140ceF,#3a2116c9),url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1300&q=85') center/cover;margin-top:40px;border:1px solid #ffffff18;box-shadow:none}.promo h3{font:700 28px/1.5 'Amiri',serif;color:#e8c18b}.promo p{font:400 13px 'Cairo',sans-serif;color:#e8d7c3}.promo button{border-radius:10px;background:#d9b17a;font:700 13px 'Cairo',sans-serif;padding:12px 18px}
+footer{background:#21130d;padding:27px 24px}.foot-inner{max-width:1180px}.foot-brand{font:700 24px 'Amiri',serif}.foot-inner small{font:500 11px 'Cairo',sans-serif;color:#c8ad91}
+.modal-card{border-radius:20px;background:#fffaf3;border:1px solid #e8d9c7}.modal-body h3{font:800 24px 'Cairo',sans-serif}.modal-body p{font:400 13px/1.9 'Cairo',sans-serif;color:#806b58}.modal-price{font:800 20px 'Cairo',sans-serif;color:#76502d}.close{border-radius:10px}
+@media(max-width:950px){.hero-content{gap:28px;min-height:360px}.visual{height:250px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ .nav{padding:12px 15px;grid-template-columns:40px minmax(0,1fr) auto;gap:8px}.nav-left{justify-self:start}.brand{gap:8px}.brand strong{font:800 17px 'Cairo',sans-serif;letter-spacing:1.2px}.brand small{font-size:7px;letter-spacing:1.8px}.mark{width:34px;height:34px;font-size:21px}.round{width:36px;height:36px}.nav-menu{padding:9px 11px;font-size:11px;white-space:nowrap}
+ .hero-content{display:flex;flex-direction:column-reverse;gap:14px;padding:22px 20px 30px;text-align:center;min-height:0}.copy{width:100%;max-width:480px;margin:0 auto}.visual{width:100%;max-width:360px;height:auto;aspect-ratio:2.1/1;margin:0 auto}.visual img{border-radius:16px}.note{bottom:8px;right:8px;font-size:10px;padding:7px 10px}.eyebrow{font-size:11px}.hero h1{font:700 43px/1.2 'Amiri',serif;margin:2px 0 6px}.hero h2{font:800 23px/1.55 'Cairo',sans-serif;margin:0 0 8px}.hero p{font:400 13px/1.9 'Cairo',sans-serif;margin:0 auto;max-width:360px}.cta{margin-top:15px;padding:11px 19px;font-size:13px}
+ main{padding:20px 15px 42px}.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:29px}.category{min-height:76px;border-radius:14px;padding:8px 5px;font-size:11.5px;gap:5px}.category .ico{font-size:21px}
+ .heading{margin:0 0 14px;gap:10px;align-items:center}.heading h3{font:800 21px/1.65 'Cairo',sans-serif;white-space:normal;overflow:visible;max-width:100%}.heading:after{flex:0 0 28px;width:28px;max-width:28px}
+ .tools{flex-wrap:wrap;gap:7px;margin-bottom:12px}.search{flex:1 1 100%;width:100%}.search input{height:49px;font-size:13px;border-radius:13px}.count{margin-inline-start:2px;font-size:11px}
+ .filters{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:18px}.filter{padding:8px 11px;font-size:11px;border-radius:9px;max-width:100%}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dish{border-radius:15px}.dish-img{aspect-ratio:1.18/1}.info{padding:10px 10px 11px}.info h4{font:800 13px/1.6 'Cairo',sans-serif}.info p{font:400 10px/1.75 'Cairo',sans-serif}.foot{margin-top:9px;padding-top:8px;gap:5px}.price{font:800 11.5px 'Cairo',sans-serif}.price small{font-size:9px}.details{font:700 10px 'Cairo',sans-serif;padding:6px 8px}
+ .promo{margin-top:27px;padding:22px 16px;flex-direction:column;text-align:center;gap:13px;border-radius:15px}.promo h3{font:700 23px/1.5 'Amiri',serif}.promo p{font-size:12px}.promo button{font-size:12px}
+ footer{padding:23px 15px}.foot-inner{gap:7px;text-align:center}.foot-brand{font-size:22px}.foot-inner small{font-size:10px}
+ .modal{padding:13px}.modal-card{border-radius:17px}.modal-img{height:190px}.modal-body{padding:17px}.modal-body h3{font-size:21px}.modal-body p{font-size:12px}
+}
+@media(max-width:360px){.nav{grid-template-columns:34px minmax(0,1fr) auto;padding-inline:10px}.brand strong{font-size:15px}.nav-menu{font-size:10px;padding:8px}.grid{gap:8px}.dish-img{aspect-ratio:1.05/1}.info{padding:9px}.info h4{font-size:12px}.details{padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+
 </style></head>
 <body>
 <header class="hero"><nav class="nav"><div class="nav-left"><button class="round" id="menuTop" aria-label="اذهب إلى المنيو">☰</button></div><div class="brand"><div class="mark">م</div><div><strong>MARASEEM</strong><small>RESTAURANT</small></div></div><button class="nav-menu" id="menuBtn">قائمة الطعام 🍴</button></nav>
 <div class="hero-content"><div class="copy"><div class="eyebrow">نكهة تستحق أن تُعاش</div><h1>مراسيم</h1><h2>أطباق شهية<br>بمذاق لا يُنسى</h2><p>أطباق مختارة بعناية، ومكونات طازجة، وتجربة ضيافة تليق بكم.</p><button class="cta" id="discover">⌄　اكتشف المنيو</button></div><div class="visual"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=88" alt="طبق شهي من مطبخ مراسيم"><div class="note">من مطبخ مراسيم · طازج يومياً</div></div></div></header>
-<main id="menu"><div class="categories" id="categories"></div><div class="heading"><h3>أختياراتنا المميزة</h3></div><div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن طبقك المفضل..." aria-label="ابحث عن طبق"></label><span class="count" id="count"></span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div><section class="promo"><div><h3>مراسيم ... أكثر من مجرد وجبة</h3><p>تجربة طعام مميزة في أجواء راقية</p></div><button id="about">تعرف علينا</button></section></main>
+<main id="menu"><div class="categories" id="categories"></div><div class="heading"><h3>اختياراتنا المميزة</h3></div><div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن طبقك المفضل..." aria-label="ابحث عن طبق"></label><span class="count" id="count"></span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div><section class="promo"><div><h3>مراسيم ... أكثر من مجرد وجبة</h3><p>تجربة طعام مميزة في أجواء راقية</p></div><button id="about">تعرف علينا</button></section></main>
 <footer><div class="foot-inner"><span class="foot-brand">مراسيم · MARASEEM</span><small>مذاق جميل .. ووقت أجمل ♥</small><small>© 2026 مراسيم · قائمة للعرض فقط</small></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="close" aria-label="إغلاق">×</button><div class="modal-img"><img id="modalImage" src="" alt=""></div><div class="modal-body"><h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice"></div></div></div></div>
 <script>
