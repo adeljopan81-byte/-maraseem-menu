@@ -253,12 +253,29 @@ let active="الكل",term="";
 const catBox=document.getElementById("categories"),filterBox=document.getElementById("filters"),grid=document.getElementById("grid");
 function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+c[0]+'"><span class="ico">'+c[1]+'</span><span>'+c[0]+'</span></button>').join("")}
 function renderFilters(){filterBox.innerHTML=['الكل',...new Set(dishes.map(d=>d.cat))].map(c=>'<button class="filter '+(active===c?'active':'')+'" data-filter="'+c+'">'+c+'</button>').join("")}
-function render(){const list=dishes.filter(d=>(active==="الكل"||d.cat===active)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(term));document.getElementById("count").textContent=list.length+" صنف";grid.innerHTML=list.length?list.map((d,i)=>'<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!d.img?'image-failed':'')+'" data-label="صورة الطبق قيد الإضافة">'+(d.img?'<img loading="lazy" src="'+d.img+'" alt="'+d.name+'">':'')+'</div><div class="info"><h4>'+d.name+'</h4><p>'+d.desc+'</p><div class="foot"><span class="price">'+d.price.toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>').join(""):'<div class="empty">لم نعثر على أطباق تطابق بحثك.</div>';grid.querySelectorAll(".dish").forEach(el=>{el.onclick=()=>show(list[+el.dataset.id]);el.onkeydown=e=>{if(e.key==="Enter"){show(list[+el.dataset.id])}}})}
+function handleFoodImageError(img){
+ const dish=dishes.find(d=>d.name===img.alt);
+ const tried=(img.dataset.triedIds||"").split(",").filter(Boolean);
+ const current=(img.currentSrc||img.src).match(/photo-[0-9a-zA-Z-]+/);
+ if(current&&!tried.includes(current[0]))tried.push(current[0]);
+ img.dataset.triedIds=tried.join(",");
+ const next=allFoodPhotoIds.find(id=>!usedFoodPhotoIds.has(id)&&!tried.includes(id));
+ if(next){
+  usedFoodPhotoIds.add(next);tried.push(next);img.dataset.triedIds=tried.join(",");
+  const url="https://images.unsplash.com/"+next+"?auto=format&fit=crop&w=700&q=85";
+  if(dish)dish.img=url;
+  img.onerror=()=>handleFoodImageError(img);img.src=url;
+  return;
+ }
+ img.onerror=null;img.removeAttribute("src");img.style.display="none";
+ const box=img.parentElement;if(box){box.classList.add("image-failed");box.dataset.label="الصورة غير متاحة";if(box.classList.contains("modal-img"))box.classList.add("image-failed");}
+}
+function render(){const list=dishes.filter(d=>(active==="الكل"||d.cat===active)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(term));document.getElementById("count").textContent=list.length+" صنف";grid.innerHTML=list.length?list.map((d,i)=>'<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!d.img?'image-failed':'')+'" data-label="صورة الطبق قيد الإضافة">'+(d.img?'<img loading="lazy" src="'+d.img+'" alt="'+d.name+'">':'')+'</div><div class="info"><h4>'+d.name+'</h4><p>'+d.desc+'</p><div class="foot"><span class="price">'+d.price.toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>').join(""):'<div class="empty">لم نعثر على أطباق تطابق بحثك.</div>';grid.querySelectorAll(".dish-img img").forEach(img=>{img.onerror=()=>handleFoodImageError(img)});grid.querySelectorAll(".dish").forEach(el=>{el.onclick=()=>show(list[+el.dataset.id]);el.onkeydown=e=>{if(e.key==="Enter"){show(list[+el.dataset.id])}}})}
 function choose(cat){active=cat;renderCategories();renderFilters();render()}
 catBox.onclick=e=>{const b=e.target.closest("[data-cat]");if(b)choose(b.dataset.cat)};filterBox.onclick=e=>{const b=e.target.closest("[data-filter]");if(b)choose(b.dataset.filter)};
 document.getElementById("search").oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
 const go=()=>document.getElementById("menu").scrollIntoView({behavior:"smooth"});document.getElementById("discover").onclick=go;document.getElementById("menuBtn").onclick=document.getElementById("menuTop").onclick=go;
-function show(d){document.getElementById("modalTitle").textContent=d.name;document.getElementById("modalDesc").textContent=d.desc+" · "+d.cat;document.getElementById("modalPrice").textContent=d.price.toLocaleString("en-US")+" ريال يمني";const mi=document.getElementById("modalImage"),mb=mi.parentElement;mb.classList.toggle("image-failed",!d.img);mb.dataset.label=d.img?"":"صورة الطبق قيد الإضافة";if(d.img){mi.style.display="block";mi.src=d.img;mi.alt=d.name}else{mi.removeAttribute("src");mi.style.display="none";mi.alt=""}document.getElementById("modal").classList.add("open")}
+function show(d){document.getElementById("modalTitle").textContent=d.name;document.getElementById("modalDesc").textContent=d.desc+" · "+d.cat;document.getElementById("modalPrice").textContent=d.price.toLocaleString("en-US")+" ريال يمني";const mi=document.getElementById("modalImage"),mb=mi.parentElement;mb.classList.toggle("image-failed",!d.img);mb.dataset.label=d.img?"":"صورة الطبق قيد الإضافة";if(d.img){mi.style.display="block";mi.onerror=()=>handleFoodImageError(mi);mi.src=d.img;mi.alt=d.name}else{mi.onerror=null;mi.removeAttribute("src");mi.style.display="none";mi.alt=""}document.getElementById("modal").classList.add("open")}
 function close(){document.getElementById("modal").classList.remove("open")}document.getElementById("close").onclick=close;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")close()};document.onkeydown=e=>{if(e.key==="Escape")close()};document.getElementById("about").onclick=()=>alert("مراسيم — تجربة طعام مميزة في أجواء راقية.");
 renderCategories();renderFilters();render();
 </script></body></html>
