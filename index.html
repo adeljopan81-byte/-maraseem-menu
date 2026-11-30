@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b210d"><meta name="description" content="منيو مراسيم الإلكتروني"><title>مراسيم | قائمة الطعام</title><link rel="preconnect" href="https://images.unsplash.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b210d"><meta name="description" content="منيو مراسيم الإلكتروني"><title>مراسيم | قائمة الطعام</title><link rel="preconnect" href="https://images.unsplash.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--brown:#4b210d;--deep:#321608;--cream:#fff0dc;--paper:#fff8ee;--gold:#e7a34f;--ink:#3a1b0b;--muted:#8c6a50;--line:#e7c9a7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
 .hero{position:relative;overflow:hidden;color:#fff4e5;background:#321608 url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1900&q=85') center/cover}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,15,5,.96),rgba(45,20,8,.76) 45%,rgba(45,20,8,.2)),linear-gradient(0deg,#32160870,transparent 40%)}
@@ -11,7 +11,7 @@ main{max-width:1280px;margin:auto;padding:24px 25px 65px}.categories{display:gri
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.dish{background:#fff7ec;border:1px solid #e9c9a6;border-radius:17px;overflow:hidden;box-shadow:0 5px 15px #65330d12;transition:.25s;cursor:pointer}.dish:hover,.dish:focus-visible{transform:translateY(-5px);box-shadow:0 15px 28px #65330d20;outline:2px solid #dba05b;outline-offset:2px}.dish-img{height:180px;background:#ead2b5;overflow:hidden}.dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.dish:hover img{transform:scale(1.06)}.info{padding:13px 14px}.info h4{font-size:17px;margin:0 0 5px;font-weight:800}.info p{font-size:12px;color:#8a674b;margin:0;line-height:1.6;min-height:18px}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #ecd5ba}.price{font-weight:800;color:#4b210d}.price small{font-size:10px;color:#8c6a50}.details{border:0;border-radius:20px;background:#4b210d;color:#fff1df;padding:7px 11px;font-size:11px;font-weight:700}.empty{grid-column:1/-1;text-align:center;padding:38px;color:var(--muted)}
 .promo{margin-top:38px;min-height:160px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px 32px;color:#fff0dc;background:linear-gradient(90deg,#321608ee,#32160880),url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1300&q=85') center/cover}.promo h3{font:700 31px Amiri;margin:0 0 4px;color:#f2bc70}.promo p{margin:0;color:#f6e2cd}.promo button{border:0;border-radius:24px;background:#e7a34f;color:#381909;padding:11px 22px;font-weight:800}
 footer{background:#3b1a0a;color:#f1d8b9;padding:25px}.foot-inner{max-width:1280px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}.foot-brand{font:27px Amiri}.foot-inner small{color:#d0ad85}
-.modal{position:fixed;inset:0;z-index:9;background:#1e0d07b8;backdrop-filter:blur(6px);display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(440px,100%);background:#fff8ee;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 25px 70px #0005}.modal-img{height:225px}.modal-img img{width:100%;height:100%;object-fit:cover}.modal-img.image-failed{display:grid;place-items:center;background:linear-gradient(145deg,#f4e6d6,#e7d0b5)}.modal-img.image-failed:after{content:attr(data-label);font:700 13px Cairo,sans-serif;color:#6d4c31}.modal-body{padding:20px 22px 24px}.modal-body h3{font-size:25px;margin:0 0 8px}.modal-body p{line-height:1.8;color:#8a674b}.modal-price{font-size:22px;font-weight:800;color:#4b210d}.close{position:absolute;top:12px;left:12px;border:0;border-radius:50%;width:38px;height:38px;background:#fff8eef0;color:#4b210d;font-size:25px}
+.modal{position:fixed;inset:0;z-index:9;background:#1e0d07b8;backdrop-filter:blur(6px);display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(440px,100%);background:#fff8ee;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 25px 70px #0005}.modal-img{height:225px}.modal-img img{width:100%;height:100%;object-fit:cover}.modal-body{padding:20px 22px 24px}.modal-body h3{font-size:25px;margin:0 0 8px}.modal-body p{line-height:1.8;color:#8a674b}.modal-price{font-size:22px;font-weight:800;color:#4b210d}.close{position:absolute;top:12px;left:12px;border:0;border-radius:50%;width:38px;height:38px;background:#fff8eef0;color:#4b210d;font-size:25px}
 @media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.nav{padding:12px 13px;grid-template-columns:1fr auto 1fr}.brand strong{font-size:21px}.mark{width:36px;height:36px}.nav-menu{padding:9px 12px;font-size:12px}.round{width:36px;height:36px}.hero-content{grid-template-columns:1fr;padding:23px 18px 32px;text-align:center;gap:4px}.copy{margin:auto}.hero h1{font-size:57px}.hero h2{font-size:28px}.hero p{font-size:15px}.visual{height:205px;grid-row:1}.note{right:5px;bottom:0}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.category{min-height:75px;border-radius:15px;font-size:12px}.category .ico{font-size:21px}main{padding:19px 13px 43px}.heading h3{font-size:23px}.heading:after{width:50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dish-img{height:135px}.info{padding:10px}.info h4{font-size:14px}.info p{font-size:11px}.price{font-size:13px}.details{padding:6px 9px;font-size:10px}.promo{padding:22px 17px;flex-direction:column;text-align:center;gap:14px}.promo h3{font-size:26px}.foot-inner{flex-direction:column;text-align:center}.search{min-width:100%;max-width:none}.tools{flex-wrap:wrap}}@media(max-width:360px){.grid{grid-template-columns:1fr}.dish-img{height:180px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* Premium refinement: clearer hierarchy, richer food cards, and calmer mobile layout */
@@ -53,141 +53,23 @@ footer{background:linear-gradient(135deg,#2b1308,#4a2512)}
 @media(max-width:950px){.hero{min-height:auto}.grid{gap:13px}.dish-img{height:170px}}
 @media(max-width:650px){.hero:before{background:linear-gradient(180deg,rgba(31,13,5,.78),rgba(31,13,5,.92))}.hero-content{padding-top:18px}.visual img{mask-image:radial-gradient(ellipse,black 68%,transparent 84%)}.grid{gap:11px}.dish-img{height:145px}.info{padding:10px 11px}.info h4{font-size:14px}.price{font-size:13px}.categories{gap:8px}.category{box-shadow:0 4px 13px #6b3c1810}}
 
-/* Mobile-first redesign: compact categories, unclipped headings, clean chips and refined dish cards */
-.hero{min-height:0;background-position:center 45%}
-.hero:before{background:linear-gradient(180deg,rgba(25,10,4,.76),rgba(34,14,5,.9))}
-.hero-content{padding:38px 28px 48px;max-width:1100px;grid-template-columns:1fr 1fr;gap:36px}
-.copy{max-width:560px}
-.hero h1{font-size:clamp(56px,7vw,84px)}
-.hero h2{max-width:520px}
-.visual{height:330px}
-main{max-width:1160px}
-.categories{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.category{min-width:0;min-height:90px;border-radius:18px}
-.heading{justify-content:flex-start;min-width:0;flex-wrap:wrap}
-.heading h3{font-size:clamp(22px,3vw,30px);white-space:normal;line-height:1.35}
-.heading:after{flex:0 1 70px;max-width:70px}
-.filters{flex-wrap:wrap;overflow:visible;padding-bottom:12px}
-.filter{flex:0 0 auto}
-.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
-.dish{min-width:0}
-.dish-img{position:relative;height:190px}
-.dish-img img{display:block}
-.dish-img.image-failed{display:grid;place-items:center;background:linear-gradient(145deg,#f5e6d3,#e5c8a4);color:#70452a}
-.dish-img.image-failed:before{content:"🍽";font-size:32px;opacity:.7}
-.dish-img.image-failed:after{content:attr(data-label);position:absolute;inset:auto 10px 12px;text-align:center;font-weight:700;font-size:13px}
-@media(max-width:950px){.hero-content{grid-template-columns:1fr 1fr;padding:30px 22px 38px}.visual{height:270px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dish-img{height:170px}}
-@media(max-width:650px){
- .hero{min-height:0}
- .nav{padding:11px 14px}
- .hero-content{display:flex;flex-direction:column-reverse;gap:8px;padding:17px 20px 30px;text-align:center}
- .visual{width:100%;height:160px;max-width:320px;margin:auto}
- .visual img{mask-image:none;border-radius:18px;filter:none;border:1px solid #f0d0a34d}
- .note{right:8px;bottom:8px}
- .copy{width:100%;max-width:500px}
- .eyebrow{font-size:11px}
- .hero h1{font-size:45px;margin:5px 0 7px}
- .hero h2{font-size:25px;line-height:1.3;margin-bottom:9px}
- .hero p{font-size:14px;line-height:1.65;max-width:340px;margin:auto}
- .cta{margin-top:14px;padding:12px 22px;font-size:14px}
- main{padding:15px 14px 38px}
- .categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:23px}
- .category{min-height:73px;border-radius:15px;gap:5px;font-size:12px;padding:8px 4px}
- .category .ico{font-size:22px}
- .heading{margin:15px 0 12px;gap:10px}
- .heading h3{font-size:23px;line-height:1.4}
- .heading:after{width:35px;flex-basis:35px;height:2px}
- .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px}
- .search{min-width:0;width:100%;max-width:none;flex:1 1 100%}
- .search input{padding:12px 42px 12px 13px;font-size:14px}
- .count{font-size:11px;margin-right:3px}
- .filters{gap:7px;flex-wrap:wrap;overflow:visible;padding:2px 0 13px}
- .filter{padding:8px 12px;font-size:12px}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .dish{border-radius:16px}
- .dish-img{height:132px}
- .info{padding:10px 10px 11px}
- .info h4{font-size:14px;line-height:1.35;margin-bottom:4px}
- .info p{font-size:10.5px;line-height:1.55;min-height:0}
- .foot{margin-top:8px;padding-top:8px;gap:5px}
- .price{font-size:12px}
- .price small{font-size:9px}
- .details{font-size:10px;padding:6px 8px}
- .promo{margin-top:25px;min-height:0;border-radius:17px;padding:20px 15px}
- .promo h3{font-size:24px}
- .promo p{font-size:13px}
- footer{padding:22px 14px}
- .foot-inner{gap:7px}
- .foot-brand{font-size:23px}
-}
-@media(max-width:380px){.dish-img{height:115px}.info h4{font-size:13px}.details{padding:5px 7px}}
-
-/* MARASEEM visual system refresh — clean typography, intentional spacing, responsive composition */
-
-:root{--espresso:#21130d;--chocolate:#3a2116;--ivory:#fffaf3;--cream:#f4e9da;--gold:#c89a5b;--text:#2b1b12;--sub:#7d6653;--border:#e8d9c7}
-*{box-sizing:border-box}
-html{scroll-padding-top:18px;overflow-x:hidden}
-body{font-family:'Cairo',sans-serif;background:var(--ivory);color:var(--text);overflow-x:hidden;font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
-button,input{font-family:inherit}
-.hero{min-height:0;background:radial-gradient(ellipse at 78% 20%,#60402a 0%,transparent 36%),linear-gradient(135deg,#1d100a 0%,#382014 56%,#21130d 100%);color:#fff8ef}
-.hero:before{background:linear-gradient(110deg,rgba(24,13,8,.28),rgba(24,13,8,.08));pointer-events:none}
-.nav{max-width:1180px;padding:18px 24px;border-bottom:1px solid #ffffff20}
-.brand{gap:12px}.brand strong{font:700 25px 'Cairo',sans-serif;letter-spacing:2px;color:#fff8ef}.brand small{font:600 9px 'Cairo',sans-serif;letter-spacing:2.6px;color:#d8b98e}
-.mark{font:700 24px 'Amiri',serif;color:#e7c18d;border-color:#b58b58;background:#ffffff08}
-.round{border-radius:13px;background:#ffffff08;border-color:#ffffff2b;transition:background .2s}.round:hover{background:#ffffff18}
-.nav-menu{border-radius:12px;background:#d9b17a;padding:11px 17px;font-size:13px;box-shadow:none}
-.hero-content{max-width:1180px;min-height:410px;padding:52px 24px 60px;grid-template-columns:1.05fr .95fr;gap:52px}
-.copy{max-width:550px}.eyebrow{font-size:12px;letter-spacing:.4px;color:#d9b17a}
-.hero h1{font:700 clamp(56px,7vw,82px)/1.15 'Amiri',serif;margin:8px 0 5px;color:#e8c18b;text-shadow:none}
-.hero h2{font:800 clamp(28px,3.5vw,43px)/1.55 'Cairo',sans-serif;letter-spacing:0;margin:0 0 13px;max-width:520px}
-.hero p{font:400 15px/2 'Cairo',sans-serif;color:#e5d4c1;max-width:450px}
-.cta{border-radius:12px;background:#d9b17a;color:#24150d;padding:13px 22px;font-size:14px;box-shadow:none;margin-top:22px;transition:transform .2s,background .2s}.cta:hover{transform:translateY(-2px);background:#e8c18b}
-.visual{height:300px;max-width:450px;width:100%;justify-self:end;align-self:center}.visual{position:relative;isolation:isolate}.visual:before{content:"";position:absolute;z-index:0;inset:8% 7% 4% 7%;border-radius:48% 42% 46% 40%;background:radial-gradient(ellipse at 50% 45%,#f0d6b3 0%,#c89a5b 48%,#6e4327 76%,#3a2116 100%);box-shadow:0 18px 40px #12080355;border:1px solid #e8c18b80;transform:rotate(-5deg)}.visual:after{content:"";position:absolute;z-index:0;width:70px;height:70px;left:3%;top:5%;border:1px solid #e8c18b65;border-radius:50%;box-shadow:0 0 0 12px #e8c18b12,0 0 0 24px #e8c18b08;pointer-events:none}.visual img{position:relative;z-index:1}.visual .note{z-index:2}
-.visual img{mask-image:none;border-radius:24px;filter:none;border:1px solid #e7c18b55;box-shadow:0 22px 50px #0003;object-fit:cover}
-.note{bottom:14px;right:14px;border-radius:10px;background:#21130dd9;border-color:#ffffff25;font:600 11px 'Cairo',sans-serif}
-main{max-width:1180px;padding:34px 24px 70px}
-.categories{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:0 0 36px}
-.category{min-width:0;min-height:84px;border-radius:16px;border:1px solid var(--border);background:#fffdf9;box-shadow:0 3px 12px #38201408;color:#4a3020;font:700 13px 'Cairo',sans-serif;gap:6px;transition:transform .18s,border-color .18s,background .18s}
-.category .ico{font-size:22px;line-height:1.2}.category:hover{transform:translateY(-2px);border-color:#cba777;background:#fff9f0}.category.active{background:#3a2116;border-color:#3a2116;color:#fff6e9;transform:none;box-shadow:0 7px 18px #3a21161c}
-.heading{display:flex;align-items:center;gap:15px;margin:0 0 18px;min-width:0}
-.heading h3{font:800 clamp(22px,3vw,29px)/1.5 'Cairo',sans-serif;letter-spacing:0;margin:0;white-space:normal;overflow-wrap:anywhere}
-.heading:after{content:'';height:2px;flex:0 1 75px;max-width:75px;background:#c89a5b;border-radius:2px}
-.tools{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.search{max-width:none;flex:1;min-width:0}.search input{height:52px;border-radius:14px;border:1px solid #e5d4c0;background:#fffdf9;padding:0 48px 0 16px;font-size:14px;color:var(--text)}.search input:focus{border-color:#bd915c;box-shadow:0 0 0 3px #c89a5b20}.search span{right:16px;top:10px;font-size:22px}.count{font:600 12px 'Cairo',sans-serif;white-space:nowrap;color:var(--sub)}
-.filters{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:0 0 22px}
-.filter{border-radius:10px;border:1px solid #e5d4c0;background:#fffdf9;color:#70553c;padding:9px 15px;font:700 12px 'Cairo',sans-serif;white-space:normal;transition:background .18s,border-color .18s}.filter.active{background:#3a2116;color:#fff6e9;border-color:#3a2116}.filter:hover{border-color:#cba777}
-.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.dish{min-width:0;border:1px solid #e9dccb;border-radius:18px;background:#fffdf9;box-shadow:0 4px 18px #3a21160a;transition:transform .2s,box-shadow .2s,border-color .2s}
-.dish:hover,.dish:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px #3a21161a;border-color:#d6b58b;outline:none}
-.dish-img{height:auto;aspect-ratio:1.42/1;background:#f0e4d5;overflow:hidden}
-.dish-img img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}.dish:hover .dish-img img{transform:scale(1.035)}
-.dish-img.image-failed{aspect-ratio:1.42/1;display:grid;place-items:center}.dish-img.image-failed:before{font-size:30px}.dish-img.image-failed:after{font:700 12px 'Cairo',sans-serif;bottom:10px;color:#6d4c31}
-.info{padding:14px 15px 13px}.info h4{font:800 15px/1.6 'Cairo',sans-serif;margin:0 0 5px;overflow-wrap:anywhere}.info p{font:400 11.5px/1.8 'Cairo',sans-serif;color:#806b58;margin:0;min-height:0}
-.foot{margin-top:12px;padding-top:10px;border-top:1px solid #f0e5d8;gap:8px}.price{font:800 14px 'Cairo',sans-serif;color:#76502d;white-space:nowrap}.price small{font:600 10px 'Cairo',sans-serif;color:#927a63}.details{border-radius:9px;background:#3a2116;color:#fff7ed;padding:7px 11px;font:700 11px 'Cairo',sans-serif;white-space:nowrap}.details:hover{background:#563722}
-.promo{border-radius:18px;min-height:150px;padding:28px 32px;background:linear-gradient(100deg,#24140ceF,#3a2116c9),url('https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=1300&q=85') center/cover;margin-top:40px;border:1px solid #ffffff18;box-shadow:none}.promo h3{font:700 28px/1.5 'Amiri',serif;color:#e8c18b}.promo p{font:400 13px 'Cairo',sans-serif;color:#e8d7c3}.promo button{border-radius:10px;background:#d9b17a;font:700 13px 'Cairo',sans-serif;padding:12px 18px}
-footer{background:#21130d;padding:27px 24px}.foot-inner{max-width:1180px}.foot-brand{font:700 24px 'Amiri',serif}.foot-inner small{font:500 11px 'Cairo',sans-serif;color:#c8ad91}
-.modal-card{border-radius:20px;background:#fffaf3;border:1px solid #e8d9c7}.modal-body h3{font:800 24px 'Cairo',sans-serif}.modal-body p{font:400 13px/1.9 'Cairo',sans-serif;color:#806b58}.modal-price{font:800 20px 'Cairo',sans-serif;color:#76502d}.close{border-radius:10px}
-@media(max-width:950px){.hero-content{gap:28px;min-height:360px}.visual{height:250px}.categories{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:650px){
- .nav{padding:12px 15px;grid-template-columns:40px minmax(0,1fr) auto;gap:8px}.nav-left{justify-self:start}.brand{gap:8px}.brand strong{font:800 17px 'Cairo',sans-serif;letter-spacing:1.2px}.brand small{font-size:7px;letter-spacing:1.8px}.mark{width:34px;height:34px;font-size:21px}.round{width:36px;height:36px}.nav-menu{padding:9px 11px;font-size:11px;white-space:nowrap}
- .hero-content{display:flex;flex-direction:column-reverse;gap:14px;padding:22px 20px 30px;text-align:center;min-height:0}.copy{width:100%;max-width:480px;margin:0 auto}.visual{width:100%;max-width:360px;height:auto;aspect-ratio:2.1/1;margin:0 auto}.visual img{border-radius:16px}.note{bottom:8px;right:8px;font-size:10px;padding:7px 10px}.eyebrow{font-size:11px}.hero h1{font:700 43px/1.2 'Amiri',serif;margin:2px 0 6px}.hero h2{font:800 23px/1.55 'Cairo',sans-serif;margin:0 0 8px}.hero p{font:400 13px/1.9 'Cairo',sans-serif;margin:0 auto;max-width:360px}.cta{margin-top:15px;padding:11px 19px;font-size:13px}
- main{padding:20px 15px 42px}.categories{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:29px}.category{min-height:76px;border-radius:14px;padding:8px 5px;font-size:11.5px;gap:5px}.category .ico{font-size:21px}
- .heading{margin:0 0 14px;gap:10px;align-items:center}.heading h3{font:800 21px/1.65 'Cairo',sans-serif;white-space:normal;overflow:visible;max-width:100%}.heading:after{flex:0 0 28px;width:28px;max-width:28px}
- .tools{flex-wrap:wrap;gap:7px;margin-bottom:12px}.search{flex:1 1 100%;width:100%}.search input{height:49px;font-size:13px;border-radius:13px}.count{margin-inline-start:2px;font-size:11px}
- .filters{display:flex;flex-wrap:wrap;gap:7px;padding-bottom:18px}.filter{padding:8px 11px;font-size:11px;border-radius:9px;max-width:100%}
- .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.dish{border-radius:15px}.dish-img{aspect-ratio:1.18/1}.info{padding:10px 10px 11px}.info h4{font:800 13px/1.6 'Cairo',sans-serif}.info p{font:400 10px/1.75 'Cairo',sans-serif}.foot{margin-top:9px;padding-top:8px;gap:5px}.price{font:800 11.5px 'Cairo',sans-serif}.price small{font-size:9px}.details{font:700 10px 'Cairo',sans-serif;padding:6px 8px}
- .promo{margin-top:27px;padding:22px 16px;flex-direction:column;text-align:center;gap:13px;border-radius:15px}.promo h3{font:700 23px/1.5 'Amiri',serif}.promo p{font-size:12px}.promo button{font-size:12px}
- footer{padding:23px 15px}.foot-inner{gap:7px;text-align:center}.foot-brand{font-size:22px}.foot-inner small{font-size:10px}
- .modal{padding:13px}.modal-card{border-radius:17px}.modal-img{height:190px}.modal-body{padding:17px}.modal-body h3{font-size:21px}.modal-body p{font-size:12px}
-}
-@media(max-width:360px){.nav{grid-template-columns:34px minmax(0,1fr) auto;padding-inline:10px}.brand strong{font-size:15px}.nav-menu{font-size:10px;padding:8px}.grid{gap:8px}.dish-img{aspect-ratio:1.05/1}.info{padding:9px}.info h4{font-size:12px}.details{padding:5px 7px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+/* Keep the original Maraseem look; add only the subtle featured-dish backdrop and image fallback. */
+.visual{position:relative;isolation:isolate}
+.visual:before{content:"";position:absolute;z-index:0;inset:8% 7% 4%;border-radius:48% 42% 46% 40%;background:radial-gradient(ellipse at 50% 45%,#f0d6b3 0%,#c89a5b 48%,#6e4327 76%,#3a2116 100%);box-shadow:0 18px 40px #12080355;border:1px solid #e8c18b80;transform:rotate(-5deg)}
+.visual img{position:relative;z-index:1}
+.visual .note{z-index:2}
+.dish-img.image-failed{display:grid;place-items:center;background:linear-gradient(145deg,#f5e6d3,#e5c8a4);position:relative;color:#70452a}
+.dish-img.image-failed:before{content:"🍽";font-size:30px;opacity:.65}
+.dish-img.image-failed:after{content:attr(data-label);position:absolute;inset:auto 8px 10px;text-align:center;font-size:12px;font-weight:700}
+.modal-img.image-failed{display:grid;place-items:center;background:linear-gradient(145deg,#f4e6d6,#e7d0b5)}
+.modal-img.image-failed:after{content:attr(data-label);font-size:13px;font-weight:700;color:#6d4c31}
+@media(max-width:650px){.visual:before{inset:12% 10% 5%}.visual img{z-index:1}}
 
 </style></head>
 <body>
 <header class="hero"><nav class="nav"><div class="nav-left"><button class="round" id="menuTop" aria-label="اذهب إلى المنيو">☰</button></div><div class="brand"><div class="mark">م</div><div><strong>MARASEEM</strong><small>RESTAURANT</small></div></div><button class="nav-menu" id="menuBtn">قائمة الطعام 🍴</button></nav>
 <div class="hero-content"><div class="copy"><div class="eyebrow">نكهة تستحق أن تُعاش</div><h1>مراسيم</h1><h2>أطباق شهية<br>بمذاق لا يُنسى</h2><p>أطباق مختارة بعناية، ومكونات طازجة، وتجربة ضيافة تليق بكم.</p><button class="cta" id="discover">⌄　اكتشف المنيو</button></div><div class="visual"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1000&q=88" alt="طبق شهي من مطبخ مراسيم"><div class="note">من مطبخ مراسيم · طازج يومياً</div></div></div></header>
-<main id="menu"><div class="categories" id="categories"></div><div class="heading"><h3>اختياراتنا المميزة</h3></div><div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن طبقك المفضل..." aria-label="ابحث عن طبق"></label><span class="count" id="count"></span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div><section class="promo"><div><h3>مراسيم ... أكثر من مجرد وجبة</h3><p>تجربة طعام مميزة في أجواء راقية</p></div><button id="about">تعرف علينا</button></section></main>
+<main id="menu"><div class="categories" id="categories"></div><div class="heading"><h3>أختياراتنا المميزة</h3></div><div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن طبقك المفضل..." aria-label="ابحث عن طبق"></label><span class="count" id="count"></span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div><section class="promo"><div><h3>مراسيم ... أكثر من مجرد وجبة</h3><p>تجربة طعام مميزة في أجواء راقية</p></div><button id="about">تعرف علينا</button></section></main>
 <footer><div class="foot-inner"><span class="foot-brand">مراسيم · MARASEEM</span><small>مذاق جميل .. ووقت أجمل ♥</small><small>© 2026 مراسيم · قائمة للعرض فقط</small></div></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="close" aria-label="إغلاق">×</button><div class="modal-img"><img id="modalImage" src="" alt=""></div><div class="modal-body"><h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice"></div></div></div></div>
 <script>
