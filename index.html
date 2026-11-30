@@ -61,36 +61,17 @@ footer{background:linear-gradient(135deg,#2b1308,#4a2512)}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="close" aria-label="إغلاق">×</button><div class="modal-img"><img id="modalImage" src="" alt=""></div><div class="modal-body"><h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice"></div></div></div></div>
 <script>
 
-// Each menu item gets a separate, dish-relevant image request (unique lock prevents repeated selections).
-let foodPhotoLock=1;
+// Stable Unsplash image URLs; avoids the unreliable random-image service that caused blank images.
+const foodPhotoBank=[
+"photo-1568901346375-23c9450c58cd", "photo-1578985545062-69928b1d9587", "photo-1571407970349-bc81e7e96d47", "photo-1529006557810-274b9b2fc783", "photo-1573080496219-bb080dd4f877", "photo-1512621776951-a57141f2eefd", "photo-1555939594-58d7cb561ad1", "photo-1613478223719-2ab802602423", "photo-154018 ед", "photo-1546069901-ba9599a7e63", "photo-1565299624946-b28f40a0ae38", "photo-1547592180-85f173990554", "photo-1600891964599-f61ba0e24092", "photo-1603133872878-684f208fb84b", "photo-1546549032-9571cd6b27df", "photo-1559847844-5315695dadae"
+];
+let dishPhotoIndex=0;
 function foodImage(name,category){
- const n=name.toLowerCase();
- let tags="food";
- if(/برجر|burger/.test(n)) tags="burger,food";
- else if(/كيك|كيكة|تشيز|براونيز|كنافة|حلو|حلويات|مهلبية|أم علي|آيس كريم|بان كيك|cake|dessert/.test(n)) tags="cake,dessert";
- else if(/بيتزا|pizza/.test(n)) tags="pizza";
- else if(/شاورما|shawarma/.test(n)) tags="shawarma,food";
- else if(/مندي|مظبي|كبسة|برياني|زربيان|سلتة|mandi|rice/.test(n)) tags="yemeni,rice,food";
- else if(/عصير|ليمون|موهيتو|كوكتيل|ماء|مشروب|قهوة|شاي|juice|drink/.test(n)) tags="fresh,drink";
- else if(/بطاطس|fries/.test(n)) tags="french-fries";
- else if(/سلطة|فتوش|تبولة|جرجير|salad/.test(n)) tags="salad,food";
- else if(/شوربة|soup/.test(n)) tags="soup,food";
- else if(/مشاوي|كباب|شيش|أوصال|ريش|كفتة|جوانح|طرب|grill/.test(n)) tags="grilled-meat,food";
- else if(/فول|شكشوكة|بيض|فطور|معصوب|مطبق|فتة|كبدة/.test(n)) tags="breakfast,food";
- else if(/سمبوسة|كبة|مقبلات|حمص|متبل|ورق عنب|خبز/.test(n)) tags="middle-eastern,appetizer";
- else if(/دجاج|chicken/.test(n)) tags="roast-chicken,food";
- else if(/لحم|ستيك|لحمية|meat/.test(n)) tags="steak,food";
- else if(/مكرونة|لازانيا|ألفريدو|بولونيز|pasta/.test(n)) tags="pasta,food";
- else if(/فطيرة|كرواسون|مناقيش|معجنات/.test(n)) tags="pastry,bakery";
- else if(/سمك|بحرية|جمبري/.test(n)) tags="seafood,food";
- else if(category==="الحلويات") tags="dessert,cake";
- else if(category==="المشروبات") tags="drink,beverage";
- else if(category==="المقبلات") tags="appetizer,food";
- else tags="restaurant,food";
- const lock=foodPhotoLock++;
- return "https://loremflickr.com/700/500/"+encodeURIComponent(tags)+"?lock="+lock;
+ const key=(name+" "+category).toLowerCase();
+ const preferred=/برجر/.test(key)?0:/كيك|كيكة|تشيز|براون|كنافة|حلو|حلويات|مهلبية|أم علي|آيس كريم|بان كيك/.test(key)?1:/بيتزا/.test(key)?2:/شاورما/.test(key)?3:/بطاطس/.test(key)?4:/سلطة|فتوش|تبولة/.test(key)?5:/دجاج|مشاوي|مندي|مظبي|كبسة|برياني|زربيان/.test(key)?6:/عصير|ليمون|موهيتو|كوكتيل|قهوة|شاي/.test(key)?7:((dishPhotoIndex++)%foodPhotoBank.length);
+ const id=foodPhotoBank[preferred]||foodPhotoBank[dishPhotoIndex++%foodPhotoBank.length];
+ return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=85";
 }
-
 const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=85",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85"};
 const categories=[["الكل","♨"],["الأطباق الرئيسية","🍽"],["السندويشات","🌯"],["المقبلات","🍟"],["المشروبات","🥤"],["الحلويات","🍰"]];
 const dishes=[
