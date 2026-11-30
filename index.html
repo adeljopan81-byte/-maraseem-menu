@@ -108,11 +108,13 @@ const fullGroups=[
 ["المشويات",["مشاوي مشكلة","كباب لحم","شيش طاووق","أوصال لحم","ريش غنم","كفتة مشوية","دجاج على الفحم","جوانح مشوية","طرب","مشاوي عائلية"]],
 ["الأرز والمندي والمظبي",["مندي دجاج","مندي لحم","مظبي دجاج","مظبي لحم","كبسة دجاج","كبسة لحم","برياني دجاج","برياني لحم","زربيان عدني","سلتة"]],
 ["البيتزا والمعجنات",["بيتزا مارغريتا","بيتزا خضار","بيتزا دجاج","بيتزا لحم","بيتزا مراسيم","فطيرة جبن","فطيرة زعتر","كرواسون جبن","رول دجاج","مناقيش مشكلة"]],
-["الحلويات",["تشيز كيك","كيكة الشوكولاتة","كنافة","أم علي","براونيز","آيس كريم","مهلبية","بان كيك شوكولاتة","فواكه موسمية","طبق حلوى مراسيم"]],
+["الحلويات",["تشيز كيك","كيكة الشوكولاتة","كنافة","براونيز","آيس كريم","مهلبية","بان كيك شوكولاتة","فواكه موسمية","طبق حلوى مراسيم"]],
 ["المشروبات",["ماء","مياه غازية","عصير برتقال","عصير مانجو","ليمون بالنعناع","كوكتيل فواكه","موهيتو فراولة","قهوة عربية","كابتشينو","شاي عدني"]]
 ];
 const groupCategory={"الفطور":"الأطباق الرئيسية","المقبلات":"المقبلات","السلطات":"المقبلات","الشوربات":"المقبلات","الوجبات الرئيسية":"الأطباق الرئيسية","المشويات":"الأطباق الرئيسية","الأرز والمندي والمظبي":"الأطباق الرئيسية","البيتزا والمعجنات":"الأطباق الرئيسية","الحلويات":"الحلويات","المشروبات":"المشروبات"};
 fullGroups.forEach((g,gi)=>g[1].forEach((name,i)=>{if(dishes.some(d=>d.name===name))return;const cat=groupCategory[g[0]];const img=foodImage(name,cat);dishes.push({name:name,cat:cat,price:800+((gi*7+i*3)%16)*200,desc:"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.",img:img})}));
+// If an image URL fails, replace it once with a stable fallback so the menu never shows a broken-image icon.
+document.addEventListener("error",function(e){const img=e.target;if(img&&img.tagName==="IMG"&&!img.dataset.fallback){img.dataset.fallback="1";img.src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85";img.alt=img.alt||"صورة طبق من مراسيم"}},true);
 let active="الكل",term="";
 const catBox=document.getElementById("categories"),filterBox=document.getElementById("filters"),grid=document.getElementById("grid");
 function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+c[0]+'"><span class="ico">'+c[1]+'</span><span>'+c[0]+'</span></button>').join("")}
