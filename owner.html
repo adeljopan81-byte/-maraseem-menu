@@ -10,7 +10,7 @@
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن صنف..."><button class="btn" id="manageCategories">إدارة الأقسام</button></div><div class="categoryFilters" id="categoryFilters"></div>
 <p class="hint">يمكنك تعديل اسم الطبق ووصفه وسعره وصورته، أو إيقافه مؤقتاً من المنيو. احفظ التغييرات ثم افتح معاينة قائمة الطعام.</p>
 <div id="items" class="items"><div class="loading">جارٍ تحميل أصناف المنيو...</div></div>
-<div class="notice">تنبيه: هذه النسخة التجريبية تحفظ التعديلات في متصفح هذا الجهاز فقط. حتى تظهر تعديلاتك لكل الزبائن وعلى الأجهزة الأخرى، نحتاج ربط قاعدة بيانات مشتركة (مثل Supabase) وتفعيل صلاحيات صاحب المطعم.</div>
+<div class="notice">تنبيه: تحفظ التعديلات في قاعدة بيانات مراسيم المشتركة بعد تسجيل الدخول بحساب صاحب المطعم المصرّح له. تظهر التغييرات في منيو الزبائن عند نجاح الحفظ.</div>
 </div>
 <div class="modal" id="categoryModal"><div class="dialog"><h2>إدارة أقسام المنيو</h2><p class="hint">أضف أقساماً جديدة أو احذف قسماً غير مستخدم. عند حذف قسم يحتوي أصنافاً، ستُنقل الأصناف إلى «أخرى» حتى لا تضيع.</p><div class="field"><label for="newCategory">اسم القسم الجديد</label><input id="newCategory" maxlength="50" placeholder="مثلاً: وجبات الأطفال"></div><div class="dialog-actions"><button class="btn gold" id="addCategory">إضافة القسم</button><button class="btn" id="closeCategories">إغلاق</button></div><div id="categoryList" style="display:grid;gap:9px;margin-top:18px"></div></div></div><div class="modal" id="modal"><div class="dialog"><h2 id="dialogTitle">إضافة صنف جديد</h2><form id="form"><div class="form">
 <div class="field"><label for="name">اسم الطبق</label><input id="name" required maxlength="80"></div>
