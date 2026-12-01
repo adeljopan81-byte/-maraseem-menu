@@ -294,4 +294,31 @@ function syncMenuFromOwner(){
 window.addEventListener("storage",e=>{
  if(e.key===MARASEEM_MENU_STORAGE_KEY||e.key==="maraseem_menu_categories_v1"||e.key===null)syncMenuFromOwner();
 });
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const MARASEEM_SB_URL="https://xgfjxvvhqtnwpgojcybp.supabase.co";
+const MARASEEM_SB_KEY="sb_publishable_O7LlvAMxO5l3322QKFOjsw_iKAOtqiH";
+const maraseemSupabase=window.supabase.createClient(MARASEEM_SB_URL,MARASEEM_SB_KEY);
+async function loadSharedMaraseemMenu(){
+ try{
+  const {data,error}=await maraseemSupabase.from("maraseem_menu_data").select("dishes,categories,updated_at").eq("id","main").single();
+  if(error)throw error;
+  if(Array.isArray(data.dishes)&&data.dishes.length){
+   dishes.splice(0,dishes.length,...data.dishes.filter(d=>d&&d.name));
+   if(Array.isArray(data.categories)&&data.categories.length)categories=[["الكل","♨"],...data.categories.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];
+   window.maraseemMenuDishes=dishes;
+   if(!categories.some(c=>c[0]===active))active="الكل";
+   renderCategories();renderFilters();render();
+  }
+ }catch(e){console.warn("Shared menu unavailable; displaying default menu.",e)}
+}
+loadSharedMaraseemMenu();
+maraseemSupabase.channel("maraseem-menu-live")
+ .on("postgres_changes",{event:"UPDATE",schema:"public",table:"maraseem_menu_data",filter:"id=eq.main"},payload=>{
+  const row=payload.new;if(!row)return;
+  if(Array.isArray(row.dishes)&&row.dishes.length)dishes.splice(0,dishes.length,...row.dishes.filter(d=>d&&d.name));
+  if(Array.isArray(row.categories)&&row.categories.length)categories=[["الكل","♨"],...row.categories.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];
+  window.maraseemMenuDishes=dishes;if(!categories.some(c=>c[0]===active))active="الكل";
+  renderCategories();renderFilters();render();
+ }).subscribe();
 </script></body></html>
