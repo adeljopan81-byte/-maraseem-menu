@@ -282,4 +282,16 @@ const go=()=>document.getElementById("menu").scrollIntoView({behavior:"smooth"})
 function show(d){document.getElementById("modalTitle").textContent=d.name;document.getElementById("modalDesc").textContent=d.desc+" · "+d.cat;document.getElementById("modalPrice").textContent=d.price.toLocaleString("en-US")+" ريال يمني";const mi=document.getElementById("modalImage"),mb=mi.parentElement;mb.classList.toggle("image-failed",!d.img);mb.dataset.label=d.img?"":"صورة الطبق قيد الإضافة";if(d.img){mi.style.display="block";mi.onerror=()=>handleFoodImageError(mi);mi.src=d.img;mi.alt=d.name}else{mi.onerror=null;mi.removeAttribute("src");mi.style.display="none";mi.alt=""}document.getElementById("modal").classList.add("open")}
 function close(){document.getElementById("modal").classList.remove("open")}document.getElementById("close").onclick=close;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")close()};document.onkeydown=e=>{if(e.key==="Escape")close()};document.getElementById("about").onclick=()=>alert("مراسيم — تجربة طعام مميزة في أجواء راقية.");
 renderCategories();renderFilters();render();
+function syncMenuFromOwner(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(MARASEEM_MENU_STORAGE_KEY)||"null");
+  if(Array.isArray(saved)&&saved.length)dishes.splice(0,dishes.length,...saved.filter(d=>d&&d.name));
+  const savedCats=JSON.parse(localStorage.getItem("maraseem_menu_categories_v1")||"null");
+  if(Array.isArray(savedCats)&&savedCats.length)categories=[["الكل","♨"],...savedCats.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];
+  renderCategories();renderFilters();render();
+ }catch(e){}
+}
+window.addEventListener("storage",e=>{
+ if(e.key===MARASEEM_MENU_STORAGE_KEY||e.key==="maraseem_menu_categories_v1"||e.key===null)syncMenuFromOwner();
+});
 </script></body></html>
