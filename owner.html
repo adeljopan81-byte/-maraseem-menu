@@ -34,7 +34,7 @@ const $=id=>document.getElementById(id);
 const source=$("source");
 function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function loadData(){try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(Array.isArray(saved)&&saved.length)dishes=saved;const cats=JSON.parse(localStorage.getItem(CAT_KEY)||"null");if(Array.isArray(cats)&&cats.length)menuCategories=cats;else menuCategories=[...new Set(dishes.map(d=>d.cat).filter(Boolean))];return Array.isArray(saved)&&saved.length}catch(e){}return false}
-source.addEventListener("load",()=>initializeOwner());
+if(DEMO_MODE){initializeOwner()}else{source.addEventListener("load",()=>initializeOwner(),{once:true});}
 async function initializeOwner(){if(DEMO_MODE){$("authGate").classList.add("hidden");loadData();render();renderCategoryManager();return}if(!ownerSession){$("authGate").classList.remove("hidden");return}$("authGate").classList.add("hidden");try{const data=await ownerCall("get-menu");if(Array.isArray(data.dishes)){dishes=data.dishes;menuCategories=Array.isArray(data.categories)?data.categories:[]}render();renderCategoryManager()}catch(e){ownerSession=null;$("authGate").classList.remove("hidden");$("authMessage").textContent="انتهت الجلسة؛ أدخل PIN مرة أخرى."}}
 
 async function saveSharedMenu(){if(DEMO_MODE)return;if(!ownerSession)throw new Error("أدخل رمز PIN");await ownerCall("save-menu",{dishes,categories:menuCategories})}
