@@ -208,14 +208,15 @@ const supplementalFoodPhotoIds=[
 ];
 const additionalFoodPhotoIds=["photo-1546069901-ba9599a7e63","photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe","photo-1547592180-85f173990554","photo-1565299624946-b28f40a0ae38","photo-1571407970349-bc81e7e96d47","photo-1513104890138-7c749659a591","photo-1579751626657-72bc17010498","photo-1529006557810-274b9b2fc783","photo-1626700051175-6818013e1d4f","photo-1561651823-34feb02250e4","photo-1573080496219-bb080dd4f877","photo-1630384060421-cb20d0e0649d","photo-1600891964599-f61ba0e24092","photo-1603133872878-684f208fb84b","photo-1546549032-9571cd6b27df","photo-1559847844-5315695dadae","photo-1578985545062-69928b1d9587","photo-1563729784474-d77dbb933a9e","photo-1488477181946-6428a0291777","photo-1571877227200-a0d98ea607e9","photo-1551024506-0icc1a3b7a7b","photo-1606313564200-e75d5e30476c","photo-1606890737304-57a1ca8a5b62","photo-1571115177098-24ec42ed204d","photo-1602351447937-745cb720612f","photo-1587314168485-3236d9e2e7e5","photo-1568901346375-23c9450c58cd","photo-1550547660-d9450f859349","photo-1563379091339-03246963d96c","photo-1565299507177-b0ac66763828","photo-1593560708920-61dd98c46a4e","photo-1574071318508-1cdbab80d002","photo-1601924582970-9238bcb495d9","photo-1548365328-9f547fb0953c","photo-1498834738633-7f5b5b3b3b3b","photo-1515003197210-e0cd7187a2f7","photo-1490645935967-10de6ba17061","photo-1511690743698-d9d85f2fbf38","photo-1512058564366-18510be2db19","photo-1516684732162-798a0062be99","photo-1517248135467-4c7edcad34c4","photo-1504674900247-0877df9cc836","photo-1473093295043-cdd812d0e601","photo-1498837167922-ddd27525d352","photo-1476224203421-9ac39bcb3327","photo-1547592180-85f173990554","photo-1547592180-85f173990554","photo-1505576399272-565b52d4ac71","photo-1482049016688-2d3e1b311543","photo-1493770348161-369560ae357d","photo-1490645935967-10de6ba17061","photo-1490645935967-10de6ba17061","photo-1511690743698-d9d85f2fbf38","photo-1525351484163-7529414344d8","photo-1509440159596-0249088772ff","photo-1509440159596-0249088772ff","photo-1518977676601-b53f82aba655","photo-1518977676601-b53f82aba655","photo-1555939594-58d7cb561ad1","photo-1547592180-85f173990554","photo-1569718212165-3a8278d5f624","photo-1547592180-85f173990554","photo-1547592180-85f173990554","photo-1512621776951-a57141f2eefd","photo-1512621776951-a57141f2eefd","photo-1490645935967-10de6ba17061","photo-1505576399272-565b52d4ac71","photo-1515003197210-e0cd7187a2f7","photo-1516684732162-798a0062be99","photo-1504674900247-0877df9cc836","photo-1473093295043-cdd812d0e601","photo-1498837167922-ddd27525d352","photo-1482049016688-2d3e1b311543","photo-1493770348161-369560ae357d","photo-1525351484163-7529414344d8","photo-1509440159596-0249088772ff","photo-1518977676601-b53f82aba655"];
 const allFoodPhotoIds=[...new Set([...Object.values(foodPhotoBank).flat(),...extraFoodPhotoIds,...additionalFoodPhotoIds,...supplementalFoodPhotoIds])];
-function foodImage(name,category){
+function foodImage(name,category,index=0){
  const key=(name+" "+category).toLowerCase();
  const poolKey=/برجر/.test(key)?"burger":/كيك|كيكة|تشيز|براون|كنافة|حلو|حلويات|مهلبية|آيس كريم|بان كيك/.test(key)?"dessert":/بيتزا/.test(key)?"pizza":/شاورما/.test(key)?"shawarma":/بطاطس/.test(key)?"fries":/سلطة|فتوش|تبولة/.test(key)?"salad":/عصير|ليمون|موهيتو|كوكتيل|قهوة|شاي/.test(key)?"drink":/دجاج|مشاوي|مندي|مظبي|كبسة|برياني|زربيان|كباب|ستيك|لحم/.test(key)?"meat":"other";
  const preferred=foodPhotoBank[poolKey]||[];
- const id=[...preferred,...allFoodPhotoIds].find(photo=>!usedFoodPhotoIds.has(photo));
- if(!id)return "";
- usedFoodPhotoIds.add(id);
- return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=85";
+ const pool=[...new Set([...preferred,...allFoodPhotoIds])];
+ // Stable selection: does not depend on a shared "used" set that can run out.
+ const seed=Array.from(String(name)+"|"+String(category)+"|"+String(index)).reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,7);
+ const id=pool[seed%pool.length]||allFoodPhotoIds[0];
+ return id?"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=85":photos.main;
 }
 const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=85",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85"};
 const defaultCategories=[["الأطباق الرئيسية","🍽"],["السندويشات","🌯"],["المقبلات","🍟"],["المشروبات","🥤"],["الحلويات","🍰"]];let categories=[["الكل","♨"],...defaultCategories];try{const ownerCats=JSON.parse(localStorage.getItem("maraseem_menu_categories_v1")||"null");if(Array.isArray(ownerCats)&&ownerCats.length)categories=[["الكل","♨"],...ownerCats.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];}catch(e){}
@@ -281,7 +282,7 @@ function render(){
  document.getElementById("count").textContent=list.length+" صنف";
  grid.innerHTML=list.length?list.map((d,i)=>{
   const photo=safePhoto(d.img);
-  return '<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!photo?'image-failed':'')+'" data-label="صورة الطبق قيد الإضافة">'+(photo?'<img loading="lazy" src="'+escHTML(photo)+'" alt="'+escHTML(d.name)+'">':'')+'</div><div class="info"><h4>'+escHTML(d.name)+'</h4><p>'+escHTML(d.desc)+'</p><div class="foot"><span class="price">'+Number(d.price||0).toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>';
+  return '<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!photo?'image-failed':'')+'" data-label="صورة الطبق">'+(photo?'<img loading="lazy" src="'+escHTML(photo)+'" alt="'+escHTML(d.name)+'">':'')+'</div><div class="info"><h4>'+escHTML(d.name)+'</h4><p>'+escHTML(d.desc)+'</p><div class="foot"><span class="price">'+Number(d.price||0).toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>';
  }).join(""):'<div class="empty">لم نعثر على أطباق تطابق بحثك.</div>';
  grid.querySelectorAll(".dish-img img").forEach(img=>{img.onerror=()=>handleFoodImageError(img)});
  grid.querySelectorAll(".dish").forEach(el=>{el.onclick=()=>show(list[+el.dataset.id]);el.onkeydown=e=>{if(e.key==="Enter"){show(list[+el.dataset.id])}}});
@@ -315,9 +316,9 @@ async function applySharedMenu(data){
  if(Array.isArray(data.dishes)&&data.dishes.length){
   // Owner-created dishes may not have an uploaded photo. Assign a distinct
   // food photo on the customer menu so blank image fields never render empty.
-  const sharedDishes=data.dishes.filter(d=>d&&d.name).map(d=>{
+  const sharedDishes=data.dishes.filter(d=>d&&d.name).map((d,index)=>{
    const photo=safePhoto(d.img);
-   return {...d,img:photo||foodImage(String(d.name||""),String(d.cat||""))};
+   return {...d,img:photo||foodImage(String(d.name||""),String(d.cat||""),index)};
   });
   dishes.splice(0,dishes.length,...sharedDishes);
  }
