@@ -313,7 +313,13 @@ const maraseemSupabase=window.supabase.createClient(MARASEEM_SB_URL,MARASEEM_SB_
 async function applySharedMenu(data){
  // Keep the built-in demo menu visible until the owner has saved the first shared menu.
  if(Array.isArray(data.dishes)&&data.dishes.length){
-  dishes.splice(0,dishes.length,...data.dishes.filter(d=>d&&d.name));
+  // Owner-created dishes may not have an uploaded photo. Assign a distinct
+  // food photo on the customer menu so blank image fields never render empty.
+  const sharedDishes=data.dishes.filter(d=>d&&d.name).map(d=>{
+   const photo=safePhoto(d.img);
+   return {...d,img:photo||foodImage(String(d.name||""),String(d.cat||""))};
+  });
+  dishes.splice(0,dishes.length,...sharedDishes);
  }
  if(Array.isArray(data.categories)&&data.categories.length){
   categories=[["الكل","♨"],...data.categories.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];
