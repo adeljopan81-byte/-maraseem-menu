@@ -254,8 +254,10 @@ window.maraseemMenuDishes=dishes;
 // Image failures are handled by handleFoodImageError below; avoid a competing capture listener.
 let active="الكل",term="";
 const catBox=document.getElementById("categories"),filterBox=document.getElementById("filters"),grid=document.getElementById("grid");
-function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+c[0]+'"><span class="ico">'+c[1]+'</span><span>'+c[0]+'</span></button>').join("")}
-function renderFilters(){filterBox.innerHTML=['الكل',...new Set([...categories.slice(1).map(c=>c[0]),...dishes.map(d=>d.cat)])].map(c=>'<button class="filter '+(active===c?'active':'')+'" data-filter="'+c+'">'+c+'</button>').join("")}
+function escHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safePhoto(v){try{const u=new URL(String(v||""));return u.protocol==="https:"?u.href:""}catch{return ""}}
+function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+escHTML(c[0])+'"><span class="ico">'+escHTML(c[1])+'</span><span>'+escHTML(c[0])+'</span></button>').join("")}
+function renderFilters(){filterBox.innerHTML=['الكل',...new Set([...categories.slice(1).map(c=>c[0]),...dishes.map(d=>d.cat)])].map(c=>'<button class="filter '+(active===c?'active':'')+'" data-filter="'+escHTML(c)+'">'+escHTML(c)+'</button>').join("")}
 function handleFoodImageError(img){
  const dish=dishes.find(d=>d.name===img.alt);
  const tried=(img.dataset.triedIds||"").split(",").filter(Boolean);
@@ -274,7 +276,16 @@ function handleFoodImageError(img){
  img.onerror=null;img.removeAttribute("src");img.style.display="none";
  const box=img.parentElement;if(box){box.classList.add("image-failed");box.dataset.label="الصورة غير متاحة";if(box.classList.contains("modal-img"))box.classList.add("image-failed");}
 }
-function render(){const list=dishes.filter(d=>d.available!==false&&(active==="الكل"||d.cat===active)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(term));document.getElementById("count").textContent=list.length+" صنف";grid.innerHTML=list.length?list.map((d,i)=>'<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!d.img?'image-failed':'')+'" data-label="صورة الطبق قيد الإضافة">'+(d.img?'<img loading="lazy" src="'+d.img+'" alt="'+d.name+'">':'')+'</div><div class="info"><h4>'+d.name+'</h4><p>'+d.desc+'</p><div class="foot"><span class="price">'+d.price.toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>').join(""):'<div class="empty">لم نعثر على أطباق تطابق بحثك.</div>';grid.querySelectorAll(".dish-img img").forEach(img=>{img.onerror=()=>handleFoodImageError(img)});grid.querySelectorAll(".dish").forEach(el=>{el.onclick=()=>show(list[+el.dataset.id]);el.onkeydown=e=>{if(e.key==="Enter"){show(list[+el.dataset.id])}}})}
+function render(){
+ const list=dishes.filter(d=>d.available!==false&&(active==="الكل"||d.cat===active)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(term));
+ document.getElementById("count").textContent=list.length+" صنف";
+ grid.innerHTML=list.length?list.map((d,i)=>{
+  const photo=safePhoto(d.img);
+  return '<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!photo?'image-failed':'')+'" data-label="صورة الطبق قيد الإضافة">'+(photo?'<img loading="lazy" src="'+escHTML(photo)+'" alt="'+escHTML(d.name)+'">':'')+'</div><div class="info"><h4>'+escHTML(d.name)+'</h4><p>'+escHTML(d.desc)+'</p><div class="foot"><span class="price">'+Number(d.price||0).toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>';
+ }).join(""):'<div class="empty">لم نعثر على أطباق تطابق بحثك.</div>';
+ grid.querySelectorAll(".dish-img img").forEach(img=>{img.onerror=()=>handleFoodImageError(img)});
+ grid.querySelectorAll(".dish").forEach(el=>{el.onclick=()=>show(list[+el.dataset.id]);el.onkeydown=e=>{if(e.key==="Enter"){show(list[+el.dataset.id])}}});
+}
 function choose(cat){active=cat;renderCategories();renderFilters();render()}
 catBox.onclick=e=>{const b=e.target.closest("[data-cat]");if(b)choose(b.dataset.cat)};filterBox.onclick=e=>{const b=e.target.closest("[data-filter]");if(b)choose(b.dataset.filter)};
 document.getElementById("search").oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
