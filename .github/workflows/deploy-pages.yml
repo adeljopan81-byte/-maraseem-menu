@@ -22,8 +22,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           persist-credentials: false
-        with:
-          persist-credentials: false
       - name: Verify menu source and security basics
         run: node scripts/verify.mjs
 
