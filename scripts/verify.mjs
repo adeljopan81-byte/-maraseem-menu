@@ -4,26 +4,26 @@ import vm from "node:vm";
 const fail = [];
 const read = (path) => {
   try { return readFileSync(path, "utf8"); }
-  catch { fail.push(`Missing required file: ${path}`); return ""; }
+  catch { fail.push("Missing required file: " + path); return ""; }
 };
 
 function verifyHtml(path, html) {
   if (!html) return;
-  const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map((m) => m[1]);
+  const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((m) => m[1]);
   const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
-  if (duplicates.length) fail.push(`${path}: duplicate HTML ids: ${duplicates.join(", ")}`);
+  if (duplicates.length) fail.push(path + ": duplicate HTML ids: " + duplicates.join(", "));
 
-  const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
     .map((m) => m[1]).filter((s) => s.trim());
   scripts.forEach((source, index) => {
-    try { new vm.Script(source, { filename: `${path} inline script ${index + 1}` }); }
-    catch (error) { fail.push(`${path}: JavaScript syntax error in inline script ${index + 1}: ${error.message}`); }
+    try { new vm.Script(source, { filename: path + " inline script " + (index + 1) }); }
+    catch (error) { fail.push(path + ": JavaScript syntax error in inline script " + (index + 1) + ": " + error.message); }
   });
 
-  if (/SUPABASE_SERVICE_ROLE_KEY|service_role|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|eyJ[a-zA-Z0-9_-]{30,}\\.[a-zA-Z0-9_-]{10,}\\./.test(html)) {
-    fail.push(`${path}: possible server secret or private token found in public HTML`);
+  if (/SUPABASE_SERVICE_ROLE_KEY|service_role|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|eyJ[a-zA-Z0-9_-]{30,}\.[a-zA-Z0-9_-]{10,}\./.test(html)) {
+    fail.push(path + ": possible server secret or private token found in public HTML");
   }
-  if (/href\\s*=\\s*["']\\s*javascript:/i.test(html)) fail.push(`${path}: javascript: URL found`);
+  if (/href\s*=\s*["']\s*javascript:/i.test(html)) fail.push(path + ": javascript: URL found");
 }
 
 const owner = read("owner.html");
@@ -32,26 +32,26 @@ verifyHtml("owner.html", owner);
 verifyHtml("index.html", customer);
 
 const ownerRequirements = [
-  ['owner login', /authForm["']\\)\\.onsubmit/],
-  ['add dish button', /\\$\\(["']add["']\\)\\.onclick/],
-  ['save dish form', /\\$\\(["']form["']\\)\\.onsubmit/],
-  ['availability toggle', /data-toggle/],
-  ['delete dish', /data-delete/],
-  ['category management', /addCategory/],
-  ['logout', /\\$\\(["']logout["']\\)\\.onclick/],
-  ['server session validation', /session_expired/],
+  ["owner login", /authForm["']\)\.onsubmit/],
+  ["add dish button", /\$\(["']add["']\)\.onclick/],
+  ["save dish form", /\$\(["']form["']\)\.onsubmit/],
+  ["availability toggle", /data-toggle/],
+  ["delete dish", /data-delete/],
+  ["category management", /addCategory/],
+  ["logout", /\$\(["']logout["']\)\.onclick/],
+  ["server session validation", /session_expired/],
 ];
-for (const [name, pattern] of ownerRequirements) if (!pattern.test(owner)) fail.push(`owner.html: missing ${name} flow`);
+for (const [name, pattern] of ownerRequirements) if (!pattern.test(owner)) fail.push("owner.html: missing " + name + " flow");
 
 const customerRequirements = [
-  ['shared menu load', /loadSharedMaraseemMenu/],
-  ['shared menu realtime updates', /postgres_changes/],
-  ['automatic dish photos', /function foodImage/],
-  ['safe HTML escaping', /function escHTML/],
-  ['safe HTTPS image validation', /function safePhoto/],
-  ['dish availability filter', /d\\.available!==false/],
+  ["shared menu load", /loadSharedMaraseemMenu/],
+  ["shared menu realtime updates", /postgres_changes/],
+  ["automatic dish photos", /function foodImage/],
+  ["safe HTML escaping", /function escHTML/],
+  ["safe HTTPS image validation", /function safePhoto/],
+  ["dish availability filter", /d\.available!==false/],
 ];
-for (const [name, pattern] of customerRequirements) if (!pattern.test(customer)) fail.push(`index.html: missing ${name} flow`);
+for (const [name, pattern] of customerRequirements) if (!pattern.test(customer)) fail.push("index.html: missing " + name + " flow");
 
 if (fail.length) {
   console.error("MARASEEM VERIFICATION FAILED");
