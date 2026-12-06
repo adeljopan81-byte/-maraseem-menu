@@ -83,7 +83,7 @@ function categories(){return [...new Set([...menuCategories,...dishes.map(d=>d.c
 function updateCategories(){
  const opts=categories();
  $("categoryFilters").innerHTML=["كل الأقسام",...opts].map(c=>'<button class="categoryChip '+(activeCategory===c?'active':'')+'" data-category="'+safeText(c)+'">'+safeText(c)+'</button>').join("");
- $("cat").innerHTML=opts.map(c=>'<option value="'+safeText(c)+'">'+safeText(c)+'</option>').join("");
+ // The category field is an input; its suggestions belong in the datalist below.
  $("categoryOptions").innerHTML=opts.map(c=>'<option value="'+safeText(c)+'"></option>').join("");
 }
 function render(){
@@ -91,7 +91,7 @@ function render(){
  $("total").textContent=total;$("available").textContent=available;$("hidden").textContent=total-available;
  updateCategories();const q=$("search").value.trim().toLowerCase(),cat=activeCategory;
  const list=dishes.map((d,i)=>({...d,_i:i})).filter(d=>(!cat||cat==="كل الأقسام"||d.cat===cat)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(q));
- $("items").innerHTML=list.length?list.map(d=>{const img=safeImage(d.img);return '<article class="item"><div class="thumb">'+(img?'<img src="'+safeText(img)+'" alt="'+safeText(d.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'<span class="status '+(d.available===false?'off':'')+'">'+(d.available===false?'موقوف':'متاح')+'</span></div><div class="itembody"><h3>'+safeText(d.name)+'</h3><div class="meta">'+safeText(d.cat)+'</div><p class="desc">'+safeText(d.desc||"")+'</p><div class="price">'+Number(d.price||0).toLocaleString("en-US")+' ر.ي</div><div class="itemactions"><button data-edit="'+d._i+'">تعديل</button><button class="toggle" data-toggle="'+d._i+'">'+(d.available===false?'إتاحة':'إيقاف')+'</button><button data-delete="'+d._i+'">حذف</button></div></div></article>'}).join(""):'<div class="empty">لا توجد أصناف تطابق البحث.</div>';
+ $("items").innerHTML=list.length?list.map(d=>{const img=safeImage(d.img);return '<article class="item"><div class="thumb">'+(img?'<img src="'+safeText(img)+'" alt="'+safeText(d.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'<span class="status '+(d.available===false?'off':'')+'">'+(d.available===false?'موقوف':'متاح')+'</span></div><div class="itembody"><h3>'+safeText(d.name)+'</h3><div class="meta">'+safeText(d.cat)+'</div><p class="desc">'+safeText(d.desc||"")+'</p><div class="price">'+Number(d.price||0).toLocaleString("en-US")+' ر.ي</div><div class="itemactions"><button type="button" data-edit="'+d._i+'">تعديل</button><button type="button" class="toggle" data-toggle="'+d._i+'">'+(d.available===false?'إتاحة':'إيقاف')+'</button><button type="button" data-delete="'+d._i+'">حذف</button></div></div></article>'}).join(""):'<div class="empty">لا توجد أصناف تطابق البحث.</div>';
 }
 async function persist(){
  try{
@@ -134,13 +134,24 @@ source.addEventListener("load",()=>{if(!$("ownerApp").style.display||$("ownerApp
 $("items").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.edit!==undefined)openEdit(+b.dataset.edit);
- if(b.dataset.toggle!==undefined){const i=+b.dataset.toggle;dishes[i].available=dishes[i].available===false;if(await persist())render()}
+ if(b.dataset.toggle!==undefined){
+  const i=Number(b.dataset.toggle);
+  if(!Number.isInteger(i)||!dishes[i])return;
+  const previous=dishes[i].available;
+  b.disabled=true;
+  dishes[i].available=previous===false;
+  const saved=await persist();
+  if(!saved){dishes[i].available=previous;render();renderCategoryManager();}
+  else render();
+ }
  if(b.dataset.delete!==undefined){const i=+b.dataset.delete;if(confirm("هل تريد حذف «"+dishes[i].name+"» من المنيو؟")){const old=dishes.splice(i,1);if(!await persist())dishes.splice(i,0,...old);render()}}
 });
 $("search").oninput=render;
 $("categoryFilters").onclick=e=>{const b=e.target.closest("[data-category]");if(b){activeCategory=b.dataset.category;render()}};
 $("viewMenu").onclick=()=>window.open("./index.html","_blank");
-$("add").onclick=()=>openEdit(-1);$("cancel").onclick=closeModal;
+$("add").type="button";
+$("add").onclick=()=>{openEdit(-1);$("name").focus()};
+$("cancel").type="button";$("cancel").onclick=closeModal;
 $("manageCategories").onclick=()=>{$("categoryModal").classList.add("open");renderCategoryManager()};
 $("closeCategories").onclick=()=>$("categoryModal").classList.remove("open");
 $("addCategory").onclick=async()=>{
