@@ -318,7 +318,7 @@ async function applySharedMenu(data){
    // Preserve every owner-selected HTTPS image exactly. Only dishes with no saved
    // image receive a deterministic name/category-based display fallback, so the
    // photo never changes randomly between refreshes and never overwrites uploads.
-   const displayPhoto=photo||foodImage(String(d.name||""),String(d.cat||""),index);
+   const displayPhoto=photo||foodImage(String(d.name||""),String(d.cat||""));
    return {...d,img:displayPhoto};
   });
   dishes.splice(0,dishes.length,...sharedDishes);
