@@ -218,7 +218,7 @@ function foodImage(name,category,index=0){
  const id=pool[seed%pool.length]||allFoodPhotoIds[0];
  return id?"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=480&q=68":photos.main;
 }
-const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=85",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85"};
+const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=420&q=55",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=420&q=55",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=420&q=55",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=420&q=55",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=420&q=55",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=420&q=55",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=420&q=55",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=420&q=55",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=420&q=55"};
 const defaultCategories=[["الأطباق الرئيسية","🍽"],["السندويشات","🌯"],["المقبلات","🍟"],["المشروبات","🥤"],["الحلويات","🍰"]];let categories=[["الكل","♨"],...defaultCategories];try{const ownerCats=JSON.parse(localStorage.getItem("maraseem_menu_categories_v1")||"null");if(Array.isArray(ownerCats)&&ownerCats.length)categories=[["الكل","♨"],...ownerCats.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];}catch(e){}
 const dishes=[
 {name:"وجبة دجاج مشوي",cat:"الأطباق الرئيسية",price:3500,desc:"دجاج متبل ومشوي يُقدّم مع الأرز والسلطة الطازجة.",img:foodImage("وجبة دجاج مشوي","الأطباق الرئيسية")},
@@ -259,7 +259,39 @@ function escHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<"
 function safePhoto(v){try{const u=new URL(String(v||""));return u.protocol==="https:"?u.href:""}catch{return ""}}
 function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+escHTML(c[0])+'"><span class="ico">'+escHTML(c[1])+'</span><span>'+escHTML(c[0])+'</span></button>').join("")}
 function renderFilters(){filterBox.innerHTML=['الكل',...new Set([...categories.slice(1).map(c=>c[0]),...dishes.map(d=>d.cat)])].map(c=>'<button class="filter '+(active===c?'active':'')+'" data-filter="'+escHTML(c)+'">'+escHTML(c)+'</button>').join("")}
+const pexelsFoodFallbacks=[
+ "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/1893555/pexels-photo-1893555.jpeg?auto=compress&cs=tinysrgb&w=640"
+];
 function handleFoodImageError(img){
+ const dish=dishes.find(d=>d.name===img.alt);
+ const tried=(img.dataset.triedIds||"").split(",").filter(Boolean);
+ const current=(img.currentSrc||img.src).match(/photo-[0-9a-zA-Z-]+/);
+ if(current&&!tried.includes(current[0]))tried.push(current[0]);
+ const fallbackIndex=Number(img.dataset.pexelsFallbackIndex||0);
+ if(fallbackIndex<pexelsFoodFallbacks.length){
+  img.dataset.pexelsFallbackIndex=String(fallbackIndex+1);
+  img.dataset.triedIds=tried.join(",");
+  img.onerror=()=>handleFoodImageError(img);
+  img.src=pexelsFoodFallbacks[fallbackIndex];
+  return;
+ }
+ const next=allFoodPhotoIds.find(id=>!tried.includes(id));
+ if(next){
+  tried.push(next);img.dataset.triedIds=tried.join(",");
+  img.onerror=()=>handleFoodImageError(img);
+  img.src="https://images.unsplash.com/"+next+"?auto=format&fit=crop&w=420&q=55";
+  if(dish)dish.img=img.src;
+  return;
+ }
+ img.onerror=null;img.removeAttribute("src");img.style.display="none";
+ const box=img.parentElement;if(box){box.classList.add("image-failed");box.dataset.label="الصورة غير متاحة";}
+}
  const dish=dishes.find(d=>d.name===img.alt);
  const tried=(img.dataset.triedIds||"").split(",").filter(Boolean);
  const current=(img.currentSrc||img.src).match(/photo-[0-9a-zA-Z-]+/);
@@ -269,7 +301,7 @@ function handleFoodImageError(img){
  if(next){
   usedFoodPhotoIds.add(next);tried.push(next);img.dataset.triedIds=tried.join(",");
   img.style.display="block";const box=img.parentElement;if(box)box.classList.remove("image-failed");
-  const url="https://images.unsplash.com/"+next+"?auto=format&fit=crop&w=700&q=85";
+  const url="https://images.unsplash.com/"+next+"?auto=format&fit=crop&w=420&q=55";
   if(dish)dish.img=url;
   img.onerror=()=>handleFoodImageError(img);img.src=url;
   return;
@@ -282,7 +314,7 @@ function render(){
  document.getElementById("count").textContent=list.length+" صنف";
  grid.innerHTML=list.length?list.map((d,i)=>{
   const photo=safePhoto(d.img);
-  return '<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!photo?'image-failed':'')+'" data-label="صورة الطبق">'+(photo?'<img loading="lazy" src="'+escHTML(photo)+'" alt="'+escHTML(d.name)+'">':'')+'</div><div class="info"><h4>'+escHTML(d.name)+'</h4><p>'+escHTML(d.desc)+'</p><div class="foot"><span class="price">'+Number(d.price||0).toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>';
+  return '<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!photo?'image-failed':'')+'" data-label="صورة الطبق">'+(photo?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+escHTML(photo)+'" alt="'+escHTML(d.name)+'">':'')+'</div><div class="info"><h4>'+escHTML(d.name)+'</h4><p>'+escHTML(d.desc)+'</p><div class="foot"><span class="price">'+Number(d.price||0).toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>';
  }).join(""):'<div class="empty">لم نعثر على أطباق تطابق بحثك.</div>';
  grid.querySelectorAll(".dish-img img").forEach(img=>{img.onerror=()=>handleFoodImageError(img)});
  grid.querySelectorAll(".dish").forEach(el=>{el.onclick=()=>show(list[+el.dataset.id]);el.onkeydown=e=>{if(e.key==="Enter"){show(list[+el.dataset.id])}}});
