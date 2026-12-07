@@ -40,7 +40,7 @@ const ownerRequirements = [
   ["category management", /addCategory/],
   ["logout", /\$\(["']logout["']\)\.onclick/],
   ["server session validation", /session_expired/],
-  ["compressed phone image upload", /max=720[\s\S]*toDataURL\("image\/jpeg",\.62\)/],
+  ["compressed phone image upload", /max=640[\s\S]*toDataURL\("image\/jpeg",\.58\)/],
   ["upload progress feedback", /جارٍ تجهيز ورفع الصورة/],
 ];
 for (const [name, pattern] of ownerRequirements) if (!pattern.test(owner)) fail.push("owner.html: missing " + name + " flow");
@@ -53,7 +53,7 @@ const customerRequirements = [
   ["full menu fetched only after version changes", /if\(!force&&version===maraseemLastUpdated\)return/],
   ["empty shared menu is respected", /if\(Array\.isArray\(data\.dishes\)\)/],
   ["automatic dish photos", /function foodImage/],
-  ["secondary photo CDN fallback", /pexelsFoodFallbacks/],
+  ["selected photo is never replaced on load failure", /Never replace a restaurant owner.s selected\/uploaded image[\s\S]*تعذر تحميل الصورة المختارة/],
   ["lightweight customer image loading", /w=420&q=55/],
   ["safe HTML escaping", /function escHTML/],
   ["safe HTTPS image validation", /function safePhoto/],

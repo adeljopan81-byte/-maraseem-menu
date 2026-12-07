@@ -175,15 +175,29 @@ $("categoryList").onclick=async e=>{
 };
 $("upload").addEventListener("change",e=>{
  const file=e.target.files?.[0];if(!file)return;
- if(!file.type.startsWith("image/")){alert("اختر ملف صورة صالحاً.");return}
- const reader=new FileReader();reader.onerror=()=>alert("تعذر قراءة الصورة من الهاتف.");reader.onload=()=>{
-  const img=new Image();img.onload=()=>{
-   const canvas=document.createElement("canvas"),max=720,scale=Math.min(1,max/Math.max(img.width,img.height));
-   canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
-   canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-   uploadedImageData=canvas.toDataURL("image/jpeg",.62);$("preview").src=uploadedImageData;$("preview").style.display="block";$("imageUrl").value="";
-  };img.onerror=()=>alert("تعذر قراءة الصورة.");img.src=reader.result;
- };reader.readAsDataURL(file);
+ if(!file.type.startsWith("image/")){e.target.value="";alert("اختر ملف صورة صالحاً.");return}
+ if(file.size>12*1024*1024){e.target.value="";alert("حجم الصورة كبير. اختر صورة أقل من 12 ميجابايت.");return}
+ $("saveStatus").textContent="جارٍ تجهيز الصورة للرفع…";
+ const reader=new FileReader();
+ reader.onerror=()=>{$("saveStatus").textContent="";alert("تعذر قراءة الصورة من الهاتف.");};
+ reader.onload=()=>{
+  const img=new Image();
+  img.onload=()=>{
+   try{
+    const canvas=document.createElement("canvas"),max=640,scale=Math.min(1,max/Math.max(img.width,img.height));
+    canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+    const ctx=canvas.getContext("2d",{alpha:false});
+    if(!ctx)throw new Error("canvas_unavailable");
+    ctx.drawImage(img,0,0,canvas.width,canvas.height);
+    uploadedImageData=canvas.toDataURL("image/jpeg",.58);
+    $("preview").src=uploadedImageData;$("preview").style.display="block";$("imageUrl").value="";
+    $("saveStatus").textContent="الصورة جاهزة. أكمل البيانات ثم اضغط حفظ الصنف.";
+   }catch(err){$("saveStatus").textContent="";alert("تعذر تجهيز الصورة. جرّب صورة أخرى.");}
+  };
+  img.onerror=()=>{$("saveStatus").textContent="";alert("تعذر قراءة الصورة.");};
+  img.src=reader.result;
+ };
+ reader.readAsDataURL(file);
 });
 $("imageUrl").oninput=()=>{uploadedImageData="";if($("imageUrl").value){$("preview").src=$("imageUrl").value;$("preview").style.display="block"}else $("preview").style.display="none"};
 $("form").onsubmit=async e=>{
