@@ -279,6 +279,7 @@ function handleFoodImageError(img){
   img.dataset.triedIds=tried.join(",");
   img.onerror=()=>handleFoodImageError(img);
   img.src=pexelsFoodFallbacks[fallbackIndex];
+  if(dish)dish.img=img.src;
   return;
  }
  const next=allFoodPhotoIds.find(id=>!tried.includes(id));
@@ -291,23 +292,6 @@ function handleFoodImageError(img){
  }
  img.onerror=null;img.removeAttribute("src");img.style.display="none";
  const box=img.parentElement;if(box){box.classList.add("image-failed");box.dataset.label="الصورة غير متاحة";}
-}
- const dish=dishes.find(d=>d.name===img.alt);
- const tried=(img.dataset.triedIds||"").split(",").filter(Boolean);
- const current=(img.currentSrc||img.src).match(/photo-[0-9a-zA-Z-]+/);
- if(current&&!tried.includes(current[0]))tried.push(current[0]);
- img.dataset.triedIds=tried.join(",");
- const next=allFoodPhotoIds.find(id=>!usedFoodPhotoIds.has(id)&&!tried.includes(id));
- if(next){
-  usedFoodPhotoIds.add(next);tried.push(next);img.dataset.triedIds=tried.join(",");
-  img.style.display="block";const box=img.parentElement;if(box)box.classList.remove("image-failed");
-  const url="https://images.unsplash.com/"+next+"?auto=format&fit=crop&w=420&q=55";
-  if(dish)dish.img=url;
-  img.onerror=()=>handleFoodImageError(img);img.src=url;
-  return;
- }
- img.onerror=null;img.removeAttribute("src");img.style.display="none";
- const box=img.parentElement;if(box){box.classList.add("image-failed");box.dataset.label="الصورة غير متاحة";if(box.classList.contains("modal-img"))box.classList.add("image-failed");}
 }
 function render(){
  const list=dishes.filter(d=>d.available!==false&&(active==="الكل"||d.cat===active)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(term));
