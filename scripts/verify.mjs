@@ -57,7 +57,7 @@ const customerRequirements = [
   ["full menu fetched only after version changes", /if\(!force&&version===maraseemLastUpdated\)return/],
   ["empty shared menu is respected", /if\(Array\.isArray\(data\.dishes\)\)/],
   ["saved owner photos remain the first choice", /const displayPhoto=photo\|\|foodImage\([\s\S]*return \{\.\.\.d,img:displayPhoto\}/],
-  ["missing shared photos use stable dish-based fallback", /foodImage\(String\(d\.name\|\|[\s\S]*String\(d\.cat\|\|[\s\S]*index\)/],
+  ["missing shared photos use stable dish-based fallback", /foodImage\\(String\\(d\\.name\\|\\|""\\),String\\(d\\.cat\\|\\|""\\)\\)/],
   ["selected photo is never replaced on load failure", /Never replace a restaurant owner.s selected\/uploaded image[\s\S]*تعذر تحميل الصورة المختارة/],
   ["lightweight customer image loading", /w=420&q=55/],
   ["safe HTML escaping", /function escHTML/],
