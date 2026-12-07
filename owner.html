@@ -39,7 +39,7 @@ function safeImage(v){try{const u=new URL(String(v||""));return u.protocol==="ht
 async function api(action,data={},needsAuth=true){
  const headers={"Content-Type":"application/json","apikey":SB_KEY};
  if(needsAuth&&token)headers.Authorization="Bearer "+token;
- const r=await fetch(EDGE,{method:"POST",headers,body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(15000)});
+ const r=await fetch(EDGE,{method:"POST",headers,body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(action==="upload-image"?45000:30000)});
  const j=await r.json().catch(()=>({error:"bad_response"}));
  if(!r.ok){const err=new Error(j.error||"request_failed");err.code=j.error||"request_failed";err.status=r.status;err.reason=j.reason||"";throw err;}
  return j;
@@ -173,12 +173,12 @@ $("categoryList").onclick=async e=>{
 $("upload").addEventListener("change",e=>{
  const file=e.target.files?.[0];if(!file)return;
  if(!file.type.startsWith("image/")){alert("اختر ملف صورة صالحاً.");return}
- const reader=new FileReader();reader.onload=()=>{
+ const reader=new FileReader();reader.onerror=()=>alert("تعذر قراءة الصورة من الهاتف.");reader.onload=()=>{
   const img=new Image();img.onload=()=>{
-   const canvas=document.createElement("canvas"),max=1200,scale=Math.min(1,max/Math.max(img.width,img.height));
+   const canvas=document.createElement("canvas"),max=720,scale=Math.min(1,max/Math.max(img.width,img.height));
    canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);
    canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
-   uploadedImageData=canvas.toDataURL("image/jpeg",.78);$("preview").src=uploadedImageData;$("preview").style.display="block";$("imageUrl").value="";
+   uploadedImageData=canvas.toDataURL("image/jpeg",.62);$("preview").src=uploadedImageData;$("preview").style.display="block";$("imageUrl").value="";
   };img.onerror=()=>alert("تعذر قراءة الصورة.");img.src=reader.result;
  };reader.readAsDataURL(file);
 });
@@ -188,9 +188,10 @@ $("form").onsubmit=async e=>{
  try{
   const name=$("name").value.trim(),cat=$("cat").value.trim(),price=Number($("price").value);
   if(!name||!cat||!Number.isFinite(price)||price<0)throw new Error("أكمل اسم الطبق والقسم والسعر بشكل صحيح.");
+  $("saveStatus").textContent="جارٍ حفظ بيانات الصنف…";
   let img=safeImage($("imageUrl").value.trim());
   if($("imageUrl").value.trim()&&!img)throw new Error("رابط الصورة يجب أن يبدأ بـ https://");
-  if(uploadedImageData){const up=await api("upload-image",{data_url:uploadedImageData});img=up.url}
+  if(uploadedImageData){$("saveStatus").textContent="جارٍ تجهيز ورفع الصورة…";const up=await api("upload-image",{data_url:uploadedImageData});img=up.url}
   const previousDishes=dishes.map(d=>({...d})),previousCategories=[...menuCategories];
   const old=editIndex>=0?dishes[editIndex]:{};
   const item={...old,id:old.id||("dish-"+Date.now()+"-"+Math.random().toString(16).slice(2)),name,cat,price,desc:$("description").value.trim(),img:img||old.img||"",available:old.available!==false};
