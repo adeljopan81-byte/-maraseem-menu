@@ -92,7 +92,7 @@ $("authForm").onsubmit=async e=>{
  }catch(err){
   const messages={invalid_pin:"رمز PIN غير صحيح.",temporarily_locked:"تم إيقاف المحاولة مؤقتاً لكثرة المحاولات. حاول بعد 15 دقيقة.",pin_setup_required:"يجب إعداد رمز PIN أولاً.",invalid_setup_code:"رمز التهيئة غير صحيح أو استُخدم من قبل.",setup_unavailable:"تم إعداد الرمز مسبقاً أو انتهت صلاحية التهيئة.",session_expired:"انتهت الجلسة. سجّل الدخول مجدداً.",menu_load_failed:"تعذر تحميل بيانات المنيو."};
   authMessage(messages[err.message]||err.message||"حدث خطأ. حاول مرة أخرى.");
- }finally{btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=idleLabel}
+ }finally{btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=$("setupFields").style.display!=="none"?"حفظ رمز PIN":"دخول"}
 };
 function categories(){return [...new Set([...menuCategories,...dishes.map(d=>d.cat).filter(Boolean)])]}
 function updateCategories(){
@@ -175,7 +175,7 @@ function openEdit(i){
  if(i>=0){const d=dishes[i];$("name").value=d.name||"";$("price").value=d.price||0;$("cat").value=d.cat||"";$("description").value=d.desc||"";$("imageUrl").value=d.img||"";if(d.img){$("preview").src=d.img;$("preview").style.display="block"}}
  $("modal").classList.add("open");
 }
-function closeModal(){if(formProcessing)return;$("modal").classList.remove("open")}
+function closeModal(force=false){if(formProcessing&&!force)return;$("modal").classList.remove("open")}
 function renderCategoryManager(){
  const cats=categories();
  $("categoryList").innerHTML=cats.map(c=>'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#281006;border:1px solid #6b3b20;border-radius:12px;padding:10px 12px"><strong>'+safeText(c)+'</strong><button class="btn" data-remove-category="'+safeText(c)+'" style="padding:7px 12px;color:#f0a995">حذف</button></div>').join("")||'<p class="hint">لا توجد أقسام حالياً.</p>';
@@ -246,7 +246,7 @@ $("form").onsubmit=async e=>{
   if(!menuCategories.includes(cat))menuCategories.push(cat);
   if(editIndex<0)dishes.unshift(item);else dishes[editIndex]=item;
   submit.textContent="جارٍ مزامنة المنيو…";
-  if(await persist()){$("saveStatus").textContent=editIndex<0?"تمت إضافة الصنف وظهر في المنيو.":"تم حفظ التعديلات بنجاح.";imageRemoved=false;closeModal();}
+  if(await persist()){$("saveStatus").textContent=editIndex<0?"تمت إضافة الصنف وظهر في المنيو.":"تم حفظ التعديلات بنجاح.";imageRemoved=false;closeModal(true);}
   else{dishes=previousDishes;menuCategories=previousCategories;render();renderCategoryManager();}
  }catch(err){$("formError").textContent=err.message||"تعذر حفظ الصنف.";$("saveStatus").textContent="لم يتم الحفظ. راجع الرسالة وحاول مجدداً.";}
  finally{formProcessing=false;submit.disabled=false;cancel.disabled=false;submit.removeAttribute("aria-busy");submit.textContent=idle;}
