@@ -72,7 +72,7 @@ $("authForm").onsubmit=async e=>{
   }else{
    const pin=$("loginPin").value;const result=await api("login",{pin},false);
    token=result.token;sessionStorage.setItem(SESSION_KEY,token);$("loginPin").value="";
-   await showApp();
+   const data=await api("get-menu");await showApp(data);
   }
  }catch(err){
   const messages={invalid_pin:"رمز PIN غير صحيح.",temporarily_locked:"تم إيقاف المحاولة مؤقتاً لكثرة المحاولات. حاول بعد 15 دقيقة.",pin_setup_required:"يجب إعداد رمز PIN أولاً.",invalid_setup_code:"رمز التهيئة غير صحيح أو استُخدم من قبل.",setup_unavailable:"تم إعداد الرمز مسبقاً أو انتهت صلاحية التهيئة.",session_expired:"انتهت الجلسة. سجّل الدخول مجدداً.",menu_load_failed:"تعذر تحميل بيانات المنيو."};
@@ -91,7 +91,7 @@ function render(){
  $("total").textContent=total;$("available").textContent=available;$("hidden").textContent=total-available;
  updateCategories();const q=$("search").value.trim().toLowerCase(),cat=activeCategory;
  const list=dishes.map((d,i)=>({...d,_i:i})).filter(d=>(!cat||cat==="كل الأقسام"||d.cat===cat)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(q));
- $("items").innerHTML=list.length?list.map(d=>{const img=safeImage(d.img);return '<article class="item"><div class="thumb">'+(img?'<img src="'+safeText(img)+'" alt="'+safeText(d.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'<span class="status '+(d.available===false?'off':'')+'">'+(d.available===false?'موقوف':'متاح')+'</span></div><div class="itembody"><h3>'+safeText(d.name)+'</h3><div class="meta">'+safeText(d.cat)+'</div><p class="desc">'+safeText(d.desc||"")+'</p><div class="price">'+Number(d.price||0).toLocaleString("en-US")+' ر.ي</div><div class="itemactions"><button type="button" data-edit="'+d._i+'">تعديل</button><button type="button" class="toggle" data-toggle="'+d._i+'">'+(d.available===false?'إتاحة':'إيقاف')+'</button><button type="button" data-delete="'+d._i+'">حذف</button></div></div></article>'}).join(""):'<div class="empty">لا توجد أصناف تطابق البحث.</div>';
+ $("items").innerHTML=list.length?list.map(d=>{const img=safeImage(d.img);return '<article class="item"><div class="thumb">'+(img?'<img src="'+safeText(img)+'" alt="'+safeText(d.name)+'" loading="lazy" decoding="async" onerror="this.style.display=\'none\'">':'')+'<span class="status '+(d.available===false?'off':'')+'">'+(d.available===false?'موقوف':'متاح')+'</span></div><div class="itembody"><h3>'+safeText(d.name)+'</h3><div class="meta">'+safeText(d.cat)+'</div><p class="desc">'+safeText(d.desc||"")+'</p><div class="price">'+Number(d.price||0).toLocaleString("en-US")+' ر.ي</div><div class="itemactions"><button type="button" data-edit="'+d._i+'">تعديل</button><button type="button" class="toggle" data-toggle="'+d._i+'">'+(d.available===false?'إتاحة':'إيقاف')+'</button><button type="button" data-delete="'+d._i+'">حذف</button></div></div></article>'}).join(""):'<div class="empty">لا توجد أصناف تطابق البحث.</div>';
 }
 async function persist(){
  if(saving)return false;
