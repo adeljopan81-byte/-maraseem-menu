@@ -48,7 +48,10 @@ for (const [name, pattern] of ownerRequirements) if (!pattern.test(owner)) fail.
 const customerRequirements = [
   ["shared menu load", /loadSharedMaraseemMenu/],
   ["shared menu REST loading", /rest\/v1\/maraseem_menu_data/],
-  ["shared menu refresh", /setInterval\(/],
+  ["shared menu refresh", /setInterval\([\s\S]*?\},3000\)/],
+  ["lightweight version polling", /select=updated_at&id=eq\.main/],
+  ["full menu fetched only after version changes", /if\(!force&&version===maraseemLastUpdated\)return/],
+  ["empty shared menu is respected", /if\(Array\.isArray\(data\.dishes\)\)/],
   ["automatic dish photos", /function foodImage/],
   ["secondary photo CDN fallback", /pexelsFoodFallbacks/],
   ["lightweight customer image loading", /w=420&q=55/],

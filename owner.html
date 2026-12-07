@@ -123,6 +123,7 @@ async function showApp(data){
  $("authScreen").style.display="none";$("ownerApp").style.display="block";$("logout").style.display="inline-block";render();renderCategoryManager();
 }
 $("items").addEventListener("click",async e=>{
+ if(saving)return;
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.edit!==undefined)openEdit(+b.dataset.edit);
  if(b.dataset.toggle!==undefined){
@@ -146,6 +147,7 @@ $("cancel").type="button";$("cancel").onclick=closeModal;
 $("manageCategories").onclick=()=>{$("categoryModal").classList.add("open");renderCategoryManager()};
 $("closeCategories").onclick=()=>$("categoryModal").classList.remove("open");
 $("addCategory").onclick=async()=>{
+ if(saving)return;
  const name=$("newCategory").value.trim();if(!name)return;
  if(categories().some(c=>c.toLowerCase()===name.toLowerCase())){alert("هذا القسم موجود بالفعل.");return}
  menuCategories.push(name);$("newCategory").value="";if(!await persist())menuCategories.pop();renderCategoryManager();
@@ -162,6 +164,7 @@ function renderCategoryManager(){
  $("categoryList").innerHTML=cats.map(c=>'<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:#281006;border:1px solid #6b3b20;border-radius:12px;padding:10px 12px"><strong>'+safeText(c)+'</strong><button class="btn" data-remove-category="'+safeText(c)+'" style="padding:7px 12px;color:#f0a995">حذف</button></div>').join("")||'<p class="hint">لا توجد أقسام حالياً.</p>';
 }
 $("categoryList").onclick=async e=>{
+ if(saving)return;
  const b=e.target.closest("[data-remove-category]");if(!b)return;const cat=b.dataset.removeCategory;
  if(!confirm("حذف قسم «"+cat+"»؟ ستُنقل أصنافه إلى قسم «أخرى».") )return;
  const oldCats=[...menuCategories],oldDishes=dishes.map(d=>({...d}));
@@ -184,7 +187,7 @@ $("upload").addEventListener("change",e=>{
 });
 $("imageUrl").oninput=()=>{uploadedImageData="";if($("imageUrl").value){$("preview").src=$("imageUrl").value;$("preview").style.display="block"}else $("preview").style.display="none"};
 $("form").onsubmit=async e=>{
- e.preventDefault();const submit=$("form").querySelector('[type="submit"]');submit.disabled=true;
+ e.preventDefault();if(saving)return;const submit=$("form").querySelector('[type="submit"]');submit.disabled=true;
  try{
   const name=$("name").value.trim(),cat=$("cat").value.trim(),price=Number($("price").value);
   if(!name||!cat||!Number.isFinite(price)||price<0)throw new Error("أكمل اسم الطبق والقسم والسعر بشكل صحيح.");
@@ -197,7 +200,7 @@ $("form").onsubmit=async e=>{
   const item={...old,id:old.id||("dish-"+Date.now()+"-"+Math.random().toString(16).slice(2)),name,cat,price,desc:$("description").value.trim(),img:img||old.img||"",available:old.available!==false};
   if(!menuCategories.includes(cat))menuCategories.push(cat);
   if(editIndex<0)dishes.unshift(item);else dishes[editIndex]=item;
-  if(await persist())closeModal();
+  if(await persist()){$("saveStatus").textContent="تم حفظ الصنف بنجاح";closeModal();}
   else{dishes=previousDishes;menuCategories=previousCategories;render();renderCategoryManager();}
  }catch(err){alert(err.message||"تعذر حفظ الصنف.");}finally{submit.disabled=false}
 };
