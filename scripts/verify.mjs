@@ -40,6 +40,8 @@ const ownerRequirements = [
   ["category management", /addCategory/],
   ["logout", /\$\(["']logout["']\)\.onclick/],
   ["server session validation", /session_expired/],
+  ["compressed phone image upload", /max=720[\s\S]*toDataURL\("image\/jpeg",\.62\)/],
+  ["upload progress feedback", /جارٍ تجهيز ورفع الصورة/],
 ];
 for (const [name, pattern] of ownerRequirements) if (!pattern.test(owner)) fail.push("owner.html: missing " + name + " flow");
 
@@ -48,6 +50,8 @@ const customerRequirements = [
   ["shared menu REST loading", /rest\/v1\/maraseem_menu_data/],
   ["shared menu refresh", /setInterval\(/],
   ["automatic dish photos", /function foodImage/],
+  ["secondary photo CDN fallback", /pexelsFoodFallbacks/],
+  ["lightweight customer image loading", /w=420&q=55/],
   ["safe HTML escaping", /function escHTML/],
   ["safe HTTPS image validation", /function safePhoto/],
   ["dish availability filter", /d\.available!==false/],
