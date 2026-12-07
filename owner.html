@@ -14,7 +14,7 @@
 <header class="top"><div class="brand"><div class="mark">م</div><div><h1>إدارة منيو مراسيم</h1><p>لوحة صاحب المطعم · إدارة قائمة الطعام</p></div></div><div class="actions"><button class="btn ghost" id="logout">تسجيل الخروج</button><button class="btn ghost" id="viewMenu">معاينة المنيو ↗</button><button class="btn gold" id="add">＋ إضافة صنف</button></div></header>
 <section class="stats"><div class="stat"><small>إجمالي الأصناف</small><strong id="total">—</strong></div><div class="stat"><small>متاحة للعرض</small><strong id="available">—</strong></div><div class="stat"><small>موقوفة مؤقتاً</small><strong id="hidden">—</strong></div></section>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن صنف..."><button class="btn" id="manageCategories">إدارة الأقسام</button></div><div class="categoryFilters" id="categoryFilters"></div>
-<p class="hint">يمكنك تعديل اسم الطبق ووصفه وسعره وصورته، أو إيقافه مؤقتاً من المنيو. احفظ التغييرات ثم افتح معاينة قائمة الطعام.</p>
+<p class="hint">يمكنك تعديل اسم الطبق ووصفه وسعره وصورته، أو إيقافه مؤقتاً من المنيو.</p><p id="saveStatus" role="status" aria-live="polite" style="min-height:24px;color:#f0bb72;font-weight:800"></p>
 <div id="items" class="items"><div class="loading">جارٍ تحميل أصناف المنيو...</div></div>
 <div class="notice">تُحفظ التعديلات في قاعدة بيانات مشتركة، وتظهر للزبائن على أجهزتهم بعد تحديث المنيو. الصور المرفوعة تُخزّن في مساحة صور مراسيم.</div>
 </div>
@@ -26,20 +26,20 @@
 <div class="field full"><label for="description">وصف قصير</label><textarea id="description" maxlength="220"></textarea></div>
 <div class="field full"><label for="upload">أو اختر صورة من هاتفك</label><input id="upload" type="file" accept="image/*"><img class="preview" id="preview" alt="معاينة الصورة"></div>
 </div><div class="dialog-actions"><button class="btn gold" type="submit">حفظ الصنف</button><button class="btn" type="button" id="cancel">إلغاء</button></div></form></div></div>
-<iframe id="source" src="./index.html" title="مصدر بيانات المنيو" style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;border:0"></iframe>
+
 <script>
 const SB_URL="https://xgfjxvvhqtnwpgojcybp.supabase.co";
 const SB_KEY="sb_publishable_O7LlvAMxO5l3322QKFOjsw_iKAOtqiH";
 const EDGE=SB_URL+"/functions/v1/maraseem-owner-pin";
 const SESSION_KEY="maraseem_owner_session_v2";
-let token=sessionStorage.getItem(SESSION_KEY)||"",dishes=[],menuCategories=[],activeCategory="كل الأقسام",editIndex=-1,uploadedImageData="";
-const $=id=>document.getElementById(id),source=$("source");
+let token=sessionStorage.getItem(SESSION_KEY)||"",dishes=[],menuCategories=[],activeCategory="كل الأقسام",editIndex=-1,uploadedImageData="",saving=false;
+const $=id=>document.getElementById(id);
 function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function safeImage(v){try{const u=new URL(String(v||""));return u.protocol==="https:"?u.href:""}catch{return ""}}
 async function api(action,data={},needsAuth=true){
  const headers={"Content-Type":"application/json","apikey":SB_KEY};
  if(needsAuth&&token)headers.Authorization="Bearer "+token;
- const r=await fetch(EDGE,{method:"POST",headers,body:JSON.stringify({action,...data})});
+ const r=await fetch(EDGE,{method:"POST",headers,body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(15000)});
  const j=await r.json().catch(()=>({error:"bad_response"}));
  if(!r.ok){const err=new Error(j.error||"request_failed");err.code=j.error||"request_failed";err.status=r.status;err.reason=j.reason||"";throw err;}
  return j;
@@ -53,7 +53,7 @@ function authMode(initialized){
  $("authSubmit").textContent=initialized?"دخول":"حفظ رمز PIN";
 }
 async function bootAuth(){
- try{const state=await api("status",{},false);if(token){try{await api("get-menu");showApp();return}catch(e){token="";sessionStorage.removeItem(SESSION_KEY)}}
+ try{const state=await api("status",{},false);if(token){try{const data=await api("get-menu");await showApp(data);return}catch(e){token="";sessionStorage.removeItem(SESSION_KEY)}}
  authMode(state.initialized);
  }catch(e){authMode(true);authMessage("تعذر الاتصال بخدمة الدخول. تحقق من الإنترنت ثم أعد تحميل الصفحة.")}
 }
@@ -94,10 +94,12 @@ function render(){
  $("items").innerHTML=list.length?list.map(d=>{const img=safeImage(d.img);return '<article class="item"><div class="thumb">'+(img?'<img src="'+safeText(img)+'" alt="'+safeText(d.name)+'" loading="lazy" onerror="this.style.display=\'none\'">':'')+'<span class="status '+(d.available===false?'off':'')+'">'+(d.available===false?'موقوف':'متاح')+'</span></div><div class="itembody"><h3>'+safeText(d.name)+'</h3><div class="meta">'+safeText(d.cat)+'</div><p class="desc">'+safeText(d.desc||"")+'</p><div class="price">'+Number(d.price||0).toLocaleString("en-US")+' ر.ي</div><div class="itemactions"><button type="button" data-edit="'+d._i+'">تعديل</button><button type="button" class="toggle" data-toggle="'+d._i+'">'+(d.available===false?'إتاحة':'إيقاف')+'</button><button type="button" data-delete="'+d._i+'">حذف</button></div></div></article>'}).join(""):'<div class="empty">لا توجد أصناف تطابق البحث.</div>';
 }
 async function persist(){
+ if(saving)return false;
+ saving=true;$("saveStatus").textContent="جارٍ حفظ التغييرات…";
  try{
   const result=await api("save-menu",{dishes,categories:categories()});
   if(!result.ok)throw new Error("save_not_confirmed");
-  render();renderCategoryManager();return true;
+  render();renderCategoryManager();$("saveStatus").textContent="تم حفظ التغييرات بنجاح";return true;
  }catch(e){
   if(e.code==="session_expired"||e.message==="session_expired"){token="";sessionStorage.removeItem(SESSION_KEY);authMode(true);authMessage("انتهت الجلسة. سجّل الدخول مجدداً.");}
   else{
@@ -113,24 +115,13 @@ async function persist(){
    alert((messages[e.code||e.message]||"فشل الحفظ: "+(e.code||e.message||"خطأ غير معروف"))+"\\nرمز الخطأ: "+(e.code||e.message||"unknown"));
   }
   return false;
- }
+ }finally{saving=false;}
 }
-async function showApp(){
- const data=await api("get-menu");
- if(Array.isArray(data.dishes)&&data.dishes.length){dishes=data.dishes;menuCategories=Array.isArray(data.categories)?data.categories:[]}
- else{
-  let local=null;try{const saved=JSON.parse(localStorage.getItem("maraseem_menu_owner_v1")||"null");if(Array.isArray(saved)&&saved.length)local=saved}catch{}
-  if(local){dishes=local;try{menuCategories=JSON.parse(localStorage.getItem("maraseem_menu_categories_v1")||"[]")}catch{menuCategories=[]}}
-  else{
-   try{await new Promise((resolve,reject)=>{if(source.contentWindow?.maraseemMenuDishes)return resolve();source.addEventListener("load",resolve,{once:true});setTimeout(()=>reject(new Error("default_menu_timeout")),12000)})}catch{}
-   dishes=(source.contentWindow?.maraseemMenuDishes||[]).map(d=>({...d,available:d.available!==false}));
-   menuCategories=[...new Set(dishes.map(d=>d.cat).filter(Boolean))];
-  }
-  if(dishes.length)await persist();
- }
+async function showApp(data){
+ dishes=Array.isArray(data?.dishes)?data.dishes:[];
+ menuCategories=Array.isArray(data?.categories)?data.categories:[];
  $("authScreen").style.display="none";$("ownerApp").style.display="block";$("logout").style.display="inline-block";render();renderCategoryManager();
 }
-source.addEventListener("load",()=>{if(!$("ownerApp").style.display||$("ownerApp").style.display==="none")return});
 $("items").addEventListener("click",async e=>{
  const b=e.target.closest("button");if(!b)return;
  if(b.dataset.edit!==undefined)openEdit(+b.dataset.edit);
