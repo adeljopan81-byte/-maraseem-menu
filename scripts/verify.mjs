@@ -41,7 +41,11 @@ const ownerRequirements = [
   ["logout", /\$\(["']logout["']\)\.onclick/],
   ["server session validation", /session_expired/],
   ["compressed phone image upload", /max=640[\s\S]*toDataURL\("image\/jpeg",\.58\)/],
-  ["upload progress feedback", /جارٍ تجهيز ورفع الصورة/],
+  ["upload progress feedback", /جارٍ رفع الصورة الجديدة/],
+  ["image replacement and removal controls", /removeImage[\s\S]*imageRemoved/],
+  ["login pending feedback", /جارٍ التحقق/],
+  ["form pending feedback", /جارٍ الحفظ/],
+  ["reduced motion support", /prefers-reduced-motion/],
 ];
 for (const [name, pattern] of ownerRequirements) if (!pattern.test(owner)) fail.push("owner.html: missing " + name + " flow");
 
@@ -52,8 +56,9 @@ const customerRequirements = [
   ["lightweight version polling", /select=updated_at&id=eq\.main/],
   ["full menu fetched only after version changes", /if\(!force&&version===maraseemLastUpdated\)return/],
   ["empty shared menu is respected", /if\(Array\.isArray\(data\.dishes\)\)/],
-  ["automatic dish photos", /function foodImage/],
+  ["shared dish images remain exactly as saved", /return \{\.\.\.d,img:photo\};/],
   ["selected photo is never replaced on load failure", /Never replace a restaurant owner.s selected\/uploaded image[\s\S]*تعذر تحميل الصورة المختارة/],
+  ["no random replacement for missing shared photos", /return \{\.\.\.d,img:photo\};/],
   ["lightweight customer image loading", /w=420&q=55/],
   ["safe HTML escaping", /function escHTML/],
   ["safe HTTPS image validation", /function safePhoto/],
