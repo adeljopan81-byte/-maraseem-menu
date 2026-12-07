@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b210d"><meta name="description" content="منيو مراسيم الإلكتروني"><title>مراسيم | قائمة الطعام</title><link rel="preconnect" href="https://images.unsplash.com"><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--brown:#4b210d;--deep:#321608;--cream:#fff0dc;--paper:#fff8ee;--gold:#e7a34f;--ink:#3a1b0b;--muted:#8c6a50;--line:#e7c9a7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
-.hero{position:relative;overflow:hidden;color:#fff4e5;background:#321608 url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1900&q=85') center/cover}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,15,5,.96),rgba(45,20,8,.76) 45%,rgba(45,20,8,.2)),linear-gradient(0deg,#32160870,transparent 40%)}
+.hero{position:relative;overflow:hidden;color:#fff4e5;background:#321608 url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=1200&q=72') center/cover}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,15,5,.96),rgba(45,20,8,.76) 45%,rgba(45,20,8,.2)),linear-gradient(0deg,#32160870,transparent 40%)}
 .nav{position:relative;z-index:1;max-width:1280px;margin:auto;padding:15px 25px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #ffffff30}.brand{display:flex;align-items:center;gap:10px;justify-self:center;text-align:center}.mark{width:44px;height:44px;border:1px solid #e7b878;border-radius:50%;display:grid;place-items:center;font:29px Amiri;color:#efc78e}.brand strong{display:block;font:27px Amiri;letter-spacing:2px}.brand small{display:block;color:#e8c79b;font-size:9px;letter-spacing:2px}.nav-left{display:flex;gap:9px}.round{width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff12;color:white;font-size:21px}.nav-menu{justify-self:end;border:0;border-radius:25px;background:#e7a34f;color:#381909;padding:10px 18px;font-weight:800}
 .hero-content{position:relative;z-index:1;max-width:1280px;margin:auto;padding:36px 28px 48px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:25px}.copy{max-width:490px}.eyebrow{color:#f3c17d;font-size:13px;font-weight:800}.hero h1{font:700 clamp(55px,7vw,86px)/.95 Amiri;color:#f3b765;margin:12px 0}.hero h2{font-size:clamp(27px,3vw,40px);line-height:1.25;margin:0 0 12px}.hero p{font-size:16px;line-height:1.8;color:#f4dfc8;margin:0}.cta{margin-top:20px;border:0;border-radius:30px;background:linear-gradient(135deg,#f4c47e,#e39a42);color:#351808;padding:13px 25px;font-weight:800}.visual{height:310px;position:relative}.visual img{width:100%;height:100%;object-fit:cover;border-radius:45% 45% 38% 38%;filter:drop-shadow(0 25px 24px #0008);mask-image:radial-gradient(ellipse,black 58%,transparent 77%)}.note{position:absolute;bottom:7px;right:0;background:#ffffff20;border:1px solid #ffffff45;backdrop-filter:blur(10px);padding:9px 14px;border-radius:12px;font-size:12px}
 main{max-width:1280px;margin:auto;padding:24px 25px 65px}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-bottom:27px}.category{border:1px solid #f0d7b8;background:#fff5e7;border-radius:20px;min-height:87px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#4b260f;font-weight:700;transition:.2s}.category .ico{font-size:25px}.category.active,.category:hover{background:#4b210d;color:#fff0dc;border-color:#4b210d;transform:translateY(-3px)}
@@ -216,7 +216,7 @@ function foodImage(name,category,index=0){
  // Stable selection: does not depend on a shared "used" set that can run out.
  const seed=Array.from(String(name)+"|"+String(category)+"|"+String(index)).reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,7);
  const id=pool[seed%pool.length]||allFoodPhotoIds[0];
- return id?"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=700&q=85":photos.main;
+ return id?"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=480&q=68":photos.main;
 }
 const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=700&q=85",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=700&q=85",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=700&q=85",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85"};
 const defaultCategories=[["الأطباق الرئيسية","🍽"],["السندويشات","🌯"],["المقبلات","🍟"],["المشروبات","🥤"],["الحلويات","🍰"]];let categories=[["الكل","♨"],...defaultCategories];try{const ownerCats=JSON.parse(localStorage.getItem("maraseem_menu_categories_v1")||"null");if(Array.isArray(ownerCats)&&ownerCats.length)categories=[["الكل","♨"],...ownerCats.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];}catch(e){}
@@ -306,16 +306,12 @@ function syncMenuFromOwner(){
 window.addEventListener("storage",e=>{
  if(e.key===MARASEEM_MENU_STORAGE_KEY||e.key==="maraseem_menu_categories_v1"||e.key===null)syncMenuFromOwner();
 });
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
+</script><script>
 const MARASEEM_SB_URL="https://xgfjxvvhqtnwpgojcybp.supabase.co";
 const MARASEEM_SB_KEY="sb_publishable_O7LlvAMxO5l3322QKFOjsw_iKAOtqiH";
-const maraseemSupabase=window.supabase.createClient(MARASEEM_SB_URL,MARASEEM_SB_KEY);
+let maraseemLastUpdated="";
 async function applySharedMenu(data){
- // Keep the built-in demo menu visible until the owner has saved the first shared menu.
  if(Array.isArray(data.dishes)&&data.dishes.length){
-  // Owner-created dishes may not have an uploaded photo. Assign a distinct
-  // food photo on the customer menu so blank image fields never render empty.
   const sharedDishes=data.dishes.filter(d=>d&&d.name).map((d,index)=>{
    const photo=safePhoto(d.img);
    return {...d,img:photo||foodImage(String(d.name||""),String(d.cat||""),index)};
@@ -331,14 +327,28 @@ async function applySharedMenu(data){
 }
 async function loadSharedMaraseemMenu(){
  try{
-  const {data,error}=await maraseemSupabase.from("maraseem_menu_data").select("dishes,categories,updated_at").eq("id","main").single();
-  if(error)throw error;
+  const response=await fetch(MARASEEM_SB_URL+"/rest/v1/maraseem_menu_data?select=dishes,categories,updated_at&id=eq.main",{
+   headers:{apikey:MARASEEM_SB_KEY,Authorization:"Bearer "+MARASEEM_SB_KEY,Accept:"application/json"},
+   cache:"no-store",signal:AbortSignal.timeout(12000)
+  });
+  if(!response.ok)throw new Error("menu_http_"+response.status);
+  const rows=await response.json(),data=rows?.[0];
+  if(!data)return;
+  if(data.updated_at===maraseemLastUpdated)return;
+  maraseemLastUpdated=data.updated_at||"";
   await applySharedMenu(data);
- }catch(e){console.warn("Shared menu unavailable; displaying default menu.",e)}
+ }catch(e){console.warn("Shared menu unavailable; displaying last available menu.",e)}
 }
 loadSharedMaraseemMenu();
-maraseemSupabase.channel("maraseem-menu-live")
- .on("postgres_changes",{event:"*",schema:"public",table:"maraseem_menu_data",filter:"id=eq.main"},payload=>{
-  if(payload.new)applySharedMenu(payload.new);
- }).subscribe();
+let maraseemLastRefresh=Date.now();
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible"&&Date.now()-maraseemLastRefresh>15000){
+  maraseemLastRefresh=Date.now();loadSharedMaraseemMenu();
+ }
+});
+setInterval(()=>{
+ if(document.visibilityState==="visible"){
+  maraseemLastRefresh=Date.now();loadSharedMaraseemMenu();
+ }
+},30000);
 </script></body></html>
