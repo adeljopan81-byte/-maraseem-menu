@@ -315,7 +315,7 @@ async function applySharedMenu(data){
  if(Array.isArray(data.dishes)){
   const sharedDishes=data.dishes.filter(d=>d&&d.name).map((d,index)=>{
    const photo=safePhoto(d.img);
-   return {...d,img:photo||foodImage(String(d.name||""),String(d.cat||""),index)};
+   return {...d,img:photo};
   });
   dishes.splice(0,dishes.length,...sharedDishes);
  }
