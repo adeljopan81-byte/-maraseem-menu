@@ -269,30 +269,15 @@ const pexelsFoodFallbacks=[
  "https://images.pexels.com/photos/1893555/pexels-photo-1893555.jpeg?auto=compress&cs=tinysrgb&w=640"
 ];
 function handleFoodImageError(img){
- const dish=dishes.find(d=>d.name===img.alt);
- const tried=(img.dataset.triedIds||"").split(",").filter(Boolean);
- const current=(img.currentSrc||img.src).match(/photo-[0-9a-zA-Z-]+/);
- if(current&&!tried.includes(current[0]))tried.push(current[0]);
- const fallbackIndex=Number(img.dataset.pexelsFallbackIndex||0);
- if(fallbackIndex<pexelsFoodFallbacks.length){
-  img.dataset.pexelsFallbackIndex=String(fallbackIndex+1);
-  img.dataset.triedIds=tried.join(",");
-  img.onerror=()=>handleFoodImageError(img);
-  img.src=pexelsFoodFallbacks[fallbackIndex];
-  if(dish)dish.img=img.src;
-  return;
- }
- const next=allFoodPhotoIds.find(id=>!tried.includes(id));
- if(next){
-  tried.push(next);img.dataset.triedIds=tried.join(",");
-  img.onerror=()=>handleFoodImageError(img);
-  img.src="https://images.unsplash.com/"+next+"?auto=format&fit=crop&w=420&q=55";
-  if(dish)dish.img=img.src;
-  return;
- }
- img.onerror=null;img.removeAttribute("src");img.style.display="none";
- const box=img.parentElement;if(box){box.classList.add("image-failed");box.dataset.label="الصورة غير متاحة";}
+ // Never replace a restaurant owner's selected/uploaded image with a random stock photo.
+ // Keep the saved URL unchanged and show a clear placeholder if that exact image is unavailable.
+ img.onerror=null;
+ img.removeAttribute("src");
+ img.style.display="none";
+ const box=img.parentElement;
+ if(box){box.classList.add("image-failed");box.dataset.label="تعذر تحميل الصورة المختارة";}
 }
+
 function render(){
  const list=dishes.filter(d=>d.available!==false&&(active==="الكل"||d.cat===active)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(term));
  document.getElementById("count").textContent=list.length+" صنف";
