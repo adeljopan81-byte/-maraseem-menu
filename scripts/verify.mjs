@@ -45,7 +45,8 @@ for (const [name, pattern] of ownerRequirements) if (!pattern.test(owner)) fail.
 
 const customerRequirements = [
   ["shared menu load", /loadSharedMaraseemMenu/],
-  ["shared menu realtime updates", /postgres_changes/],
+  ["shared menu REST loading", /rest\/v1\/maraseem_menu_data/],
+  ["shared menu refresh", /setInterval\(/],
   ["automatic dish photos", /function foodImage/],
   ["safe HTML escaping", /function escHTML/],
   ["safe HTTPS image validation", /function safePhoto/],
