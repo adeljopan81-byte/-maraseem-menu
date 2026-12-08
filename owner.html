@@ -39,9 +39,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <div class="field"><label for="cat">القسم</label><input id="cat" list="categoryOptions" required maxlength="50"><datalist id="categoryOptions"></datalist></div>
 <div class="field"><label for="imageUrl">رابط صورة (اختياري)</label><input id="imageUrl" type="url" placeholder="https://..."></div>
 <div class="field full"><label for="description">وصف قصير</label><textarea id="description" maxlength="220"></textarea></div>
-<div class="field full"><label for="upload">أو اختر صورة من هاتفك</label><input id="upload" type="file" accept="image/*"><img class="preview" id="preview" alt="معاينة الصورة"><button class="btn ghost" type="button" id="removeImage">إزالة الصورة الحالية</button><small class="hint">اختر صورة جديدة من هاتفك أو أدخل رابطاً مباشراً. ستُحفظ الصورة التي تختارها فقط.</small></div>
+<div class="field full"><label for="upload">اختر صورة من هاتفك أو من الصور المرفوعة سابقاً</label><input id="upload" type="file" accept="image/*"><button class="btn ghost" type="button" id="openImageLibrary">اختيار من الصور المرفوعة</button><img class="preview" id="preview" alt="معاينة الصورة"><button class="btn ghost" type="button" id="removeImage">إزالة الصورة الحالية</button><small class="hint">اختر صورة جديدة من هاتفك أو أدخل رابطاً مباشراً. ستُحفظ الصورة التي تختارها فقط.</small></div>
 </div><p id="formError" role="alert" aria-live="polite"></p><div class="dialog-actions"><button class="btn gold" type="submit">حفظ الصنف</button><button class="btn" type="button" id="cancel">إلغاء</button></div></form></div></div>
 
+<div class="modal" id="imageLibraryModal" style="z-index:30"><div class="dialog"><h2>الصور المرفوعة سابقاً</h2><p class="hint">اختر الصورة الصحيحة لهذا الطبق. لن نربط أي صورة تلقائياً بطبق غير معروف.</p><div id="imageLibraryGrid" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><p class="loading">جارٍ تحميل الصور…</p></div><div class="dialog-actions"><button class="btn" type="button" id="closeImageLibrary">إغلاق</button></div></div></div>
 <script>
 const SB_URL="https://xgfjxvvhqtnwpgojcybp.supabase.co";
 const SB_KEY="sb_publishable_O7LlvAMxO5l3322QKFOjsw_iKAOtqiH";
@@ -166,6 +167,27 @@ $("addCategory").onclick=async()=>{
  const name=$("newCategory").value.trim();if(!name)return;
  if(categories().some(c=>c.toLowerCase()===name.toLowerCase())){alert("هذا القسم موجود بالفعل.");return}
  menuCategories.push(name);$("newCategory").value="";if(!await persist())menuCategories.pop();renderCategoryManager();
+};
+
+async function openImageLibrary(){
+ const modal=$("imageLibraryModal"),grid=$("imageLibraryGrid");
+ modal.classList.add("open");grid.innerHTML='<p class="loading">جارٍ تحميل الصور المرفوعة…</p>';
+ try{
+  const result=await api("list-images");
+  const images=Array.isArray(result.images)?result.images:[];
+  grid.innerHTML=images.length?images.map(image=>'<button type="button" data-image-url="'+safeText(image.url)+'" style="padding:7px;border:1px solid #754327;border-radius:13px;background:#210d05;color:#fff0dd;text-align:center"><img src="'+safeText(image.url)+'" alt="صورة مرفوعة" loading="lazy" style="width:100%;height:110px;object-fit:cover;border-radius:9px"><small style="display:block;overflow-wrap:anywhere;margin-top:5px">اختيار هذه الصورة</small></button>').join(""):'<p class="empty">لا توجد صور مرفوعة بعد. اختر صورة من هاتفك.</p>';
+ }catch(e){grid.innerHTML='<p class="empty">تعذر تحميل مكتبة الصور. حاول مجدداً.</p>';}
+}
+$("openImageLibrary").onclick=openImageLibrary;
+$("closeImageLibrary").onclick=()=>$("imageLibraryModal").classList.remove("open");
+$("imageLibraryModal").onclick=e=>{if(e.target===$("imageLibraryModal"))$("imageLibraryModal").classList.remove("open")};
+$("imageLibraryGrid").onclick=e=>{
+ const b=e.target.closest("[data-image-url]");if(!b)return;
+ const url=safeImage(b.dataset.imageUrl);if(!url)return;
+ uploadedImageData="";imageRemoved=false;$("upload").value="";$("imageUrl").value=url;
+ $("preview").src=url;$("preview").style.display="block";
+ $("saveStatus").textContent="تم اختيار الصورة. اضغط حفظ الصنف لربطها بالطبق.";
+ $("imageLibraryModal").classList.remove("open");
 };
 function openEdit(i){
  if(saving||formProcessing)return;
