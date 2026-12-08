@@ -283,7 +283,7 @@ function render(){
  document.getElementById("count").textContent=list.length+" صنف";
  grid.innerHTML=list.length?list.map((d,i)=>{
   const photo=safePhoto(d.img);
-  return '<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!photo?'image-failed':'')+'" data-label="صورة الطبق">'+(photo?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+escHTML(photo)+'" alt="'+escHTML(d.name)+'">':'')+'</div><div class="info"><h4>'+escHTML(d.name)+'</h4><p>'+escHTML(d.desc)+'</p><div class="foot"><span class="price">'+Number(d.price||0).toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>';
+  return '<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!photo?'image-failed':'')+'" data-label="أضف صورة الصنف من لوحة المالك">'+(photo?'<img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+escHTML(photo)+'" alt="'+escHTML(d.name)+'">':'')+'</div><div class="info"><h4>'+escHTML(d.name)+'</h4><p>'+escHTML(d.desc)+'</p><div class="foot"><span class="price">'+Number(d.price||0).toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>';
  }).join(""):'<div class="empty">لم نعثر على أطباق تطابق بحثك.</div>';
  grid.querySelectorAll(".dish-img img").forEach(img=>{img.onerror=()=>handleFoodImageError(img)});
  grid.querySelectorAll(".dish").forEach(el=>{el.onclick=()=>show(list[+el.dataset.id]);el.onkeydown=e=>{if(e.key==="Enter"){show(list[+el.dataset.id])}}});
@@ -292,9 +292,10 @@ function choose(cat){active=cat;renderCategories();renderFilters();render()}
 catBox.onclick=e=>{const b=e.target.closest("[data-cat]");if(b)choose(b.dataset.cat)};filterBox.onclick=e=>{const b=e.target.closest("[data-filter]");if(b)choose(b.dataset.filter)};
 document.getElementById("search").oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
 const go=()=>document.getElementById("menu").scrollIntoView({behavior:"smooth"});document.getElementById("discover").onclick=go;document.getElementById("menuBtn").onclick=document.getElementById("menuTop").onclick=go;
-function show(d){document.getElementById("modalTitle").textContent=d.name;document.getElementById("modalDesc").textContent=d.desc+" · "+d.cat;document.getElementById("modalPrice").textContent=d.price.toLocaleString("en-US")+" ريال يمني";const mi=document.getElementById("modalImage"),mb=mi.parentElement;mb.classList.toggle("image-failed",!d.img);mb.dataset.label=d.img?"":"صورة الطبق قيد الإضافة";if(d.img){mi.style.display="block";mi.onerror=()=>handleFoodImageError(mi);mi.src=d.img;mi.alt=d.name}else{mi.onerror=null;mi.removeAttribute("src");mi.style.display="none";mi.alt=""}document.getElementById("modal").classList.add("open")}
+function show(d){const photo=safePhoto(d.img);document.getElementById("modalTitle").textContent=d.name;document.getElementById("modalDesc").textContent=d.desc+" · "+d.cat;document.getElementById("modalPrice").textContent=d.price.toLocaleString("en-US")+" ريال يمني";const mi=document.getElementById("modalImage"),mb=mi.parentElement;mb.classList.toggle("image-failed",!photo);mb.dataset.label=photo?"":"أضف صورة الصنف من لوحة المالك";if(photo){mi.style.display="block";mi.onerror=()=>handleFoodImageError(mi);mi.src=photo;mi.alt=d.name}else{mi.onerror=null;mi.removeAttribute("src");mi.style.display="none";mi.alt=""}document.getElementById("modal").classList.add("open")}
 function close(){document.getElementById("modal").classList.remove("open")}document.getElementById("close").onclick=close;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")close()};document.onkeydown=e=>{if(e.key==="Escape")close()};document.getElementById("about").onclick=()=>alert("مراسيم — تجربة طعام مميزة في أجواء راقية.");
-renderCategories();renderFilters();render();
+renderCategories();renderFilters();
+grid.innerHTML='<div class="empty" role="status">جارٍ تحميل منيو المطعم…</div>';
 function syncMenuFromOwner(){
  try{
   const saved=JSON.parse(localStorage.getItem(MARASEEM_MENU_STORAGE_KEY)||"null");
@@ -313,13 +314,10 @@ const MARASEEM_SB_KEY="sb_publishable_O7LlvAMxO5l3322QKFOjsw_iKAOtqiH";
 let maraseemLastUpdated="";
 async function applySharedMenu(data){
  if(Array.isArray(data.dishes)){
-  const sharedDishes=data.dishes.filter(d=>d&&d.name).map((d,index)=>{
-   const photo=safePhoto(d.img);
-   // Preserve every owner-selected HTTPS image exactly. Only dishes with no saved
-   // image receive a deterministic name/category-based display fallback, so the
-   // photo never changes randomly between refreshes and never overwrites uploads.
-   const displayPhoto=photo||foodImage(String(d.name||""),String(d.cat||""));
-   return {...d,img:displayPhoto};
+  const sharedDishes=data.dishes.filter(d=>d&&d.name).map(d=>{
+   // Database is the single source of truth for saved dish photos.
+   // Never generate, rotate, or substitute a stock photo for a menu item.
+   return {...d,img:safePhoto(d.img)};
   });
   dishes.splice(0,dishes.length,...sharedDishes);
  }
