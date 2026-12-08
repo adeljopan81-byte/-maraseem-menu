@@ -350,7 +350,7 @@ async function loadSharedMaraseemMenu(force=false){
    maraseemLastUpdated=data.updated_at||"";
    await applySharedMenu(data);
   }
- }catch(e){console.warn("Shared menu unavailable; displaying last available menu.",e)}
+ }catch(e){console.warn("Shared menu unavailable.",e);if(!maraseemLastUpdated){grid.innerHTML='<div class="empty" role="status">تعذر تحميل منيو المطعم. تحقق من الاتصال ثم أعد تحميل الصفحة.</div>';}}
  finally{maraseemRefreshBusy=false}
 }
 loadSharedMaraseemMenu(true);
