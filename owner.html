@@ -9,6 +9,7 @@
 .auth-card label{display:block;margin:14px 0 6px;font-size:13px;color:#f0d2af}
 .auth-card input{width:100%;padding:14px;border-radius:12px;border:1px solid #754327;background:#210d05;color:#fff0dd;outline:none}
 .auth-card button{width:100%;margin-top:16px}.auth-error{min-height:22px;color:#ffb6a3;font-size:13px;margin-top:10px}
+.auth-error.success{color:#9ee6ae;background:#17351f;border:1px solid #3d8050;border-radius:10px;padding:9px 11px;margin-top:12px}.auth-error.error{color:#ffb6a3;background:#3b1710;border:1px solid #8d3927;border-radius:10px;padding:9px 11px;margin-top:12px}
 #logout{display:none}.notice{background:#281006;border:1px solid #6b3b20;border-radius:15px;padding:14px 16px;color:#e5c49f;font-size:13px;line-height:1.8;margin-top:20px}
 </style><style>
 :root{color-scheme:dark}
@@ -60,7 +61,7 @@ async function api(action,data={},needsAuth=true){
  if(!r.ok){const err=new Error(j.error||"request_failed");err.code=j.error||"request_failed";err.status=r.status;err.reason=j.reason||"";throw err;}
  return j;
 }
-function authMessage(msg){$("authError").textContent=msg||""}
+function authMessage(msg,type="error"){$("authError").textContent=msg||"";$("authError").className="auth-error "+(msg?(type==="success"?"success":"error"):"")}
 function authMode(initialized){
  $("authScreen").style.display="grid";$("ownerApp").style.display="none";
  $("setupFields").style.display=initialized?"none":"block";$("loginFields").style.display=initialized?"block":"none";
@@ -86,12 +87,21 @@ $("authForm").onsubmit=async e=>{
    $("setupCode").value="";$("newPin").value="";$("confirmPin").value="";
    authMode(true);authMessage("تم إعداد الرمز. أدخل PIN الآن لتسجيل الدخول.");
   }else{
-   const pin=$("loginPin").value;const result=await api("login",{pin},false);
+   const pin=$("loginPin").value;
+   const result=await api("login",{pin},false);
+   if(!result.token)throw new Error("login_failed");
    token=result.token;sessionStorage.setItem(SESSION_KEY,token);$("loginPin").value="";
-   const data=await api("get-menu");await showApp(data);
+   authMessage("تم قبول الرمز بنجاح. جارٍ فتح لوحة المالك…","success");
+   try{
+    const data=await api("get-menu");
+    await showApp(data);
+   }catch(loadError){
+    token="";sessionStorage.removeItem(SESSION_KEY);
+    throw new Error("login_menu_load_failed");
+   }
   }
  }catch(err){
-  const messages={invalid_pin:"رمز PIN غير صحيح.",temporarily_locked:"تم إيقاف المحاولة مؤقتاً لكثرة المحاولات. حاول بعد 15 دقيقة.",pin_setup_required:"يجب إعداد رمز PIN أولاً.",invalid_setup_code:"رمز التهيئة غير صحيح أو استُخدم من قبل.",setup_unavailable:"تم إعداد الرمز مسبقاً أو انتهت صلاحية التهيئة.",session_expired:"انتهت الجلسة. سجّل الدخول مجدداً.",menu_load_failed:"تعذر تحميل بيانات المنيو."};
+  const messages={invalid_pin:"تم رفض تسجيل الدخول: رمز PIN غير صحيح.",login_menu_load_failed:"تم قبول الرمز، لكن تعذر تحميل لوحة المالك. تحقق من الاتصال وحاول مجدداً.",login_failed:"تعذر إكمال تسجيل الدخول. حاول مجدداً.",temporarily_locked:"تم إيقاف المحاولة مؤقتاً لكثرة المحاولات. حاول بعد 15 دقيقة.",pin_setup_required:"يجب إعداد رمز PIN أولاً.",invalid_setup_code:"رمز التهيئة غير صحيح أو استُخدم من قبل.",setup_unavailable:"تم إعداد الرمز مسبقاً أو انتهت صلاحية التهيئة.",session_expired:"انتهت الجلسة. سجّل الدخول مجدداً.",menu_load_failed:"تعذر تحميل بيانات المنيو."};
   authMessage(messages[err.message]||err.message||"حدث خطأ. حاول مرة أخرى.");
  }finally{btn.disabled=false;btn.removeAttribute("aria-busy");btn.textContent=$("setupFields").style.display!=="none"?"حفظ رمز PIN":"دخول"}
 };
@@ -133,10 +143,30 @@ async function persist(){
   return false;
  }finally{saving=false;}
 }
-async function showApp(data){
+async let imageCacheRunning=false;
+async function cacheMenuImages(){
+ if(imageCacheRunning||!token)return;
+ imageCacheRunning=true;
+ let offset=0,done=false,cached=0,failed=0;
+ $("saveStatus").textContent="جارٍ تجهيز الصور لتفتح بسرعة على الهاتف…";
+ try{
+  while(!done&&token){
+   const batch=await api("cache-images",{offset,limit:8});
+   cached+=Number(batch.cached||0);failed+=Number(batch.failed||0);
+   offset=Number(batch.next_offset||offset+Number(batch.processed||0));
+   done=!!batch.done;
+   $("saveStatus").textContent="تحسين الصور: "+Math.min(offset,batch.total||113)+" من "+(batch.total||113)+"…";
+  }
+  if(done)$("saveStatus").textContent="اكتمل تجهيز الصور السريعة: "+cached+" صورة"+(failed?" · تعذّر تجهيز "+failed+" صور":"");
+ }catch(e){
+  $("saveStatus").textContent="توقف تحسين الصور مؤقتاً. أعد فتح لوحة المالك لاستكماله.";
+ }finally{imageCacheRunning=false;}
+}
+function showApp(data){
  dishes=Array.isArray(data?.dishes)?data.dishes:[];
  menuCategories=Array.isArray(data?.categories)?data.categories:[];
  $("authScreen").style.display="none";$("ownerApp").style.display="block";$("logout").style.display="inline-block";render();renderCategoryManager();
+ if(dishes.some(d=>/^https:\/\/(images\.unsplash\.com|images\.pexels\.com)\//i.test(String(d.img||""))))cacheMenuImages();
 }
 $("items").addEventListener("click",async e=>{
  if(saving||formProcessing)return;
