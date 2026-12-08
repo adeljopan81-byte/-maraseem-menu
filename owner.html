@@ -143,7 +143,7 @@ async function persist(){
   return false;
  }finally{saving=false;}
 }
-async let imageCacheRunning=false;
+let imageCacheRunning=false;
 async function cacheMenuImages(){
  if(imageCacheRunning||!token)return;
  imageCacheRunning=true;
