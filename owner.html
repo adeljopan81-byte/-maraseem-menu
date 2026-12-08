@@ -165,7 +165,7 @@ async function cacheMenuImages(){
 function showApp(data){
  dishes=Array.isArray(data?.dishes)?data.dishes:[];
  menuCategories=Array.isArray(data?.categories)?data.categories:[];
- $("authScreen").style.display="none";$("ownerApp").style.display="block";$("logout").style.display="inline-block";render();renderCategoryManager();
+ $("authScreen").style.display="none";$("ownerApp").style.display="block";$("logout").style.display="inline-block";render();renderCategoryManager();$("saveStatus").textContent="تم قبول تسجيل الدخول بنجاح.";
  if(dishes.some(d=>/^https:\/\/(images\.unsplash\.com|images\.pexels\.com)\//i.test(String(d.img||""))))cacheMenuImages();
 }
 $("items").addEventListener("click",async e=>{
