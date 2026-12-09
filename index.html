@@ -391,5 +391,5 @@ setInterval(()=>{
  if(document.visibilityState==="visible")loadSharedMaraseemMenu();
 },60000);
 if("serviceWorker" in navigator && location.protocol==="https:"){
- window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js",{scope:"/"}).catch(()=>{}),{once:true});
+ navigator.serviceWorker.register("/service-worker.js",{scope:"/"}).catch(()=>{});
 }</script></body></html>
