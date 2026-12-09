@@ -315,8 +315,8 @@ let maraseemLastUpdated="";
 async function applySharedMenu(data){
  if(Array.isArray(data.dishes)){
   const sharedDishes=data.dishes.filter(d=>d&&d.name).map(d=>{
-   // Database is the single source of truth for saved dish photos.
-   // Never generate, rotate, or substitute a stock photo for a menu item.
+   // Use the exact saved photo URL. Missing/broken URLs remain visibly missing,
+   // never replaced with an unrelated stock image.
    return {...d,img:safePhoto(d.img)};
   });
   dishes.splice(0,dishes.length,...sharedDishes);
@@ -357,7 +357,8 @@ loadSharedMaraseemMenu(true);
 document.addEventListener("visibilitychange",()=>{
  if(document.visibilityState==="visible")loadSharedMaraseemMenu();
 });
+// Check for owner changes less frequently to avoid repeated network work on customer phones.
 setInterval(()=>{
  if(document.visibilityState==="visible")loadSharedMaraseemMenu();
-},3000);
+},20000);
 </script></body></html>
