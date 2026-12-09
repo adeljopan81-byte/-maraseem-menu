@@ -16,15 +16,15 @@ self.addEventListener("fetch",event=>{
  event.respondWith((async()=>{
   const cache=await caches.open(CACHE_NAME);
   const cached=await cache.match(request);
-  const refresh=fetch(request).then(async response=>{
+  if(cached)return cached;
+  try{
+   const response=await fetch(request);
    if(response&&(response.ok||response.type==="opaque")){
     await cache.put(request,response.clone());
     const keys=await cache.keys();
     while(keys.length>MAX_CACHED_IMAGES){const oldest=keys.shift();await cache.delete(oldest);}
    }
    return response;
-  });
-  if(cached){event.waitUntil(refresh.catch(()=>{}));return cached;}
-  try{return await refresh;}catch{return new Response("",{status:504,statusText:"Image unavailable"});}
+  }catch{return new Response("",{status:504,statusText:"Image unavailable"});}
  })());
 });
