@@ -27,7 +27,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 #removeImage{margin-top:8px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style></head><body><section class="auth-screen" id="authScreen"><div class="auth-card"><div class="mark" style="margin-bottom:14px">م</div><h2 id="authTitle">الدخول إلى إدارة مراسيم</h2><p id="authHint">أدخل رمز الدخول الخاص بصاحب المطعم.</p><form id="authForm"><div id="setupFields" style="display:none"><label for="setupCode">رمز التهيئة لمرة واحدة</label><input id="setupCode" inputmode="text" autocomplete="off" maxlength="48" placeholder="أدخل رمز التهيئة"><label for="newPin">إنشاء رمز PIN جديد (6 إلى 10 أرقام)</label><input id="newPin" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="10" placeholder="••••••"><label for="confirmPin">تأكيد رمز PIN</label><input id="confirmPin" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="10" placeholder="••••••"></div><div id="loginFields"><label for="loginPin">رمز PIN</label><input id="loginPin" type="password" inputmode="numeric" autocomplete="current-password" minlength="6" maxlength="10" placeholder="أدخل الرمز"></div><button class="btn gold" id="authSubmit" type="submit">دخول</button><div class="auth-error" id="authError" role="alert"></div></form></div></section><div class="wrap" id="ownerApp" style="display:none">
-<header class="top"><div class="brand"><div class="mark">م</div><div><h1>إدارة منيو مراسيم</h1><p>لوحة صاحب المطعم · إدارة قائمة الطعام</p></div></div><div class="actions"><button class="btn gold" id="cacheImagesNow" type="button">⚡ تسريع صور المنيو</button><button class="btn ghost" id="logout">تسجيل الخروج</button><button class="btn ghost" id="viewMenu">معاينة المنيو ↗</button><button class="btn gold" id="add">＋ إضافة صنف</button></div></header>
+<header class="top"><div class="brand"><div class="mark">م</div><div><h1>إدارة منيو مراسيم</h1><p>لوحة صاحب المطعم · إدارة قائمة الطعام</p></div></div><div class="actions"><button class="btn ghost" id="logout">تسجيل الخروج</button><button class="btn ghost" id="viewMenu">معاينة المنيو ↗</button><button class="btn gold" id="add">＋ إضافة صنف</button></div></header>
 <section class="stats"><div class="stat"><small>إجمالي الأصناف</small><strong id="total">—</strong></div><div class="stat"><small>متاحة للعرض</small><strong id="available">—</strong></div><div class="stat"><small>موقوفة مؤقتاً</small><strong id="hidden">—</strong></div></section>
 <div class="toolbar"><input id="search" type="search" placeholder="ابحث عن صنف..."><button class="btn" id="manageCategories">إدارة الأقسام</button></div><div class="categoryFilters" id="categoryFilters"></div>
 <p class="hint">يمكنك تعديل اسم الطبق ووصفه وسعره وصورته، أو إيقافه مؤقتاً من المنيو.</p><p id="saveStatus" role="status" aria-live="polite" style="min-height:24px;color:#f0bb72;font-weight:800"></p>
@@ -145,37 +145,32 @@ async function persist(){
 }
 let imageCacheRunning=false;
 async function cacheMenuImages(){
- if(imageCacheRunning)return;
- if(!token){$("saveStatus").textContent="سجّل الدخول أولاً لبدء نقل الصور بأمان.";return;}
+ if(imageCacheRunning||!token)return;
+ const pending=dishes.some(d=>/^https:\/\/(images\.unsplash\.com|images\.pexels\.com)\//i.test(String(d.img||"")));
+ if(!pending)return;
  imageCacheRunning=true;
- const trigger=$("cacheImagesNow");if(trigger){trigger.disabled=true;trigger.textContent="جارٍ نقل الصور…";}
- let offset=0,done=false,cached=0,failed=0,processed=0,total=113;
- $("saveStatus").textContent="بدأ نقل الصور إلى التخزين السريع…";
+ let offset=0,done=false,cached=0,failed=0,total=dishes.length;
+ $("saveStatus").textContent="يجري تجهيز صور المنيو للتخزين السريع…";
  try{
   while(!done&&token){
    const batch=await api("cache-images",{offset,limit:5});
    cached+=Number(batch.cached||0);failed+=Number(batch.failed||0);
    const count=Number(batch.processed||0);
-   if(!count&& !batch.done)throw new Error("empty_batch_response");
-   processed+=count;offset=Number(batch.next_offset||offset+count);
+   if(!count&&!batch.done)throw new Error("empty_batch_response");
+   offset=Number(batch.next_offset||offset+count);
    total=Number(batch.total||total);done=!!batch.done;
-   $("saveStatus").textContent="نقل الصور إلى التخزين: "+Math.min(offset,total)+" من "+total+" · تم حفظ "+cached+" صورة";
+   $("saveStatus").textContent="تحسين تحميل الصور: "+Math.min(offset,total)+" من "+total+" · حُفظت "+cached+" صورة";
   }
   if(done){
    const latest=await api("get-menu");
    dishes=Array.isArray(latest.dishes)?latest.dishes:dishes;render();
-   const stored=dishes.filter(d=>String(d.img||"").includes("/storage/v1/object/public/maraseem-menu-images/menu/")).length;
-   $("saveStatus").textContent="انتهى النقل: "+stored+" من "+dishes.length+" صورة داخل التخزين"+(failed?" · فشل نقل "+failed+" صور":"");
+   const stored=dishes.filter(d=>String(d.img||"").includes("/storage/v1/object/public/maraseem-menu-images/")).length;
+   $("saveStatus").textContent="اكتمل تحسين الصور: "+stored+" من "+dishes.length+" صورة محفوظة محلياً"+(failed?" · تعذر نقل "+failed+" صور":"");
   }
  }catch(e){
-  const reason=e.code||e.message||"unknown_error";
-  $("saveStatus").textContent="توقف النقل عند "+offset+" من "+total+". السبب: "+reason+". اضغط زر تسريع صور المنيو للمحاولة مجدداً.";
- }finally{
-  imageCacheRunning=false;
-  if(trigger){trigger.disabled=false;trigger.textContent="⚡ استكمال نقل الصور";}
- }
+  $("saveStatus").textContent="تعذر إكمال تحسين الصور الآن ("+(e.code||e.message||"unknown_error")+"). ستُستكمل المحاولة عند فتح لوحة المالك مجدداً.";
+ }finally{imageCacheRunning=false;}
 }
-$("cacheImagesNow").onclick=cacheMenuImages;
 function showApp(data){
  dishes=Array.isArray(data?.dishes)?data.dishes:[];
  menuCategories=Array.isArray(data?.categories)?data.categories:[];
