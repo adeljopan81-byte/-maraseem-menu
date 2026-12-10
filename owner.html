@@ -303,11 +303,11 @@ $("form").onsubmit=async e=>{
    img=safeImage(typedUrl);if(!img)throw new Error("رابط الصورة يجب أن يبدأ بـ https://");
   }else if(!imageRemoved){img=old.img||""}
   const previousDishes=dishes.map(d=>({...d})),previousCategories=[...menuCategories];
-  const item={...old,id:old.id||("dish-"+Date.now()+"-"+Math.random().toString(16).slice(2)),name,cat,price,desc:$("description").value.trim(),img,available:old.available!==false};
+  const item={...old,id:old.id||("dish-"+Date.now()+"-"+Math.random().toString(16).slice(2)),name,cat,price,desc:$("description").value.trim(),img,remove_image:imageRemoved,available:old.available!==false};
   if(!menuCategories.includes(cat))menuCategories.push(cat);
   if(editIndex<0)dishes.unshift(item);else dishes[editIndex]=item;
   submit.textContent="جارٍ مزامنة المنيو…";
-  if(await persist()){$("saveStatus").textContent=editIndex<0?"تمت إضافة الصنف وظهر في المنيو.":"تم حفظ التعديلات بنجاح.";imageRemoved=false;closeModal(true);}
+  if(await persist()){dishes.forEach(d=>{delete d.remove_image});$("saveStatus").textContent=editIndex<0?"تمت إضافة الصنف وظهر في المنيو.":"تم حفظ التعديلات بنجاح.";imageRemoved=false;closeModal(true);}
   else{dishes=previousDishes;menuCategories=previousCategories;render();renderCategoryManager();}
  }catch(err){$("formError").textContent=err.message||"تعذر حفظ الصنف.";$("saveStatus").textContent="لم يتم الحفظ. راجع الرسالة وحاول مجدداً.";}
  finally{formProcessing=false;submit.disabled=false;cancel.disabled=false;submit.removeAttribute("aria-busy");submit.textContent=idle;}
