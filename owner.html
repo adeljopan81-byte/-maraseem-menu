@@ -184,15 +184,25 @@ $("items").addEventListener("click",async e=>{
  if(b.dataset.toggle!==undefined){
   const i=Number(b.dataset.toggle);
   if(!Number.isInteger(i)||!dishes[i])return;
-  // Missing legacy "available" means the dish is currently available.
-  // Toggle from the normalized state so older dishes can also be stopped.
+  // Save only the availability flag; do not resubmit unrelated legacy dish fields.
   const previous=dishes[i].available;
-  const currentlyAvailable=previous!==false;
+  const nextAvailable=previous===false;
   b.disabled=true;
-  dishes[i].available=!currentlyAvailable;
-  const saved=await persist();
-  if(!saved){dishes[i].available=previous;render();renderCategoryManager();}
-  else {render();renderCategoryManager();}
+  b.textContent="جارٍ الحفظ…";
+  try{
+   const result=await api("set-availability",{id:dishes[i].id,available:nextAvailable});
+   if(!result.ok||result.available!==nextAvailable)throw new Error("availability_not_confirmed");
+   dishes[i].available=nextAvailable;
+   render();renderCategoryManager();
+   $("saveStatus").textContent=nextAvailable?"تمت إتاحة الصنف في المنيو.":"تم إيقاف الصنف من المنيو.";
+  }catch(err){
+   const messages={session_expired:"انتهت الجلسة. سجّل الدخول مجدداً.",dish_not_found:"لم نعثر على الصنف. حدّث لوحة المالك.",menu_changed_retry:"تغير المنيو في الوقت نفسه. أعد المحاولة.",menu_load_failed:"تعذر قراءة المنيو من الخادم.",availability_not_confirmed:"لم يؤكد الخادم حفظ حالة الصنف."};
+   alert(messages[err.code||err.message]||"تعذر تغيير حالة الصنف: "+(err.code||err.message||"خطأ غير معروف"));
+   if(err.code==="session_expired"){token="";sessionStorage.removeItem(SESSION_KEY);authMode(true);authMessage(messages.session_expired);}
+  }finally{
+   const currentButton=$("items").querySelector('[data-toggle="'+i+'"]');
+   if(currentButton)currentButton.disabled=false;
+  }
  }
  if(b.dataset.delete!==undefined){const i=+b.dataset.delete;if(confirm("هل تريد حذف «"+dishes[i].name+"» من المنيو؟")){const old=dishes.splice(i,1);if(!await persist())dishes.splice(i,0,...old);render()}}
 });
