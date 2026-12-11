@@ -138,7 +138,7 @@ async function persist(){
     request_failed:"رفض الخادم طلب الحفظ.",
     save_not_confirmed:"لم يؤكد الخادم نجاح الحفظ."
    };
-   alert((messages[e.code||e.message]||"فشل الحفظ: "+(e.code||e.message||"خطأ غير معروف"))+"\\nرمز الخطأ: "+(e.code||e.message||"unknown"));
+   const detail=e.reason?("\\nالسبب: "+e.reason):"";const fields=Array.isArray(e.invalid_fields)?("\\nالحقول: "+e.invalid_fields.join("، ")):"";const dish=e.dish_index!==undefined?("\\nرقم الصنف: "+(Number(e.dish_index)+1)):"";alert((messages[e.code||e.message]||"فشل الحفظ: "+(e.code||e.message||"خطأ غير معروف"))+detail+fields+dish+"\\nرمز الخطأ: "+(e.code||e.message||"unknown"));
   }
   return false;
  }finally{saving=false;}
