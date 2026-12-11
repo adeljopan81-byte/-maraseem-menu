@@ -184,12 +184,15 @@ $("items").addEventListener("click",async e=>{
  if(b.dataset.toggle!==undefined){
   const i=Number(b.dataset.toggle);
   if(!Number.isInteger(i)||!dishes[i])return;
+  // Missing legacy "available" means the dish is currently available.
+  // Toggle from the normalized state so older dishes can also be stopped.
   const previous=dishes[i].available;
+  const currentlyAvailable=previous!==false;
   b.disabled=true;
-  dishes[i].available=previous===false;
+  dishes[i].available=!currentlyAvailable;
   const saved=await persist();
   if(!saved){dishes[i].available=previous;render();renderCategoryManager();}
-  else render();
+  else {render();renderCategoryManager();}
  }
  if(b.dataset.delete!==undefined){const i=+b.dataset.delete;if(confirm("هل تريد حذف «"+dishes[i].name+"» من المنيو؟")){const old=dishes.splice(i,1);if(!await persist())dishes.splice(i,0,...old);render()}}
 });
