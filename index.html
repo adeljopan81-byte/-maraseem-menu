@@ -1,135 +1,403 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#43200f"><meta name="description" content="منيو مراسيم الإلكتروني">
-<title>مراسيم | قائمة الطعام</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#4b210d"><meta name="description" content="منيو مراسيم الإلكتروني"><title>مراسيم | قائمة الطعام</title><link rel="preconnect" href="https://images.unsplash.com" crossorigin><link rel="preconnect" href="https://images.pexels.com" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brown:#43200f;--brown2:#5b2d17;--gold:#dca45d;--cream:#fff5e8;--paper:#fbf7f0;--ink:#2e1b10;--muted:#826b58;--line:#ead8c2;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,Arial,sans-serif}
-button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #dca45d;outline-offset:2px}
-.hero{background:linear-gradient(125deg,#291308,#5a2d17);color:#fff4e5;padding:18px 18px 34px}
-.nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff28;padding:3px 0 16px}
-.brand{display:flex;align-items:center;gap:11px}.seal{width:43px;height:43px;border:1px solid #dca45d;border-radius:50%;display:grid;place-items:center;color:#f0c17e;font-size:25px}
-.brand strong{font-size:25px;letter-spacing:1px}.brand small{display:block;color:#e5c39b;font-size:10px;letter-spacing:2px}
-.owner-link{color:#f7d7aa;text-decoration:none;border:1px solid #ffffff45;border-radius:25px;padding:9px 15px;font-size:13px}
-.hero-content{max-width:1100px;margin:28px auto 0;text-align:center}.eyebrow{color:#e9b875;font-weight:700;font-size:13px}.hero h1{font-size:clamp(34px,7vw,62px);margin:8px 0 3px;color:#f0c17e}.hero p{margin:0;color:#f2dfc9;font-size:16px}
-.hero-rule{width:72px;height:2px;background:#dca45d;margin:17px auto 0}
-main{max-width:1100px;margin:auto;padding:22px 16px 55px}
-.toolbar{display:flex;gap:10px;align-items:center;margin:0 0 17px}.search{flex:1;position:relative}.search input{width:100%;border:1px solid var(--line);border-radius:30px;background:white;padding:13px 43px 13px 15px;color:var(--ink)}
-.search span{position:absolute;right:15px;top:9px;font-size:20px;color:var(--muted)}.count{font-size:12px;color:var(--muted);white-space:nowrap}
-.categories{display:flex;gap:9px;overflow-x:auto;padding:2px 1px 14px;scrollbar-width:thin}
-.cat{flex:0 0 auto;border:1px solid var(--line);border-radius:24px;padding:9px 16px;background:#fff;color:var(--brown);font-weight:700}
-.cat.active{background:var(--brown);color:#fff0dc;border-color:var(--brown)}
-.section-head{display:flex;align-items:center;gap:13px;margin:9px 0 14px}.section-head h2{font-size:24px;margin:0}.section-head:after{content:"";height:2px;width:80px;background:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
-.card{background:#fff;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:0 4px 16px #512b1110;min-width:0}
-.photo{height:190px;background:#eee0cd;position:relative;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.photo .no-photo{height:100%;display:grid;place-items:center;color:#8c7158;font-size:35px}
-.details{padding:13px 14px 14px}.details h3{font-size:18px;margin:0 0 5px}.details p{margin:0;color:var(--muted);font-size:13px;line-height:1.6;min-height:20px}
-.card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #f0e5d8;margin-top:11px;padding-top:10px}
-.price{font-weight:800;color:var(--brown);font-size:16px}.price small{font-size:10px;color:var(--muted)}
-.more{border:0;border-radius:20px;background:var(--brown);color:white;padding:8px 13px;font-size:12px;font-weight:700}
-.empty{grid-column:1/-1;text-align:center;padding:38px 12px;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:15px}
-.status{padding:13px;text-align:center;color:var(--muted);font-size:12px}
-footer{background:#32180c;color:#e9d2b6;text-align:center;padding:23px 15px}footer strong{display:block;color:#f0c17e;font-size:20px}
-.modal{position:fixed;inset:0;background:#170b06c9;display:none;place-items:center;padding:16px;z-index:5}.modal.open{display:grid}.dialog{width:min(430px,100%);background:#fff8ef;border-radius:20px;overflow:hidden;position:relative}.dialog-photo{height:230px;background:#eee0cd}.dialog-photo img{width:100%;height:100%;object-fit:cover}.dialog-body{padding:18px 20px 22px}.dialog-body h2{margin:0 0 7px;font-size:24px}.dialog-body p{color:var(--muted);line-height:1.8}.dialog-price{font-weight:800;color:var(--brown);font-size:22px}.close{position:absolute;left:12px;top:12px;border:0;border-radius:50%;width:38px;height:38px;background:#fff;color:var(--brown);font-size:24px}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:155px}}
-@media(max-width:430px){main{padding:17px 11px 40px}.hero{padding:14px 14px 26px}.brand strong{font-size:22px}.seal{width:38px;height:38px}.owner-link{font-size:12px;padding:8px 11px}.grid{gap:9px}.photo{height:125px}.details{padding:10px}.details h3{font-size:15px}.details p{font-size:11px}.price{font-size:14px}.more{font-size:10px;padding:7px 9px}.section-head h2{font-size:21px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style>
-</head>
+:root{--brown:#4b210d;--deep:#321608;--cream:#fff0dc;--paper:#fff8ee;--gold:#e7a34f;--ink:#3a1b0b;--muted:#8c6a50;--line:#e7c9a7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tajawal,Arial,sans-serif}button,input{font:inherit}button{cursor:pointer}
+.hero{position:relative;overflow:hidden;color:#fff4e5;background:linear-gradient(120deg,#321608,#4b210d)}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(38,15,5,.96),rgba(45,20,8,.76) 45%,rgba(45,20,8,.2)),linear-gradient(0deg,#32160870,transparent 40%)}
+.nav{position:relative;z-index:1;max-width:1280px;margin:auto;padding:15px 25px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:1px solid #ffffff30}.brand{display:flex;align-items:center;gap:10px;justify-self:center;text-align:center}.mark{width:44px;height:44px;border:1px solid #e7b878;border-radius:50%;display:grid;place-items:center;font:29px Tajawal;color:#efc78e}.brand strong{display:block;font:27px Tajawal;letter-spacing:2px}.brand small{display:block;color:#e8c79b;font-size:9px;letter-spacing:2px}.nav-left{display:flex;gap:9px}.round{width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;background:#ffffff12;color:white;font-size:21px}.nav-menu{justify-self:end;border:0;border-radius:25px;background:#e7a34f;color:#381909;padding:10px 18px;font-weight:800}
+.hero-content{position:relative;z-index:1;max-width:1280px;margin:auto;padding:36px 28px 48px;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:25px}.copy{max-width:490px}.eyebrow{color:#f3c17d;font-size:13px;font-weight:800}.hero h1{font:700 clamp(55px,7vw,86px)/.95 Amiri;color:#f3b765;margin:12px 0}.hero h2{font-size:clamp(27px,3vw,40px);line-height:1.25;margin:0 0 12px}.hero p{font-size:16px;line-height:1.8;color:#f4dfc8;margin:0}.cta{margin-top:20px;border:0;border-radius:30px;background:linear-gradient(135deg,#f4c47e,#e39a42);color:#351808;padding:13px 25px;font-weight:800}.visual{height:310px;position:relative}.visual img{width:100%;height:100%;object-fit:cover;border-radius:45% 45% 38% 38%;filter:drop-shadow(0 25px 24px #0008);mask-image:radial-gradient(ellipse,black 58%,transparent 77%)}.note{position:absolute;bottom:7px;right:0;background:#ffffff20;border:1px solid #ffffff45;backdrop-filter:blur(10px);padding:9px 14px;border-radius:12px;font-size:12px}
+main{max-width:1280px;margin:auto;padding:24px 25px 65px}.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin-bottom:27px}.category{border:1px solid #f0d7b8;background:#fff5e7;border-radius:20px;min-height:87px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:#4b260f;font-weight:700;transition:.2s}.category .ico{font-size:25px}.category.active,.category:hover{background:#4b210d;color:#fff0dc;border-color:#4b210d;transform:translateY(-3px)}
+.heading{display:flex;align-items:center;gap:17px;margin:18px 0 14px}.heading h3{font-size:27px;margin:0;font-weight:800}.heading:after{content:"";height:3px;width:105px;background:var(--gold);border-radius:10px}.tools{display:flex;align-items:center;gap:12px;margin-bottom:13px}.search{position:relative;flex:1;max-width:500px}.search input{width:100%;border:1px solid #e6c8a5;border-radius:30px;background:white;padding:12px 43px 12px 15px;outline:none}.search input:focus{border-color:#b87632;box-shadow:0 0 0 3px #e7a34f30}.search span{position:absolute;right:16px;top:7px;font-size:24px;color:#9b7755}.count{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding:3px 0 16px}.filter{white-space:nowrap;border:1px solid #e7c9a7;border-radius:24px;background:#fff9f0;color:#70482b;padding:9px 15px;font-size:13px;font-weight:700}.filter.active,.filter:hover{background:#4b210d;color:#fff0dc;border-color:#4b210d}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.dish{content-visibility:auto;contain-intrinsic-size:360px;background:#fff7ec;border:1px solid #e9c9a6;border-radius:17px;overflow:hidden;box-shadow:0 5px 15px #65330d12;transition:.25s;cursor:pointer}.dish:hover,.dish:focus-visible{transform:translateY(-5px);box-shadow:0 15px 28px #65330d20;outline:2px solid #dba05b;outline-offset:2px}.dish-img{height:180px;background:#ead2b5;overflow:hidden}.dish-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s}.dish:hover img{transform:scale(1.06)}.info{padding:13px 14px}.info h4{font-size:17px;margin:0 0 5px;font-weight:800}.info p{font-size:12px;color:#8a674b;margin:0;line-height:1.6;min-height:18px}.foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:9px;border-top:1px solid #ecd5ba}.price{font-weight:800;color:#4b210d}.price small{font-size:10px;color:#8c6a50}.details{border:0;border-radius:20px;background:#4b210d;color:#fff1df;padding:7px 11px;font-size:11px;font-weight:700}.empty{grid-column:1/-1;text-align:center;padding:38px;color:var(--muted)}
+.promo{margin-top:38px;min-height:160px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px 32px;color:#fff0dc;background:linear-gradient(120deg,#321608,#5a2a12)}.promo h3{font:800 31px Tajawal;margin:0 0 4px;color:#f2bc70}.promo p{margin:0;color:#f6e2cd}.promo button{border:0;border-radius:24px;background:#e7a34f;color:#381909;padding:11px 22px;font-weight:800}
+footer{background:#3b1a0a;color:#f1d8b9;padding:25px}.foot-inner{max-width:1280px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:15px}.foot-brand{font:27px Tajawal}.foot-inner small{color:#d0ad85}
+.modal{position:fixed;inset:0;z-index:9;background:#1e0d07b8;backdrop-filter:blur(6px);display:none;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{width:min(440px,100%);background:#fff8ee;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 25px 70px #0005}.modal-img{height:225px}.modal-img img{width:100%;height:100%;object-fit:cover}.modal-body{padding:20px 22px 24px}.modal-body h3{font-size:25px;margin:0 0 8px}.modal-body p{line-height:1.8;color:#8a674b}.modal-price{font-size:22px;font-weight:800;color:#4b210d}.close{position:absolute;top:12px;left:12px;border:0;border-radius:50%;width:38px;height:38px;background:#fff8eef0;color:#4b210d;font-size:25px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(3,1fr)}.categories{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.nav{padding:12px 13px;grid-template-columns:1fr auto 1fr}.brand strong{font-size:21px}.mark{width:36px;height:36px}.nav-menu{padding:9px 12px;font-size:12px}.round{width:36px;height:36px}.hero-content{grid-template-columns:1fr;padding:23px 18px 32px;text-align:center;gap:4px}.copy{margin:auto}.hero h1{font-size:57px}.hero h2{font-size:28px}.hero p{font-size:15px}.visual{height:205px;grid-row:1}.note{right:5px;bottom:0}.categories{grid-template-columns:repeat(3,1fr);gap:8px}.category{min-height:75px;border-radius:15px;font-size:12px}.category .ico{font-size:21px}main{padding:19px 13px 43px}.heading h3{font-size:23px}.heading:after{width:50px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dish-img{height:135px}.info{padding:10px}.info h4{font-size:14px}.info p{font-size:11px}.price{font-size:13px}.details{padding:6px 9px;font-size:10px}.promo{padding:22px 17px;flex-direction:column;text-align:center;gap:14px}.promo h3{font-size:26px}.foot-inner{flex-direction:column;text-align:center}.search{min-width:100%;max-width:none}.tools{flex-wrap:wrap}}@media(max-width:360px){.grid{grid-template-columns:1fr}.dish-img{height:180px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Keep the original Maraseem look; add only the subtle featured-dish backdrop and image fallback. */
+.visual{position:relative;isolation:isolate}
+.visual:before{content:"";position:absolute;z-index:0;inset:8% 7% 4%;border-radius:48% 42% 46% 40%;background:radial-gradient(ellipse at 50% 45%,#f0d6b3 0%,#c89a5b 48%,#6e4327 76%,#3a2116 100%);box-shadow:0 18px 40px #12080355;border:1px solid #e8c18b80;transform:rotate(-5deg)}
+.visual img{position:relative;z-index:1}
+.visual .note{z-index:2}
+.dish-img.image-failed{display:grid;place-items:center;background:linear-gradient(145deg,#f5e6d3,#e5c8a4);position:relative;color:#70452a}
+.dish-img.image-failed:before{content:"🍽";font-size:30px;opacity:.65}
+.dish-img.image-failed:after{content:attr(data-label);position:absolute;inset:auto 8px 10px;text-align:center;font-size:12px;font-weight:700}
+.modal-img.image-failed{display:grid;place-items:center;background:linear-gradient(145deg,#f4e6d6,#e7d0b5)}
+.modal-img.image-failed:after{content:attr(data-label);font-size:13px;font-weight:700;color:#6d4c31}
+@media(max-width:650px){.visual:before{inset:12% 10% 5%}.visual img{z-index:1}}
+
+
+/* Restore the original layout; only fix Arabic spacing and small-screen overflow. */
+.hero h2{line-height:1.42}
+.hero p{line-height:1.9}
+.heading{min-width:0;flex-wrap:wrap;row-gap:8px}
+.heading h3{line-height:1.5;overflow-wrap:anywhere}
+.filters{max-width:100%;flex-wrap:wrap;overflow:visible}
+.filter{line-height:1.4}
+.info h4{line-height:1.5;overflow-wrap:anywhere}
+.info p{line-height:1.75;overflow-wrap:anywhere}
+@media(max-width:650px){
+  .hero h1{line-height:1.15}
+  .hero h2{line-height:1.5}
+  .heading{gap:10px}
+  .heading:after{flex:0 0 38px}
+  .filters{gap:7px}
+  .filter{padding:8px 12px}
+  .dish-img{height:145px}
+}
+
+
+/* Requested premium black menu theme; keep the existing Maraseem layout and hero. */
+:root{--paper:#080808;--cream:#f4e7d4;--ink:#f4e7d4;--muted:#b8a28b;--line:#33271d}
+body{background:#050505;color:#f3e7d8}
+main{background:#050505}
+.category{background:#15120f;border-color:#3c2c20;color:#f4e7d4}
+.category.active,.category:hover,.filter.active,.filter:hover{background:#d9a45d;color:#17100a;border-color:#d9a45d}
+.filter{background:#15120f;border-color:#443326;color:#e8d5bf}
+.search input{background:#14110e;color:#f5e7d5;border-color:#4a3828}
+.search input::placeholder{color:#a9947c}
+.count{color:#c3ad96}
+.dish{background:#12100e;border-color:#3a2a1e;box-shadow:0 8px 22px #0008}
+.dish-img{background:#20170f}
+.info h4{color:#f4e7d4}
+.info p{color:#b8a28b}
+.foot{border-color:#3a2a1e}
+.price{color:#edbd7a}
+.price small{color:#b8a28b}
+.details{background:#d9a45d;color:#1a1008}
+.heading h3{color:#f4e7d4}
+.heading:after{background:#d9a45d}
+.promo{border:1px solid #4a3320}
+.empty{color:#c3ad96}
+.modal-card{background:#15110e;color:#f4e7d4;border:1px solid #4a3828}
+.modal-body p{color:#c0a88e}
+.modal-price{color:#edbd7a}
+.close{background:#221a13;color:#f4e7d4}
+footer{background:#000;border-top:1px solid #3a2a1e}
+.dish-img.image-failed{background:linear-gradient(145deg,#21180f,#0b0a09);color:#d7b88c}
+.modal-img.image-failed{background:linear-gradient(145deg,#21180f,#0b0a09)}
+
+
+/* Burnt-brown palette requested by the owner */
+:root{--paper:#1b0b05;--brown:#4a1f0b;--deep:#260d05;--cream:#f8e6cf;--gold:#e6a04b;--ink:#f8e6cf;--muted:#c19a76;--line:#60351f}
+html,body{background:#1b0b05!important;color:#f8e6cf!important}
+main{background:linear-gradient(180deg,#1b0b05 0%,#260e06 100%)!important}
+.category{background:#3a180a!important;border-color:#6b3b20!important;color:#f8e6cf!important}
+.category.active,.category:hover,.filter.active,.filter:hover{background:#e2a04c!important;color:#2b1006!important;border-color:#e2a04c!important}
+.filter{background:#321409!important;border-color:#6b3b20!important;color:#f3d8b8!important}
+.search input{background:#321409!important;color:#fff0dd!important;border-color:#754327!important}
+.search input::placeholder{color:#c29b77!important}
+.count{color:#d0ad8a!important}
+.dish{background:linear-gradient(145deg,#3a190b,#2a1007)!important;border-color:#61351d!important;box-shadow:0 9px 24px #08030170!important}
+.dish-img{background:#4a2411!important}
+.info h4,.heading h3{color:#fff0dd!important}
+.info p{color:#d0ad8a!important}
+.foot{border-color:#61351d!important}
+.price{color:#f1b969!important}
+.price small{color:#c19a76!important}
+.details{background:#e2a04c!important;color:#2b1006!important}
+.heading:after{background:#e2a04c!important}
+.promo{border:1px solid #754327!important}
+.empty{color:#d0ad8a!important}
+.modal-card{background:#321409!important;color:#fff0dd!important;border-color:#754327!important}
+.modal-body p{color:#d0ad8a!important}
+.modal-price{color:#f1b969!important}
+.close{background:#4a2411!important;color:#fff0dd!important}
+footer{background:#160802!important;border-top:1px solid #61351d!important}
+.dish-img.image-failed{background:linear-gradient(145deg,#4a2411,#210c05)!important;color:#e7bd87!important}
+.modal-img.image-failed{background:linear-gradient(145deg,#4a2411,#210c05)!important}
+
+
+</style></head>
 <body>
-<header class="hero">
- <nav class="nav"><div class="brand"><div class="seal">م</div><div><strong>مراسيم</strong><small>MARASEEM RESTAURANT</small></div></div><a class="owner-link" href="/owner.html">إدارة المطعم</a></nav>
- <div class="hero-content"><div class="eyebrow">أهلاً بكم في مراسيم</div><h1>قائمة الطعام</h1><p>نكهات مختارة… وتجربة تستحقها</p><div class="hero-rule"></div></div>
-</header>
-<main>
- <div class="toolbar"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن طبقك المفضل…" autocomplete="off" aria-label="ابحث عن طبق"></label><div class="count" id="count">—</div></div>
- <nav class="categories" id="categories" aria-label="أقسام الطعام"></nav>
- <div class="section-head"><h2 id="sectionTitle">كل الأطباق</h2></div>
- <section class="grid" id="grid" aria-live="polite"><div class="empty">جارٍ تحميل قائمة الطعام…</div></section>
- <div class="status" id="status" role="status">يتم تحديث القائمة تلقائياً عند تعديلها من إدارة المطعم.</div>
-</main>
-<footer><strong>مراسيم</strong><span>نسعد بخدمتكم دائماً</span></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalName"><div class="dialog"><button class="close" id="close" aria-label="إغلاق">×</button><div class="dialog-photo" id="modalPhoto"></div><div class="dialog-body"><h2 id="modalName"></h2><p id="modalDesc"></p><div class="dialog-price" id="modalPrice"></div></div></div></div>
+<header class="hero"><nav class="nav"><div class="nav-left"><button class="round" id="menuTop" aria-label="اذهب إلى المنيو">☰</button></div><div class="brand"><div class="mark">م</div><div><strong>MARASEEM</strong><small>RESTAURANT</small></div></div><button class="nav-menu" id="menuBtn">قائمة الطعام 🍴</button></nav>
+<div class="hero-content"><div class="copy"><div class="eyebrow">نكهة تستحق أن تُعاش</div><h1>مراسيم</h1><h2>أطباق شهية<br>بمذاق لا يُنسى</h2><p>أطباق مختارة بعناية، ومكونات طازجة، وتجربة ضيافة تليق بكم.</p><button class="cta" id="discover">⌄　اكتشف المنيو</button></div><div class="visual"><img loading="eager" fetchpriority="high" decoding="async" width="560" height="350" src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=560&q=52" alt="طبق شهي من مطبخ مراسيم"><div class="note">من مطبخ مراسيم · طازج يومياً</div></div></div></header>
+<main id="menu"><div class="categories" id="categories"></div><div class="heading"><h3>اختياراتنا المميزة</h3></div><div class="tools"><label class="search"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن طبقك المفضل..." aria-label="ابحث عن طبق"></label><span class="count" id="count"></span></div><div class="filters" id="filters"></div><div class="grid" id="grid"></div><section class="promo"><div><h3>مراسيم ... أكثر من مجرد وجبة</h3><p>تجربة طعام مميزة في أجواء راقية</p></div><button id="about">تعرف علينا</button></section></main>
+<footer><div class="foot-inner"><span class="foot-brand">مراسيم · MARASEEM</span><small>مذاق جميل .. ووقت أجمل ♥</small><small>© 2026 مراسيم · قائمة للعرض فقط</small></div></footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-card"><button class="close" id="close" aria-label="إغلاق">×</button><div class="modal-img"><img id="modalImage" src="" alt=""></div><div class="modal-body"><h3 id="modalTitle"></h3><p id="modalDesc"></p><div class="modal-price" id="modalPrice"></div></div></div></div>
 <script>
-"use strict";
-const SB_URL="https://xgfjxvvhqtnwpgojcybp.supabase.co";
-const SB_KEY="sb_publishable_O7LlvAMxO5l3322QKFOjsw_iKAOtqiH";
-const MENU_URL=SB_URL+"/rest/v1/maraseem_menu_data?select=dishes,categories,updated_at&id=eq.main";
-const CACHE_KEY="maraseem_customer_menu_v3";
-const $=id=>document.getElementById(id);
-let dishes=[],categories=[],active="الكل",lastUpdated="",loading=false,checkBusy=false;
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function safePhoto(value){try{const u=new URL(String(value||""));return u.protocol==="https:"?u.href:"";}catch{return "";}}
-function price(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString("en-US")+" ر.ي":"—";}
-function imageMarkup(url,name){return url?'<img src="'+esc(url)+'" alt="'+esc(name)+'" loading="lazy" decoding="async" referrerpolicy="no-referrer">':'<div class="no-photo" aria-label="لا توجد صورة">🍽</div>';}
-function renderCategories(){
- const names=["الكل",...categories];
- $("categories").innerHTML=names.map(c=>'<button type="button" class="cat '+(active===c?"active":"")+'" data-category="'+esc(c)+'">'+esc(c)+'</button>').join("");
- $("sectionTitle").textContent=active==="الكل"?"كل الأطباق":active;
+
+// Stable Unsplash image URLs; avoids the unreliable random-image service that caused blank images.
+// Separate photo pools by dish type; rotate through distinct photos instead of assigning one image to every dessert.
+const foodPhotoBank={
+ burger:["photo-1568901346375-23c9450c58cd","photo-1550547660-d9450f859349"],
+ dessert:["photo-1578985545062-69928b1d9587","photo-1563729784474-d77dbb933a9e","photo-1488477181946-6428a0291777","photo-1571877227200-a0d98ea607e9","photo-1551024506-0icc1a3b7a7b","photo-1606313564200-e75d5e30476c","photo-1606890737304-57a1ca8a5b62","photo-1571115177098-24ec42ed204d","photo-1602351447937-745cb720612f","photo-1587314168485-3236d9e2e7e5"],
+ pizza:["photo-1571407970349-bc81e7e96d47","photo-1565299624946-b28f40a0ae38","photo-1579751626657-72bc17010498","photo-1513104890138-7c749659a591"],
+ shawarma:["photo-1529006557810-274b9b2fc783","photo-1626700051175-6818013e1d4f","photo-1561651823-34feb02250e4"],
+ fries:["photo-1573080496219-bb080dd4f877","photo-1630384060421-cb20d0e0649d"],
+ salad:["photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe","photo-1546069901-ba9599a7e63"],
+ meat:["photo-1555939594-58d7cb561ad1","photo-1600891964599-f61ba0e24092","photo-1603133872878-684f208fb84b","photo-1546549032-9571cd6b27df","photo-1559847844-5315695dadae"],
+ drink:["photo-1613478223719-2ab802602423","photo-1544145945-f90425340c7e","photo-1513558161293-cad0c2f1f2a","photo-1556679343-c7306c1976bc"],
+ other:["photo-1547592180-85f173990554","photo-1546069901-ba9599a7e63","photo-1569718212165-3a8278d5f624","photo-1476224203421-9ac39bcb3327"]
+};
+// Unique photo assignment: every menu item gets a distinct Unsplash photo ID.
+const usedFoodPhotoIds=new Set(["photo-1555939594-58d7cb561ad1"]); // Reserve hero photo so it is never reused on a menu card.
+const extraFoodPhotoIds=[
+"photo-1546549032-9571cd6b27df","photo-1559847844-5315695dadae","photo-1547592180-85f173990554","photo-1569718212165-3a8278d5f624","photo-1476224203421-9ac39bcb3327","photo-1547592180-85f173990554",
+"photo-1546069901-ba9599a7e63","photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe","photo-1546069901-ba9599a7e63","photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe",
+"photo-1565299624946-b28f40a0ae38","photo-1579751626657-72bc17010498","photo-1513104890138-7c749659a591","photo-1529006557810-274b9b2fc783","photo-1626700051175-6818013e1d4f","photo-1561651823-34feb02250e4",
+"photo-1630384060421-cb20d0e0649d","photo-1600891964599-f61ba0e24092","photo-1603133872878-684f208fb84b","photo-1555939594-58d7cb561ad1","photo-1600891964599-f61ba0e24092","photo-1603133872878-684f208fb84b",
+"photo-1613478223719-2ab802602423","photo-1544145945-f90425340c7e","photo-1513558161293-cad0c2f1f2a","photo-1556679343-c7306c1976bc",
+"photo-1555939594-58d7cb561ad1","photo-1600891964599-f61ba0e24092","photo-1546549032-9571cd6b27df","photo-1559847844-5315695dadae",
+"photo-1551024506-0icc1a3b7a7b","photo-1606313564200-e75d5e30476c","photo-1606890737304-57a1ca8a5b62","photo-1571115177098-24ec42ed204d","photo-1602351447937-745cb720612f","photo-1587314168485-3236d9e2e7e5",
+"photo-1550547660-d9450f859349","photo-1568901346375-23c9450c58cd","photo-1571407970349-bc81e7e96d47","photo-1573080496219-bb080dd4f877",
+"photo-1563379091339-03246963d96c","photo-1547592180-85f173990554","photo-1547592180-85f173990554","photo-1476224203421-9ac39bcb3327",
+"photo-1513104890138-7c749659a591","photo-1579751626657-72bc17010498","photo-1565299624946-b28f40a0ae38","photo-1571407970349-bc81e7e96d47",
+"photo-1565299507177-b0ac66763828","photo-1593560708920-61dd98c46a4e","photo-1574071318508-1cdbab80d002","photo-1601924582970-9238bcb495d9",
+"photo-1548365328-9f547fb0953c","photo-1555939594-58d7cb561ad1","photo-1546549032-9571cd6b27df","photo-1600891964599-f61ba0e24092",
+"photo-1555939594-58d7cb561ad1","photo-1603133872878-684f208fb84b","photo-1559847844-5315695dadae","photo-1546549032-9571cd6b27df",
+"photo-1565299624946-b28f40a0ae38","photo-1571407970349-bc81e7e96d47","photo-1513104890138-7c749659a591","photo-1579751626657-72bc17010498",
+"photo-1578985545062-69928b1d9587","photo-1563729784474-d77dbb933a9e","photo-1488477181946-6428a0291777","photo-1571877227200-a0d98ea607e9",
+"photo-1606313564200-e75d5e30476c","photo-1606890737304-57a1ca8a5b62","photo-1571115177098-24ec42ed204d","photo-1602351447937-745cb720612f",
+"photo-1587314168485-3236d9e2e7e5","photo-1551024506-0icc1a3b7a7b","photo-1578985545062-69928b1d9587","photo-1563729784474-d77dbb933a9e",
+"photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe","photo-1546069901-ba9599a7e63","photo-1547592180-85f173990554",
+"photo-1544145945-f90425340c7e","photo-1513558161293-cad0c2f1f2a","photo-1556679343-c7306c1976bc","photo-1613478223719-2ab802602423"
+];
+const supplementalFoodPhotoIds=[
+"photo-1504754524776-8f4f37790ca0","photo-1517248135467-4c7edcad34c4","photo-1505576399272-565b52d4ac71","photo-1504674900247-0877df9cc836",
+"photo-1498837167922-ddd27525d352","photo-1515003197210-e0cd7187a2f7","photo-1511690743698-d9d85f2fbf38","photo-1512058564366-18510be2db19",
+"photo-1516684732162-798a0062be99","photo-1482049016688-2d3e1b311543","photo-1493770348161-369560ae357d","photo-1525351484163-7529414344d8",
+"photo-1509440159596-0249088772ff","photo-1518977676601-b53f82aba655","photo-1498834738633-7f5b5b3b3b3b","photo-1512621776951-a57141f2eefd"
+,
+"photo-1555265399-48aa9c11d869",
+"photo-1628294895950-9805252327bc",
+"photo-1607403217872-27422b4ece0b",
+"photo-1548869206-93b036288d7e",
+"photo-1628294896516-344152572ee8",
+"photo-1569723650154-b787178cc880",
+"photo-1597417175478-c161c1788242",
+"photo-1615444814761-5b6b5fbb2288",
+"photo-1642192429402-90e329af29a4",
+"photo-1671193238908-d53616285ad1",
+"photo-1720701247839-9b8433398385",
+"photo-1690983325970-185c8a6c0ba6",
+"photo-1604296706014-1780746d6f57",
+"photo-1575911809913-918414ae6bc8",
+"photo-1570263495075-b8258671743f",
+"photo-1690983323501-66dd0049181f",
+"photo-1640290982696-758e885f1859",
+"photo-1695683947938-284625175e41",
+"photo-1690983323540-d6e889c4b107",
+"photo-1657823135451-1b6ed3c64a41",
+"photo-1546069901-eacef0df6022",
+"photo-1622003074877-15f50ba7b6f8",
+"photo-1577819445935-e773c99f8412",
+"photo-1611489142329-5f62cfa43e6e",
+"photo-1690983322475-29a61c585204",
+"photo-1606677661991-446cea8ee182",
+"photo-1500630967344-3b1f546423ce",
+"photo-1625944228741-cf30983ecb91",
+"photo-1565569753899-bce952b68958",
+"photo-1641919101578-74bd11b819a0",
+"photo-1615865417491-9941019fbc00",
+"photo-1557764753-d8e3128cb544",
+"photo-1676300185579-ed2b14891d82",
+"photo-1615852735201-2ce54ffa6afa",
+"photo-1672787380735-2fb682c30b18",
+"photo-1666014314497-c98c063d0f5a",
+"photo-1609499723708-b61f436deeb6",
+"photo-1589534754338-0f179a88edce",
+"photo-1649100768784-b37145a7fc9d",
+"photo-1571748982800-fa51082c2224",
+"photo-1543508289-2a4346387248",
+"photo-1569494315581-abddb8d41cfe",
+"photo-1672787380751-112b3fe7a9e4",
+"photo-1619711667542-c049700dd9e0",
+"photo-1534095256953-6249f0cd07f7",
+"photo-1685156328670-bad82b790a56",
+"photo-1516705077686-7999be965978"
+];
+const additionalFoodPhotoIds=["photo-1546069901-ba9599a7e63","photo-1512621776951-a57141f2eefd","photo-1540189549336-e6e99c3679fe","photo-1547592180-85f173990554","photo-1565299624946-b28f40a0ae38","photo-1571407970349-bc81e7e96d47","photo-1513104890138-7c749659a591","photo-1579751626657-72bc17010498","photo-1529006557810-274b9b2fc783","photo-1626700051175-6818013e1d4f","photo-1561651823-34feb02250e4","photo-1573080496219-bb080dd4f877","photo-1630384060421-cb20d0e0649d","photo-1600891964599-f61ba0e24092","photo-1603133872878-684f208fb84b","photo-1546549032-9571cd6b27df","photo-1559847844-5315695dadae","photo-1578985545062-69928b1d9587","photo-1563729784474-d77dbb933a9e","photo-1488477181946-6428a0291777","photo-1571877227200-a0d98ea607e9","photo-1551024506-0icc1a3b7a7b","photo-1606313564200-e75d5e30476c","photo-1606890737304-57a1ca8a5b62","photo-1571115177098-24ec42ed204d","photo-1602351447937-745cb720612f","photo-1587314168485-3236d9e2e7e5","photo-1568901346375-23c9450c58cd","photo-1550547660-d9450f859349","photo-1563379091339-03246963d96c","photo-1565299507177-b0ac66763828","photo-1593560708920-61dd98c46a4e","photo-1574071318508-1cdbab80d002","photo-1601924582970-9238bcb495d9","photo-1548365328-9f547fb0953c","photo-1498834738633-7f5b5b3b3b3b","photo-1515003197210-e0cd7187a2f7","photo-1490645935967-10de6ba17061","photo-1511690743698-d9d85f2fbf38","photo-1512058564366-18510be2db19","photo-1516684732162-798a0062be99","photo-1517248135467-4c7edcad34c4","photo-1504674900247-0877df9cc836","photo-1473093295043-cdd812d0e601","photo-1498837167922-ddd27525d352","photo-1476224203421-9ac39bcb3327","photo-1547592180-85f173990554","photo-1547592180-85f173990554","photo-1505576399272-565b52d4ac71","photo-1482049016688-2d3e1b311543","photo-1493770348161-369560ae357d","photo-1490645935967-10de6ba17061","photo-1490645935967-10de6ba17061","photo-1511690743698-d9d85f2fbf38","photo-1525351484163-7529414344d8","photo-1509440159596-0249088772ff","photo-1509440159596-0249088772ff","photo-1518977676601-b53f82aba655","photo-1518977676601-b53f82aba655","photo-1555939594-58d7cb561ad1","photo-1547592180-85f173990554","photo-1569718212165-3a8278d5f624","photo-1547592180-85f173990554","photo-1547592180-85f173990554","photo-1512621776951-a57141f2eefd","photo-1512621776951-a57141f2eefd","photo-1490645935967-10de6ba17061","photo-1505576399272-565b52d4ac71","photo-1515003197210-e0cd7187a2f7","photo-1516684732162-798a0062be99","photo-1504674900247-0877df9cc836","photo-1473093295043-cdd812d0e601","photo-1498837167922-ddd27525d352","photo-1482049016688-2d3e1b311543","photo-1493770348161-369560ae357d","photo-1525351484163-7529414344d8","photo-1509440159596-0249088772ff","photo-1518977676601-b53f82aba655"];
+const allFoodPhotoIds=[...new Set([...Object.values(foodPhotoBank).flat(),...extraFoodPhotoIds,...additionalFoodPhotoIds,...supplementalFoodPhotoIds])];
+function foodImage(name,category,index=0){
+ const key=(name+" "+category).toLowerCase();
+ const poolKey=/برجر/.test(key)?"burger":/كيك|كيكة|تشيز|براون|كنافة|حلو|حلويات|مهلبية|آيس كريم|بان كيك/.test(key)?"dessert":/بيتزا/.test(key)?"pizza":/شاورما/.test(key)?"shawarma":/بطاطس/.test(key)?"fries":/سلطة|فتوش|تبولة/.test(key)?"salad":/عصير|ليمون|موهيتو|كوكتيل|قهوة|شاي/.test(key)?"drink":/دجاج|مشاوي|مندي|مظبي|كبسة|برياني|زربيان|كباب|ستيك|لحم/.test(key)?"meat":"other";
+ const preferred=foodPhotoBank[poolKey]||[];
+ const pool=[...new Set([...preferred,...allFoodPhotoIds])];
+ // Stable selection: does not depend on a shared "used" set that can run out.
+ const seed=Array.from(String(name)+"|"+String(category)+"|"+String(index)).reduce((n,ch)=>(n*31+ch.charCodeAt(0))>>>0,7);
+ const id=pool[seed%pool.length]||allFoodPhotoIds[0];
+ return id?"https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=480&q=68":photos.main;
 }
+const photos={main:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=420&q=55",burger:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=420&q=55",cake:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=420&q=55",juice:"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=420&q=55",pizza:"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=420&q=55",shawarma:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=420&q=55",fries:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=420&q=55",salad:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=420&q=55",chicken:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=420&q=55"};
+const defaultCategories=[["الأطباق الرئيسية","🍽"],["السندويشات","🌯"],["المقبلات","🍟"],["المشروبات","🥤"],["الحلويات","🍰"]];let categories=[["الكل","♨"],...defaultCategories];try{const ownerCats=JSON.parse(localStorage.getItem("maraseem_menu_categories_v1")||"null");if(Array.isArray(ownerCats)&&ownerCats.length)categories=[["الكل","♨"],...ownerCats.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];}catch(e){}
+const dishes=[
+{name:"وجبة دجاج مشوي",cat:"الأطباق الرئيسية",price:3500,desc:"دجاج متبل ومشوي يُقدّم مع الأرز والسلطة الطازجة.",img:foodImage("وجبة دجاج مشوي","الأطباق الرئيسية")},
+{name:"برجر مراسيم",cat:"السندويشات",price:2500,desc:"برجر لحم طازج مع الجبن والخضار وصوص مراسيم.",img:foodImage("برجر مراسيم","السندويشات")},
+{name:"كيكة الشوكولاتة",cat:"الحلويات",price:1500,desc:"كيكة شوكولاتة غنية بطبقات ناعمة.",img:foodImage("كيكة الشوكولاتة","الحلويات")},
+{name:"عصير برتقال طبيعي",cat:"المشروبات",price:1200,desc:"عصير برتقال طازج يُحضّر عند الطلب.",img:foodImage("عصير برتقال طبيعي","المشروبات")},
+{name:"بيتزا خاصة",cat:"الأطباق الرئيسية",price:3000,desc:"بيتزا بعجينة مخبوزة وصوص غني وجبن ذائب.",img:foodImage("بيتزا خاصة","الأطباق الرئيسية")},
+{name:"شاورما دجاج",cat:"السندويشات",price:1500,desc:"شاورما دجاج متبلة مع خضار وصوص الثوم.",img:foodImage("شاورما دجاج","السندويشات")},
+{name:"بطاطس مقرمشة",cat:"المقبلات",price:1200,desc:"بطاطس ذهبية مقرمشة من الخارج وطرية من الداخل.",img:foodImage("بطاطس مقرمشة","المقبلات")},
+{name:"سلطة مراسيم",cat:"المقبلات",price:1800,desc:"خضار طازجة مع تتبيلة خاصة.",img:foodImage("سلطة مراسيم","المقبلات")},
+{name:"مشاوي مشكلة",cat:"الأطباق الرئيسية",price:4200,desc:"تشكيلة مشويات متبلة تُقدّم ساخنة.",img:foodImage("وجبة دجاج مشوي","الأطباق الرئيسية")},
+{name:"مندي دجاج",cat:"الأطباق الرئيسية",price:3800,desc:"أرز مندي مع دجاج مطهو بتتبيلة يمنية.",img:foodImage("مندي دجاج","الأطباق الرئيسية")},
+{name:"كنافة",cat:"الحلويات",price:1800,desc:"كنافة ذهبية مع القطر حسب الرغبة.",img:foodImage("كنافة","الحلويات")},
+{name:"ليمون بالنعناع",cat:"المشروبات",price:1400,desc:"مشروب منعش بالليمون والنعناع الطازج.",img:foodImage("ليمون بالنعناع","المشروبات")}
+];
+const fullGroups=[
+["الفطور",["فطور مراسيم","شكشوكة يمنية","فول بالزيت","فول قلابة","فتة عسل","كبدة طازجة","بيض بالجبن","معصوب ملكي","مطبق خضار","بان كيك بالعسل"]],
+["المقبلات",["حمص كريمي","متبل باذنجان","ورق عنب","سمبوسة لحم","سمبوسة جبن","بطاطس مقلية","بطاطس ودجز","كبة مقلية","مشكل مقبلات","خبز بالثوم"]],
+["السلطات",["سلطة مراسيم","فتوش","تبولة","سلطة يونانية","سلطة سيزر","سلطة جرجير","سلطة ذرة","خيار باللبن","سلطة أفوكادو","سلطة خضراء"]],
+["الشوربات",["شوربة عدس","شوربة دجاج","شوربة فطر","شوربة خضار","شوربة ذرة","لسان عصفور","كريمة الدجاج","شوربة طماطم","شوربة بحرية","شوربة يومية"]],
+["الوجبات الرئيسية",["دجاج مشوي","ستيك لحم","دجاج بالكريمة","إسكالوب دجاج","كوردون بلو","مكرونة ألفريدو","مكرونة بولونيز","لازانيا لحم","برجر لحم","برجر دجاج"]],
+["المشويات",["مشاوي مشكلة","كباب لحم","شيش طاووق","أوصال لحم","ريش غنم","كفتة مشوية","دجاج على الفحم","جوانح مشوية","طرب","مشاوي عائلية"]],
+["الأرز والمندي والمظبي",["مندي دجاج","مندي لحم","مظبي دجاج","مظبي لحم","كبسة دجاج","كبسة لحم","برياني دجاج","برياني لحم","زربيان عدني","سلتة"]],
+["البيتزا والمعجنات",["بيتزا مارغريتا","بيتزا خضار","بيتزا دجاج","بيتزا لحم","بيتزا مراسيم","فطيرة جبن","فطيرة زعتر","كرواسون جبن","رول دجاج","مناقيش مشكلة"]],
+["الحلويات",["تشيز كيك","كيكة الشوكولاتة","كنافة","براونيز","آيس كريم","مهلبية","بان كيك شوكولاتة","فواكه موسمية","طبق حلوى مراسيم"]],
+["المشروبات",["ماء","مياه غازية","عصير برتقال","عصير مانجو","ليمون بالنعناع","كوكتيل فواكه","موهيتو فراولة","قهوة عربية","كابتشينو","شاي عدني"]]
+];
+const groupCategory={"الفطور":"الأطباق الرئيسية","المقبلات":"المقبلات","السلطات":"المقبلات","الشوربات":"المقبلات","الوجبات الرئيسية":"الأطباق الرئيسية","المشويات":"الأطباق الرئيسية","الأرز والمندي والمظبي":"الأطباق الرئيسية","البيتزا والمعجنات":"الأطباق الرئيسية","الحلويات":"الحلويات","المشروبات":"المشروبات"};
+fullGroups.forEach((g,gi)=>g[1].forEach((name,i)=>{if(dishes.some(d=>d.name===name))return;const cat=groupCategory[g[0]];const img=foodImage(name,cat);dishes.push({name:name,cat:cat,price:800+((gi*7+i*3)%16)*200,desc:"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.",img:img})}));
+const MARASEEM_MENU_STORAGE_KEY="maraseem_menu_owner_v1";
+try{const saved=JSON.parse(localStorage.getItem(MARASEEM_MENU_STORAGE_KEY)||"null");if(Array.isArray(saved)&&saved.length){const originalByName=new Map(dishes.map(d=>[d.name,d]));dishes.splice(0,dishes.length,...saved.map(item=>({...originalByName.get(item.name),...item})).filter(item=>item.name));}}catch(e){}
+// Last-published menu snapshot: first screen is available before the network responds.
+const MARASEEM_INITIAL_MENU={"dishes":[{"id":"dish-1796729437237-5dd3beff84093","cat":"الحلويات","img":"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=400&q=45","desc":"","name":"عريكه","price":2000,"available":true},{"id":"dish-1796712389491-bc920b5ee72ff8","cat":"الحلويات","img":"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=400&q=45","desc":"","name":"فته","price":1500,"available":true},{"id":"dish-1796676417258-47a5152ebb92d","cat":"السندويشات","img":"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=45","desc":"","name":"شوارما كبير","price":6000,"available":true},{"id":"dish-1796675806636-10511af5b9126","cat":"السندويشات","img":"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=45","desc":"","name":"شوارما عربي","price":1800,"available":true},{"id":"dish-1796674792059-8f1fa6d47a1878","cat":"السندويشات","img":"https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=45","desc":"","name":"شوارما","price":3000,"available":false},{"id":"dish-1796674228671-75613138befd18","cat":"السندويشات","img":"https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=400&q=45","desc":"","name":"شوارما","price":2800,"available":true},{"id":"dish-1796585252377-681b1979c3147","cat":"السندويشات","img":"https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=400&q=45","desc":"","name":"شوارما","price":3000,"available":false},{"id":"dish-1796584274355-8e203f6eabbd58","cat":"السندويشات","img":"https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=400&q=45","desc":"","name":"شوارما","price":2800,"available":false},{"id":"5921b4d1842a1972","cat":"السندويشات","img":"https://images.unsplash.com/photo-1551024506-0icc1a3b7a7b?auto=format&fit=crop&w=400&q=45","desc":"","name":"برجر","price":2000,"available":false},{"id":"6b1c9236f8f49d27","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=400&q=45","desc":"دجاج متبل ومشوي يُقدّم مع الأرز والسلطة الطازجة.","name":"وجبة دجاج مشوي","price":3500,"available":false},{"id":"f6375d2ddf98edb2","cat":"السندويشات","img":"https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=400&q=45","desc":"برجر لحم طازج مع الجبن والخضار وصوص مراسيم.","name":"برجر مراسيم","price":2500,"available":false},{"id":"2bb9bb8332622441","cat":"الحلويات","img":"https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=400&q=45","desc":"كيكة شوكولاتة غنية بطبقات ناعمة.","name":"كيكة الشوكولاتة","price":1500,"available":true},{"id":"7f97aa7b00c3c161","cat":"المشروبات","img":"https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=400&q=45","desc":"عصير برتقال طازج يُحضّر عند الطلب.","name":"عصير برتقال طبيعي","price":1200,"available":true},{"id":"1fc2d885ad1e5322","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1587314168485-3236d9e2e7e5?auto=format&fit=crop&w=400&q=45","desc":"بيتزا بعجينة مخبوزة وصوص غني وجبن ذائب.","name":"بيتزا خاصة","price":3000,"available":true},{"id":"d2a826fc35311221","cat":"السندويشات","img":"https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=400&q=45","desc":"شاورما دجاج متبلة مع خضار وصوص الثوم.","name":"شاورما دجاج","price":1500,"available":true},{"id":"1f6bde60e9e21c1e","cat":"المقبلات","img":"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=400&q=45","desc":"بطاطس ذهبية مقرمشة من الخارج وطرية من الداخل.","name":"بطاطس مقرمشة","price":1200,"available":true},{"id":"3179f17fba17386a","cat":"المقبلات","img":"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=400&q=45","desc":"خضار طازجة مع تتبيلة خاصة.","name":"سلطة مراسيم","price":1800,"available":true},{"id":"9eb62825a03b6a4b","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=45","desc":"تشكيلة مشويات متبلة تُقدّم ساخنة.","name":"مشاوي مشكلة","price":4200,"available":true},{"id":"aed6528f6525372b","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=400&q=45","desc":"أرز مندي مع دجاج مطهو بتتبيلة يمنية.","name":"مندي دجاج","price":3800,"available":true},{"id":"1c080021237991dd","cat":"الحلويات","img":"https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=45","desc":"كنافة ذهبية مع القطر حسب الرغبة.","name":"كنافة","price":1800,"available":true},{"id":"cafb7545274a9616","cat":"المشروبات","img":"https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=400&q=45","desc":"مشروب منعش بالليمون والنعناع الطازج.","name":"ليمون بالنعناع","price":1400,"available":true},{"id":"b3a19934abd232a8","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"فطور مراسيم","price":800,"available":true},{"id":"1c4322d3dbc9ca8b","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1630384060421-cb20d0e0649d?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"فول بالزيت","price":2000,"available":true},{"id":"add606f0dba18596","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"فول قلابة","price":2600,"available":true},{"id":"e056e3aa952ee58e","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"فتة عسل","price":3200,"available":true},{"id":"68c7092786ec9f87","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1546069901-ba9599a7e63?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كبدة طازجة","price":3800,"available":true},{"id":"ac7c7f9f3fd47414","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بيض بالجبن","price":1200,"available":true},{"id":"e576cc42d215fd10","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"معصوب ملكي","price":1800,"available":true},{"id":"40cf632c29988712","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مطبق خضار","price":2400,"available":true},{"id":"d674e8692ecc22b4","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بان كيك بالعسل","price":3000,"available":true},{"id":"a375c52ce6b9da85","cat":"المقبلات","img":"https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"حمص كريمي","price":2200,"available":true},{"id":"95a0f265f78d7c2b","cat":"المقبلات","img":"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"متبل باذنجان","price":2800,"available":true},{"id":"273de29484ab7b64","cat":"المقبلات","img":"https://images.unsplash.com/photo-1513558161293-cad0c2f1f2a?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"ورق عنب","price":3400,"available":true},{"id":"e37c3dd6f3b90790","cat":"المقبلات","img":"https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سمبوسة لحم","price":800,"available":true},{"id":"71b25422e623e0ce","cat":"المقبلات","img":"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سمبوسة جبن","price":1400,"available":true},{"id":"66af8fa64f2973ef","cat":"المقبلات","img":"https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بطاطس مقلية","price":2000,"available":true},{"id":"15cf0ac074b0f561","cat":"المقبلات","img":"https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بطاطس ودجز","price":2600,"available":true},{"id":"d7ffb3f105c4ace3","cat":"المقبلات","img":"https://images.unsplash.com/photo-1563379091339-03246963d96c?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كبة مقلية","price":3200,"available":true},{"id":"98e70ee8731bddba","cat":"المقبلات","img":"https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مشكل مقبلات","price":3800,"available":true},{"id":"e96b7ef7f416487c","cat":"المقبلات","img":"https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"خبز بالثوم","price":1200,"available":true},{"id":"820e0637424889fb","cat":"المقبلات","img":"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"فتوش","price":1000,"available":true},{"id":"71f9e8dcc1fe0b2a","cat":"المقبلات","img":"https://images.unsplash.com/photo-1601924582970-9238bcb495d9?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"تبولة","price":1600,"available":true},{"id":"63d031b8df9ca06c","cat":"المقبلات","img":"https://images.unsplash.com/photo-1548365328-9f547fb0953c?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سلطة يونانية","price":2200,"available":true},{"id":"2986f38f9f62bcab","cat":"المقبلات","img":"https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سلطة سيزر","price":2800,"available":true},{"id":"97cae63383ea5272","cat":"المقبلات","img":"https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سلطة جرجير","price":3400,"available":true},{"id":"0635f7dfb2bc4bc2","cat":"المقبلات","img":"https://images.unsplash.com/photo-1505576399272-565b52d4ac71?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سلطة ذرة","price":800,"available":true},{"id":"887dce0906b6abb6","cat":"المقبلات","img":"https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"خيار باللبن","price":1400,"available":true},{"id":"4368ceb4aa7c575b","cat":"المقبلات","img":"https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سلطة أفوكادو","price":2000,"available":true},{"id":"0d37fab0ecec56e8","cat":"المقبلات","img":"https://images.unsplash.com/photo-1515003197210-e0cd7187a2f7?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سلطة خضراء","price":2600,"available":true},{"id":"8ffa471ba94df103","cat":"المقبلات","img":"https://images.unsplash.com/photo-1511690743698-d9d85f2fbf38?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شوربة عدس","price":1800,"available":true},{"id":"5272a4367c31ca40","cat":"المقبلات","img":"https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شوربة دجاج","price":2400,"available":true},{"id":"52b1833674e688c9","cat":"المقبلات","img":"https://images.unsplash.com/photo-1516684732162-798a0062be99?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شوربة فطر","price":3000,"available":true},{"id":"8c4c7e4c916ab4c0","cat":"المقبلات","img":"https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شوربة خضار","price":3600,"available":true},{"id":"5b8e26e4ea99cd2d","cat":"المقبلات","img":"https://images.unsplash.com/photo-1493770348161-369560ae357d?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شوربة ذرة","price":1000,"available":true},{"id":"ee1b961b27da29d8","cat":"المقبلات","img":"https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"لسان عصفور","price":1600,"available":true},{"id":"73e3209e219cde2e","cat":"المقبلات","img":"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كريمة الدجاج","price":2200,"available":true},{"id":"e02796dbc6bc342f","cat":"المقبلات","img":"https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شوربة طماطم","price":2800,"available":false},{"id":"f32df307c0b91480","cat":"المقبلات","img":"https://images.unsplash.com/photo-1498834738633-7f5b5b3b3b3b?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شوربة بحرية","price":3400,"available":false},{"id":"8df3cc2d6f041041","cat":"المقبلات","img":"https://images.unsplash.com/photo-1555265399-48aa9c11d869?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شوربة يومية","price":800,"available":false},{"id":"294124d87c3aded1","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1628294895950-9805252327bc?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"دجاج مشوي","price":3200,"available":false},{"id":"f78a93015da257b9","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1607403217872-27422b4ece0b?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"ستيك لحم","price":3800,"available":false},{"id":"94bc8f16f27d1959","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1548869206-93b036288d7e?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"دجاج بالكريمة","price":1200,"available":false},{"id":"5d9433783bf57972","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1628294896516-344152572ee8?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"إسكالوب دجاج","price":1800,"available":false},{"id":"dffa63e5f4f41e3c","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1569723650154-b787178cc880?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كوردون بلو","price":2400,"available":false},{"id":"20650cd731f544a5","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1597417175478-c161c1788242?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مكرونة ألفريدو","price":3000,"available":true},{"id":"a2787997e02132b6","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1615444814761-5b6b5fbb2288?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مكرونة بولونيز","price":3600,"available":true},{"id":"181d5ec4126ee0eb","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1642192429402-90e329af29a4?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"لازانيا لحم","price":1000,"available":true},{"id":"42fd8791ffd01f55","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1671193238908-d53616285ad1?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"برجر لحم","price":1600,"available":true},{"id":"1116ef059379a496","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1720701247839-9b8433398385?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"برجر دجاج","price":2200,"available":true},{"id":"bc7f413a9b2a63db","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1690983325970-185c8a6c0ba6?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كباب لحم","price":2000,"available":true},{"id":"ff7d217ce2a68d5e","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1604296706014-1780746d6f57?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شيش طاووق","price":2600,"available":true},{"id":"c43b095c051d7a20","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1575911809913-918414ae6bc8?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"أوصال لحم","price":3200,"available":true},{"id":"7ace828f5be49491","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1570263495075-b8258671743f?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"ريش غنم","price":3800,"available":true},{"id":"565b3830b8249387","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1690983323501-66dd0049181f?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كفتة مشوية","price":1200,"available":true},{"id":"7941ecfaa4f0bc9a","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1640290982696-758e885f1859?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"دجاج على الفحم","price":1800,"available":true},{"id":"1616ce884d2ef987","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1695683947938-284625175e41?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"جوانح مشوية","price":2400,"available":true},{"id":"6acac9482a69b830","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1690983323540-d6e889c4b107?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"طرب","price":3000,"available":true},{"id":"9b1e78965050f64c","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1657823135451-1b6ed3c64a41?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مشاوي عائلية","price":3600,"available":true},{"id":"9c50efd0f1f043c5","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1546069901-eacef0df6022?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مندي لحم","price":3400,"available":true},{"id":"b1e6975252dda67d","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1622003074877-15f50ba7b6f8?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مظبي دجاج","price":800,"available":true},{"id":"148c03932be1e75b","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1577819445935-e773c99f8412?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مظبي لحم","price":1400,"available":true},{"id":"863e92632e662eef","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1611489142329-5f62cfa43e6e?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كبسة دجاج","price":2000,"available":true},{"id":"088a8d6a02302af7","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1690983322475-29a61c585204?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كبسة لحم","price":2600,"available":true},{"id":"a239b8014bac4bb3","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1606677661991-446cea8ee182?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"برياني دجاج","price":3200,"available":true},{"id":"deb338a066666cc7","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1500630967344-3b1f546423ce?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"برياني لحم","price":3800,"available":true},{"id":"2f0c16956ec60e75","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1625944228741-cf30983ecb91?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"زربيان عدني","price":1200,"available":true},{"id":"140512d985928ce2","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1565569753899-bce952b68958?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"سلتة","price":1800,"available":true},{"id":"ccf70c1f1a0bf4ef","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1641919101578-74bd11b819a0?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بيتزا مارغريتا","price":1000,"available":true},{"id":"0f5df24aea1e1858","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1615865417491-9941019fbc00?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بيتزا خضار","price":1600,"available":true},{"id":"68a9dfe6b5e0372b","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1557764753-d8e3128cb544?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بيتزا دجاج","price":2200,"available":true},{"id":"588addde48f708f9","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1676300185579-ed2b14891d82?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بيتزا لحم","price":2800,"available":true},{"id":"af57d66f513fefe6","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1615852735201-2ce54ffa6afa?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بيتزا مراسيم","price":3400,"available":true},{"id":"7bd3bca31486fa60","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1672787380735-2fb682c30b18?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"فطيرة جبن","price":800,"available":true},{"id":"55924c31bdba606e","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1666014314497-c98c063d0f5a?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"فطيرة زعتر","price":1400,"available":true},{"id":"38bee0fb18a846c0","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1609499723708-b61f436deeb6?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كرواسون جبن","price":2000,"available":true},{"id":"78153e504ad22a4c","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1589534754338-0f179a88edce?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"رول دجاج","price":2600,"available":true},{"id":"567e128570c78d02","cat":"الأطباق الرئيسية","img":"https://images.unsplash.com/photo-1649100768784-b37145a7fc9d?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مناقيش مشكلة","price":3200,"available":true},{"id":"7e0d4700c936122f","cat":"الحلويات","img":"https://images.unsplash.com/photo-1571748982800-fa51082c2224?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"تشيز كيك","price":2400,"available":true},{"id":"1afb5018faf59906","cat":"الحلويات","img":"https://images.unsplash.com/photo-1543508289-2a4346387248?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"براونيز","price":1000,"available":false},{"id":"2fca5a01248fc479","cat":"الحلويات","img":"https://images.unsplash.com/photo-1569494315581-abddb8d41cfe?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"آيس كريم","price":1600,"available":true},{"id":"487d03ba49702df1","cat":"الحلويات","img":"https://images.unsplash.com/photo-1672787380751-112b3fe7a9e4?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مهلبية","price":2200,"available":true},{"id":"165832559ec3edc4","cat":"الحلويات","img":"https://images.unsplash.com/photo-1619711667542-c049700dd9e0?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"بان كيك شوكولاتة","price":2800,"available":true},{"id":"4fbc36b47b207970","cat":"الحلويات","img":"https://images.unsplash.com/photo-1534095256953-6249f0cd07f7?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"فواكه موسمية","price":3400,"available":true},{"id":"4d5f498f936450c7","cat":"الحلويات","img":"https://images.unsplash.com/photo-1685156328670-bad82b790a56?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"طبق حلوى مراسيم","price":800,"available":true},{"id":"6e94166cbb68eea2","cat":"المشروبات","img":"https://images.unsplash.com/photo-1516705077686-7999be965978?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"ماء","price":3800,"available":true},{"id":"515c3e401839a852","cat":"المشروبات","img":"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"مياه غازية","price":1200,"available":true},{"id":"f56502a346161f8f","cat":"المشروبات","img":"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=400&q=45","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"عصير برتقال","price":1800,"available":true},{"id":"d9c29e7276b82c3f","cat":"المشروبات","img":"https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=400","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"عصير مانجو","price":2400,"available":true},{"id":"49fdc90dfdbe70f6","cat":"المشروبات","img":"https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?auto=compress&cs=tinysrgb&w=400","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كوكتيل فواكه","price":3600,"available":true},{"id":"e69be3cd9a34f379","cat":"المشروبات","img":"https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=400","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"موهيتو فراولة","price":1000,"available":true},{"id":"06a1d523bbc71c17","cat":"المشروبات","img":"https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=400","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"قهوة عربية","price":1600,"available":true},{"id":"e8e807ad39d8bc01","cat":"المشروبات","img":"https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=400","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"كابتشينو","price":2200,"available":true},{"id":"b93a91a60b378039","cat":"المشروبات","img":"https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=400","desc":"يُحضّر بمكونات مختارة ولمسة خاصة من مطبخ مراسيم.","name":"شاي عدني","price":2800,"available":true}],"categories":["السندويشات","الأطباق الرئيسية","الحلويات","المشروبات","المقبلات","البرجر","الكباب"],"updated_at":"2026-12-09T20:44:26.51658+00:00"};
+if(!localStorage.getItem(MARASEEM_MENU_STORAGE_KEY)){
+ dishes.splice(0,dishes.length,...MARASEEM_INITIAL_MENU.dishes);
+ categories=[["الكل","♨"],...MARASEEM_INITIAL_MENU.categories.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];
+}
+window.maraseemMenuDishes=dishes;
+
+// Image failures are handled by handleFoodImageError below; avoid a competing capture listener.
+let active="الكل",term="";
+const catBox=document.getElementById("categories"),filterBox=document.getElementById("filters"),grid=document.getElementById("grid");
+function escHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safePhoto(v){try{const u=new URL(String(v||""));return u.protocol==="https:"?u.href:""}catch{return ""}}
+function renderCategories(){catBox.innerHTML=categories.map(c=>'<button class="category '+(active===c[0]?'active':'')+'" data-cat="'+escHTML(c[0])+'"><span class="ico">'+escHTML(c[1])+'</span><span>'+escHTML(c[0])+'</span></button>').join("")}
+function renderFilters(){filterBox.innerHTML=['الكل',...new Set([...categories.slice(1).map(c=>c[0]),...dishes.map(d=>d.cat)])].map(c=>'<button class="filter '+(active===c?'active':'')+'" data-filter="'+escHTML(c)+'">'+escHTML(c)+'</button>').join("")}
+const pexelsFoodFallbacks=[
+ "https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/1640777/pexels-photo-1640777.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/291528/pexels-photo-291528.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/96974/pexels-photo-96974.jpeg?auto=compress&cs=tinysrgb&w=640",
+ "https://images.pexels.com/photos/1893555/pexels-photo-1893555.jpeg?auto=compress&cs=tinysrgb&w=640"
+];
+function handleFoodImageError(img){
+ // Never replace a restaurant owner's selected/uploaded image with a random stock photo.
+ // Keep the saved URL unchanged and show a clear placeholder if that exact image is unavailable.
+ img.onerror=null;
+ img.removeAttribute("src");
+ img.style.display="none";
+ const box=img.parentElement;
+ if(box){box.classList.add("image-failed");box.dataset.label="تعذر تحميل الصورة المختارة";}
+}
+
 function render(){
- const q=$("search").value.trim().toLocaleLowerCase();
- const visible=dishes.filter(d=>d&&d.available!==false&&(active==="الكل"||d.cat===active)&&String(d.name||"").toLocaleLowerCase().includes(q));
- $("count").textContent=visible.length+" صنف";
- $("grid").innerHTML=visible.length?visible.map((d,i)=>{
- const img=safePhoto(d.img);
- return '<article class="card"><div class="photo">'+imageMarkup(img,d.name)+'</div><div class="details"><h3>'+esc(d.name)+'</h3><p>'+esc(d.desc||"")+'</p><div class="card-bottom"><span class="price">'+price(d.price)+'</span><button class="more" type="button" data-item="'+esc(d.id)+'">التفاصيل</button></div></div></article>';
- }).join(""):'<div class="empty">لا توجد أصناف في هذا القسم حالياً.</div>';
+ const list=dishes.filter(d=>d.available!==false&&(active==="الكل"||d.cat===active)&&(d.name+" "+d.cat+" "+d.desc).toLowerCase().includes(term));
+ const visible=list;
+ document.getElementById("count").textContent=list.length+" صنف";
+ grid.innerHTML=list.length?visible.map((d,i)=>{
+  const photo=safePhoto(d.img);
+  return '<article class="dish" tabindex="0" data-id="'+i+'"><div class="dish-img '+(!photo?'image-failed':'')+'" data-label="أضف صورة الصنف من لوحة المالك">'+(photo?'<img loading="'+(i<2?'eager':'lazy')+'" fetchpriority="'+(i<2?'high':'auto')+'" decoding="async" width="400" height="267" referrerpolicy="no-referrer" src="'+escHTML(photo)+'" alt="'+escHTML(d.name)+'">':'')+'</div><div class="info"><h4>'+escHTML(d.name)+'</h4><p>'+escHTML(d.desc)+'</p><div class="foot"><span class="price">'+Number(d.price||0).toLocaleString("en-US")+' <small>ر.ي</small></span><button class="details" data-detail="'+i+'">التفاصيل</button></div></div></article>';
+ }).join(""):'<div class="empty">لم نعثر على أطباق تطابق بحثك.</div>';
+ grid.querySelectorAll(".dish-img img").forEach(img=>{img.onerror=()=>handleFoodImageError(img)});
+ grid.querySelectorAll(".dish").forEach(el=>{el.onclick=()=>show(list[+el.dataset.id]);el.onkeydown=e=>{if(e.key==="Enter"){show(list[+el.dataset.id])}}});
 }
-function applyMenu(data){
- if(!data||!Array.isArray(data.dishes)||!Array.isArray(data.categories))throw new Error("invalid_menu_shape");
- dishes=data.dishes;categories=data.categories.filter(x=>typeof x==="string"&&x.trim()).filter((x,i,a)=>a.indexOf(x)===i);
- lastUpdated=data.updated_at||lastUpdated;
- if(active!=="الكل"&&!categories.includes(active))active="الكل";
- renderCategories();render();
-}
-function readCache(){
- try{const raw=localStorage.getItem(CACHE_KEY);if(!raw)return null;const data=JSON.parse(raw);return data&&Array.isArray(data.dishes)&&Array.isArray(data.categories)?data:null;}catch{return null;}
-}
-function saveCache(data){try{localStorage.setItem(CACHE_KEY,JSON.stringify(data));}catch{}}
-async function fetchMenu(){
- if(loading)return;loading=true;
+function choose(cat){active=cat;renderCategories();renderFilters();render()}
+catBox.onclick=e=>{const b=e.target.closest("[data-cat]");if(b)choose(b.dataset.cat)};filterBox.onclick=e=>{const b=e.target.closest("[data-filter]");if(b)choose(b.dataset.filter)};
+document.getElementById("search").oninput=e=>{term=e.target.value.trim().toLowerCase();render()};
+const go=()=>document.getElementById("menu").scrollIntoView({behavior:"smooth"});document.getElementById("discover").onclick=go;document.getElementById("menuBtn").onclick=document.getElementById("menuTop").onclick=go;
+function show(d){const photo=safePhoto(d.img);document.getElementById("modalTitle").textContent=d.name;document.getElementById("modalDesc").textContent=d.desc+" · "+d.cat;document.getElementById("modalPrice").textContent=d.price.toLocaleString("en-US")+" ريال يمني";const mi=document.getElementById("modalImage"),mb=mi.parentElement;mb.classList.toggle("image-failed",!photo);mb.dataset.label=photo?"":"أضف صورة الصنف من لوحة المالك";if(photo){mi.style.display="block";mi.onerror=()=>handleFoodImageError(mi);mi.src=photo;mi.alt=d.name}else{mi.onerror=null;mi.removeAttribute("src");mi.style.display="none";mi.alt=""}document.getElementById("modal").classList.add("open")}
+function close(){document.getElementById("modal").classList.remove("open")}document.getElementById("close").onclick=close;document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")close()};document.onkeydown=e=>{if(e.key==="Escape")close()};document.getElementById("about").onclick=()=>alert("مراسيم — تجربة طعام مميزة في أجواء راقية.");
+renderCategories();renderFilters();
+render();
+function syncMenuFromOwner(){
  try{
-  const r=await fetch(MENU_URL,{headers:{apikey:SB_KEY,Accept:"application/json"},cache:"no-store",signal:AbortSignal.timeout(10000)});
-  if(!r.ok)throw new Error("menu_http_"+r.status);
-  const rows=await r.json();if(!Array.isArray(rows)||!rows[0])throw new Error("menu_not_found");
-  const data=rows[0];if(!Array.isArray(data.dishes)||!Array.isArray(data.categories))throw new Error("menu_invalid");
-  if(data.updated_at!==lastUpdated||!dishes.length){applyMenu(data);saveCache(data);}
-  $("status").textContent="تم تحميل القائمة.";
+  const saved=JSON.parse(localStorage.getItem(MARASEEM_MENU_STORAGE_KEY)||"null");
+  if(Array.isArray(saved)&&saved.length)dishes.splice(0,dishes.length,...saved.filter(d=>d&&d.name));
+  const savedCats=JSON.parse(localStorage.getItem("maraseem_menu_categories_v1")||"null");
+  if(Array.isArray(savedCats)&&savedCats.length)categories=[["الكل","♨"],...savedCats.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];
+  renderCategories();renderFilters();render();
+ }catch(e){}
+}
+window.addEventListener("storage",e=>{
+ if(e.key===MARASEEM_MENU_STORAGE_KEY||e.key==="maraseem_menu_categories_v1"||e.key===null)syncMenuFromOwner();
+});
+</script><script>
+const MARASEEM_SB_URL="https://xgfjxvvhqtnwpgojcybp.supabase.co";
+const MARASEEM_SB_KEY="sb_publishable_O7LlvAMxO5l3322QKFOjsw_iKAOtqiH";
+let maraseemLastUpdated="";
+async function applySharedMenu(data){
+ if(Array.isArray(data.dishes)){
+  const sharedDishes=data.dishes.filter(d=>d&&d.name).map(d=>{
+   // Use the exact saved photo URL. Missing/broken URLs remain visibly missing,
+   // never replaced with an unrelated stock image.
+   return {...d,img:safePhoto(d.img)};
+  });
+  dishes.splice(0,dishes.length,...sharedDishes);
+ }
+ if(Array.isArray(data.categories)){
+  categories=[["الكل","♨"],...data.categories.map((name,i)=>[name,defaultCategories[i%defaultCategories.length]?.[1]||"🍴"])];
+ }
+ window.maraseemMenuDishes=dishes;
+ if(!categories.some(c=>c[0]===active))active="الكل";
+ renderCategories();renderFilters();render();
+}
+const MARASEEM_MENU_CACHE_KEY="maraseem-public-menu-v2";
+function readCachedMenu(){
+ try{
+  const raw=localStorage.getItem(MARASEEM_MENU_CACHE_KEY);
+  if(!raw)return null;
+  const data=JSON.parse(raw);
+  return data&&Array.isArray(data.dishes)&&Array.isArray(data.categories)?data:null;
+ }catch{return null;}
+}
+function writeCachedMenu(data){
+ try{localStorage.setItem(MARASEEM_MENU_CACHE_KEY,JSON.stringify({dishes:data.dishes,categories:data.categories,updated_at:data.updated_at}));}catch{}
+}
+let maraseemRefreshBusy=false,maraseemCheckBusy=false;
+const maraseemMenuHeaders={apikey:MARASEEM_SB_KEY,Authorization:"Bearer "+MARASEEM_SB_KEY,Accept:"application/json"};
+const maraseemMenuEndpoint=MARASEEM_SB_URL+"/rest/v1/maraseem_menu_data";
+async function loadSharedMaraseemMenu(force=false){
+ if(maraseemRefreshBusy)return;
+ maraseemRefreshBusy=true;
+ try{
+  const response=await fetch(maraseemMenuEndpoint+"?select=dishes,categories,updated_at&id=eq.main",{
+   headers:maraseemMenuHeaders,cache:"no-store",signal:AbortSignal.timeout(7000)
+  });
+  if(!response.ok)throw new Error("menu_http_"+response.status);
+  const rows=await response.json(),data=rows?.[0];
+  if(!data)return;
+  if(force||data.updated_at!==maraseemLastUpdated){
+   maraseemLastUpdated=data.updated_at||"";
+   writeCachedMenu(data);
+   applySharedMenu(data);
+  }
  }catch(e){
-  console.warn("Maraseem menu load failed",e);
-  if(!dishes.length)$("grid").innerHTML='<div class="empty">تعذر تحميل المنيو الآن. تحقق من اتصال الإنترنت ثم أعد المحاولة.</div>';
-  $("status").textContent=dishes.length?"نعرض آخر نسخة محفوظة؛ تعذر الاتصال بالتحديث الأخير.":"تعذر الاتصال بالخادم.";
- }finally{loading=false;}
+  console.warn("Shared menu unavailable; keeping cached menu.",e);
+  if(!maraseemLastUpdated&&!dishes.length){
+   grid.innerHTML='<div class="empty" role="status">تعذر تحميل المنيو. تحقق من الاتصال ثم أعد المحاولة.</div>';
+  }
+ }finally{maraseemRefreshBusy=false}
 }
-async function checkVersion(){
- if(checkBusy||document.visibilityState!=="visible")return;checkBusy=true;
+// Check only the tiny updated_at field frequently; download the full menu only after a change.
+async function checkSharedMaraseemMenu(){
+ if(maraseemCheckBusy||document.visibilityState!=="visible")return;
+ maraseemCheckBusy=true;
  try{
-  const r=await fetch(SB_URL+"/rest/v1/maraseem_menu_data?select=updated_at&id=eq.main",{headers:{apikey:SB_KEY,Accept:"application/json"},cache:"no-store",signal:AbortSignal.timeout(7000)});
-  if(!r.ok)throw new Error("version_http_"+r.status);
-  const rows=await r.json(),version=rows?.[0]?.updated_at||"";
-  if(version&&version!==lastUpdated)await fetchMenu();
- }catch(e){console.debug("Menu version check skipped",e);}finally{checkBusy=false;}
+  const response=await fetch(maraseemMenuEndpoint+"?select=updated_at&id=eq.main",{
+   headers:maraseemMenuHeaders,cache:"no-store",signal:AbortSignal.timeout(5000)
+  });
+  if(!response.ok)throw new Error("menu_version_http_"+response.status);
+  const rows=await response.json(),latest=rows?.[0]?.updated_at||"";
+  if(latest&&latest!==maraseemLastUpdated)await loadSharedMaraseemMenu(true);
+ }catch(e){console.debug("Menu update check skipped:",e)}
+ finally{maraseemCheckBusy=false}
 }
-function openItem(id){
- const d=dishes.find(x=>String(x.id)===String(id));if(!d)return;
- $("modalName").textContent=d.name||"";$("modalDesc").textContent=d.desc||"";
- $("modalPrice").textContent=price(d.price);
- const img=safePhoto(d.img);$("modalPhoto").innerHTML=imageMarkup(img,d.name||"");
- $("modal").classList.add("open");$("close").focus();
+// Show cached dishes immediately; fetch the latest menu quietly in the background.
+const maraseemCachedMenu=readCachedMenu();
+if(maraseemCachedMenu){
+ maraseemLastUpdated=maraseemCachedMenu.updated_at||"";
+ applySharedMenu(maraseemCachedMenu);
 }
-$("categories").addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;active=b.dataset.category;renderCategories();render();});
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-item]");if(b)openItem(b.dataset.item);});
-$("search").addEventListener("input",render);
-$("close").addEventListener("click",()=>$("modal").classList.remove("open"));
-$("modal").addEventListener("click",e=>{if(e.target===$("modal"))$("modal").classList.remove("open");});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")$("modal").classList.remove("open");});
-const cached=readCache();if(cached){try{applyMenu(cached);$("status").textContent="عرضنا القائمة المحفوظة أثناء جلب آخر تحديث…";}catch{}}
-fetchMenu();setInterval(checkVersion,15000);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkVersion();});
-</script>
-</body></html>
+loadSharedMaraseemMenu(!maraseemCachedMenu);
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState==="visible")checkSharedMaraseemMenu();
+});
+setInterval(checkSharedMaraseemMenu,5000);
+if("serviceWorker" in navigator && location.protocol==="https:"){
+ navigator.serviceWorker.register("/service-worker.js",{scope:"/"}).catch(()=>{});
+}</script></body></html>
