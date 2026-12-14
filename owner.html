@@ -56,7 +56,7 @@ function safeImage(v){try{const u=new URL(String(v||""));return u.protocol==="ht
 async function api(action,data={},needsAuth=true){
  const headers={"Content-Type":"application/json","apikey":SB_KEY};
  if(needsAuth&&token)headers.Authorization="Bearer "+token;
- const r=await fetch(EDGE,{method:"POST",headers,body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(action==="upload-image"?45000:30000)});
+ const r=await fetch(EDGE,{method:"POST",headers,body:JSON.stringify({action,...data}),signal:AbortSignal.timeout(action==="cache-images"?45000:action==="upload-image"?45000:30000)});
  const j=await r.json().catch(()=>({error:"bad_response"}));
  if(!r.ok){const err=new Error(j.error||"request_failed");err.code=j.error||"request_failed";err.status=r.status;err.reason=j.reason||"";throw err;}
  return j;
