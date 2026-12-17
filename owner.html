@@ -153,7 +153,7 @@ async function cacheMenuImages(){
  $("saveStatus").textContent="يجري تجهيز صور المنيو للتخزين السريع…";
  try{
   while(!done&&token){
-   const batch=await api("cache-images",{offset,limit:5});
+   const batch=await api("cache-images",{offset,limit:10});
    cached+=Number(batch.cached||0);failed+=Number(batch.failed||0);
    const count=Number(batch.processed||0);
    if(!count&&!batch.done)throw new Error("empty_batch_response");
