@@ -1,6 +1,6 @@
 const CACHE_NAME="maraseem-food-images-v1";
-const ALLOWED_IMAGE_HOSTS=new Set(["images.unsplash.com","images.pexels.com"]);
-const MAX_CACHED_IMAGES=120;
+const ALLOWED_IMAGE_HOSTS=new Set(["images.unsplash.com","images.pexels.com","xgfjxvvhqtnwpgojcybp.supabase.co"]);
+const MAX_CACHED_IMAGES=150;
 self.addEventListener("install",event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate",event=>event.waitUntil((async()=>{
  await self.clients.claim();
